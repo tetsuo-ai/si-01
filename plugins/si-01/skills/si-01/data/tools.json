@@ -1,0 +1,3472 @@
+{
+ "version": 1,
+ "checked": "2026-11-27",
+ "about": "Every tool a person might bring to an SI-01 film: how to reach it (routes), what it takes and gives (limits), what we measured on her and in our other work (measured, each with the note it is written in), which routes we have run ourselves (tested), how it bills (as a type, never a price) and whether its terms allow automation. Facts come from the kit's study of 2026-11-27; unverified marks what no source confirmed.",
+ "kinds": {
+  "image": "Stills, sheets and still repairs.",
+  "video": "Moving shots and take repairs; some also follow a vocal.",
+  "lipsync": "A still or a take moved to a voice or a vocal.",
+  "song": "The song.",
+  "voice": "Spoken lines.",
+  "sfx": "Sound effects.",
+  "map": "The song map: word times, beats, sections and stems.",
+  "watch": "A model or an eye that watches takes."
+ },
+ "routes": {
+  "router": {
+   "name": "Comfy Router",
+   "key": "COMFY_API_KEY",
+   "path": "comfy-key",
+   "value": "the model path after https://api.comfy.org/v2/models/",
+   "auth": "X-API-Key header",
+   "call": "POST https://api.comfy.org/v2/models/{path} with the vendor's own body: synchronous up to 10 minutes; or POST .../requests (201 with a request_id), then GET .../requests/{id}/status.",
+   "notes": [
+    "Results are kept 24 hours, bodies are capped at 100 MiB, there are no webhooks, and calls end at 10 minutes.",
+    "Credits per request, no subscription; HTTP 402 insufficient_credits when the balance is empty.",
+    "No ComfyUI install is needed."
+   ],
+   "sources": [
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://docs.comfy.org/development/comfy-router/quickstart.md",
+    "https://docs.comfy.org/development/comfy-router/queue.md",
+    "https://docs.comfy.org/development/comfy-router/limitations.md",
+    "https://docs.comfy.org/development/comfy-router/quickstart",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://docs.comfy.org/tutorials/api-nodes/pricing"
+   ]
+  },
+  "comfyui": {
+   "name": "Your own ComfyUI",
+   "key": "COMFY_API_KEY",
+   "path": "own-comfyui",
+   "value": "the partner node class",
+   "needs": "a ComfyUI address in the profile",
+   "call": "POST {address}/prompt with the graph and the key in extra_data.api_key_comfy_org; then GET {address}/history/{id}.",
+   "notes": [
+    "Partner nodes run remotely, so a ComfyUI with no GPU drives them.",
+    "Prepaid Comfy credits; partner nodes have no free use.",
+    "One failed node stops the whole prompt: send a few jobs per prompt."
+   ],
+   "sources": [
+    "https://docs.comfy.org/tutorials/api-nodes/overview",
+    "https://docs.comfy.org/development/comfyui-server/api-key-integration",
+    "https://docs.comfy.org/tutorials/api-nodes/pricing",
+    "our note comfyui-image-gen.md",
+    "our note comfy-partner-video-lipsync.md"
+   ]
+  },
+  "elevenlabs": {
+   "name": "ElevenLabs",
+   "key": "ELEVENLABS_API_KEY",
+   "path": "one-key",
+   "value": "the model id, or the endpoint where a request has no model",
+   "auth": "xi-api-key header",
+   "call": "https://api.elevenlabs.io/v1/...",
+   "notes": [
+    "Send model_id on every request: each endpoint's default is an older model."
+   ],
+   "sources": [
+    "https://elevenlabs.io/docs/overview/models.md",
+    "https://elevenlabs.io/docs/api-reference/text-to-speech/convert.md"
+   ]
+  },
+  "fal": {
+   "name": "fal",
+   "key": "FAL_KEY",
+   "path": "one-key",
+   "value": "the model id",
+   "auth": "Authorization: Key header",
+   "call": "POST https://queue.fal.run/{model}, then poll /requests/{id}/status and fetch /requests/{id}.",
+   "notes": [
+    "Inputs go by URL; data URIs only for files of a few KB, and no public upload endpoint is documented.",
+    "Prepaid credits; 5xx errors are not charged."
+   ],
+   "sources": [
+    "https://fal.ai/docs/model-endpoints/queue",
+    "https://fal.ai/docs/documentation/model-apis/fal-cdn",
+    "https://fal.ai/docs/documentation/model-apis/pricing.md"
+   ]
+  },
+  "replicate": {
+   "name": "Replicate",
+   "key": "REPLICATE_API_TOKEN",
+   "path": "one-key",
+   "value": "owner/name",
+   "auth": "Authorization: Bearer header",
+   "call": "POST https://api.replicate.com/v1/models/{owner}/{name}/predictions with Prefer: wait (up to 60 s), else GET /v1/predictions/{id}.",
+   "notes": [
+    "Files go as URLs; data URLs only up to 256 KB. Outputs are deleted after 1 hour.",
+    "Prepaid credit or a monthly invoice; failed runs are free."
+   ],
+   "sources": [
+    "https://replicate.com/docs/reference/http",
+    "https://replicate.com/docs/topics/billing"
+   ]
+  },
+  "openrouter": {
+   "name": "OpenRouter",
+   "key": "OPENROUTER_API_KEY",
+   "path": "one-key",
+   "value": "the model id",
+   "auth": "Authorization: Bearer header",
+   "call": "POST https://openrouter.ai/api/v1/images (synchronous, base64 back, up to 16 input_references) or /api/v1/videos (poll polling_url).",
+   "notes": [
+    "Account credits with provider prices passed through; failed jobs are not billed."
+   ],
+   "sources": [
+    "https://openrouter.ai/docs/faq",
+    "https://openrouter.ai/docs/guides/overview/multimodal/image-generation",
+    "https://openrouter.ai/api/v1/videos/models"
+   ]
+  },
+  "openai": {
+   "name": "OpenAI",
+   "key": "OPENAI_API_KEY",
+   "path": "one-key",
+   "value": "the model id",
+   "auth": "Authorization: Bearer header",
+   "call": "https://api.openai.com/v1/...",
+   "notes": [
+    "Synchronous; base64 comes back."
+   ],
+   "sources": [
+    "https://developers.openai.com/api/docs/guides/image-generation"
+   ]
+  },
+  "gemini": {
+   "name": "Google AI Studio (Gemini API)",
+   "key": "GEMINI_API_KEY",
+   "path": "one-key",
+   "value": "the model id",
+   "auth": "x-goog-api-key header",
+   "call": "POST https://generativelanguage.googleapis.com/v1beta/interactions with Api-Revision: 2026-05-20.",
+   "notes": [
+    "Vertex AI needs a gcloud token, which the standard library cannot mint from a service-account key."
+   ],
+   "sources": [
+    "https://aistudio.google.com/docs/image-generation",
+    "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/image-generation"
+   ]
+  },
+  "xai": {
+   "name": "xAI",
+   "key": "XAI_API_KEY",
+   "path": "one-key",
+   "value": "the model id",
+   "auth": "Authorization: Bearer header",
+   "call": "https://api.x.ai/v1/...",
+   "notes": [
+    "Result links are temporary."
+   ],
+   "sources": [
+    "https://docs.x.ai/developers/model-capabilities/images/generation",
+    "https://docs.x.ai/developers/model-capabilities/video/generation"
+   ]
+  },
+  "byteplus": {
+   "name": "BytePlus ModelArk",
+   "key": "ARK_API_KEY",
+   "path": "one-key",
+   "value": "the model id",
+   "auth": "Authorization: Bearer header",
+   "call": "https://ark.ap-southeast.bytepluses.com/api/v3/...",
+   "notes": [
+    "Result links last 24 hours. Seedance 2.5 regions are unverified; the examples use ap-southeast."
+   ],
+   "sources": [
+    "https://docs.byteplus.com/docs/en/modelark/base-url-and-authentication.md",
+    "https://docs.byteplus.com/docs/en/modelark/image-generation-api.md",
+    "https://docs.byteplus.com/docs/en/modelark/seedance-2-5.md"
+   ]
+  },
+  "minimax": {
+   "name": "MiniMax",
+   "key": "MINIMAX_API_KEY",
+   "path": "one-key",
+   "value": "the model id",
+   "auth": "Authorization: Bearer header",
+   "call": "https://api.minimax.io/...",
+   "notes": [
+    "Images and audio go in as data URIs."
+   ],
+   "sources": [
+    "https://platform.minimax.io/docs/guides/video-generation",
+    "https://platform.minimax.io/docs/api-reference/video-generation-v2-create.md"
+   ]
+  },
+  "app": {
+   "name": "A web app, by paste",
+   "key": "",
+   "path": "app",
+   "value": "an app id from the apps table",
+   "order_route": "paste",
+   "notes": [
+    "The kit writes a paste card; the person pastes it, attaches the files and saves the result in the film's drop/ folder under the order id."
+   ]
+  },
+  "agent": {
+   "name": "A tool the agent calls",
+   "key": "",
+   "path": "app",
+   "value": "connector:tool, from the connectors table",
+   "notes": [
+    "The agent calls the tool itself and saves the files in drop/ under the order id, as for a paste."
+   ]
+  },
+  "local": {
+   "name": "A program on this computer",
+   "key": "",
+   "path": "any",
+   "value": "the program",
+   "notes": [
+    "Runs on the person's own CPU once it is installed; nothing is sent anywhere."
+   ]
+  }
+ },
+ "apps": {
+  "chatgpt": {
+   "name": "ChatGPT",
+   "site": "chatgpt.com",
+   "free": "Images 2.5 on every tier; the free limit is unpublished."
+  },
+  "dreamina": {
+   "name": "Dreamina",
+   "site": "dreamina.capcut.com",
+   "also": [
+    "capcut"
+   ],
+   "free": "Daily free credits; how far they go is unverified."
+  },
+  "gemini": {
+   "name": "Gemini app",
+   "site": "gemini.google.com",
+   "free": "Nano Banana 2 on every tier, with no plan too; video on AI Plus, Pro and Ultra."
+  },
+  "flow": {
+   "name": "Google Flow",
+   "site": "",
+   "also": [
+    "vids",
+    "google-vids",
+    "google-flow"
+   ],
+   "free": "Small free caps, by secondary sources."
+  },
+  "grok": {
+   "name": "Grok",
+   "site": "grok.com",
+   "also": [
+    "x"
+   ],
+   "free": "Reported paid only from March 2026."
+  },
+  "midjourney": {
+   "name": "Midjourney",
+   "site": "midjourney.com, or Discord",
+   "free": "Subscription plans only."
+  },
+  "ideogram": {
+   "name": "Ideogram",
+   "site": "ideogram.ai",
+   "free": "Free weekly credits; free-plan images are public."
+  },
+  "recraft": {
+   "name": "Recraft",
+   "site": "recraft.ai",
+   "free": "Limited free credits; free images are public."
+  },
+  "leonardo": {
+   "name": "Leonardo",
+   "site": "leonardo.ai",
+   "free": "150 free tokens a day."
+  },
+  "bfl-playground": {
+   "name": "BFL Playground",
+   "site": "",
+   "free": "Runs on API credits."
+  },
+  "kling": {
+   "name": "Kling",
+   "site": "kling.ai",
+   "free": "Daily credits, by a secondary source."
+  },
+  "pika": {
+   "name": "Pika",
+   "site": "",
+   "free": "Pikaformance takes up to 10 s of audio on the free tier, by a secondary source."
+  },
+  "hailuo": {
+   "name": "Hailuo AI",
+   "site": "",
+   "free": "Unverified."
+  },
+  "runway": {
+   "name": "Runway",
+   "site": "",
+   "free": "Unverified."
+  },
+  "luma": {
+   "name": "Luma",
+   "site": "lumalabs.ai/ray",
+   "free": "Unverified."
+  },
+  "suno": {
+   "name": "Suno",
+   "site": "suno.com",
+   "free": "A free plan; its songs are personal and non-commercial."
+  }
+ },
+ "connectors": {
+  "suno-mcp": {
+   "name": "Suno's MCP server",
+   "address": "https://api.suno.com/mcp",
+   "sign_in": "A Suno account, on every plan; songs spend plan credits. In beta.",
+   "tools": [
+    "audio-create",
+    "audio-lyrics-alignment",
+    "audio-analysis",
+    "audio-stems-create",
+    "speech-create",
+    "sounds-create"
+   ],
+   "match": [
+    "suno-mcp"
+   ]
+  },
+  "grok-build": {
+   "name": "Grok Build",
+   "agent": "grok-build",
+   "tools": [
+    "/imagine",
+    "/imagine-video"
+   ],
+   "match": [
+    "grok-build"
+   ]
+  },
+  "codex": {
+   "name": "Codex CLI",
+   "agent": "codex",
+   "tools": [
+    "image"
+   ],
+   "match": [
+    "codex"
+   ]
+  },
+  "any": {
+   "name": "Any agent that can look at pictures",
+   "tools": [
+    "contact-sheet"
+   ],
+   "match": [],
+   "always": true
+  }
+ },
+ "tools": [
+  {
+   "id": "gpt-image-2.5",
+   "name": "GPT Image 2.5",
+   "maker": "OpenAI",
+   "kind": "image",
+   "family": "gpt-image",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "openai/gpt-image-2.5-sunburst",
+    "comfyui": "OpenAIGPTImageNodeV2",
+    "openai": "gpt-image-2.5-sunburst",
+    "fal": "openai/gpt-image-2.5/flare",
+    "openrouter": "openai/gpt-image-2.5-sunburst",
+    "app": "chatgpt"
+   },
+   "limits": {
+    "references": 16,
+    "sizes": "Any width and height in multiples of 16, from 1:3 to 3:1, the long edge up to 3840, 0.66 to 8.3 megapixels; above 2560x1440 is experimental on 2.5.",
+    "editing": "Prompt edits; a mask on the first image only, and loose; markup edits.",
+    "text": "Improved, still weak on precise placement.",
+    "other": [
+     "Model ids: gpt-image-2.5-sunburst and gpt-image-2.5-flare.",
+     "On ComfyUI the node returns nothing unless its custom width and height are set."
+    ]
+   },
+   "measured": [
+    {
+     "text": "In our one-take comparison on a key frame of THE GOOD EARTH (2026-11-09) it staged the frame best; its face likeness to her sheet was 0.49, against 0.52 for Seedream 5.0 Pro.",
+     "on": "SI-01",
+     "note": "seedream-5-pro-stills.md"
+    },
+    {
+     "text": "Ten of our twelve films drew their stills on it, at 2048x1152 or 3840x2160, and most drew their sheets at 3840x2160.",
+     "on": "SI-01",
+     "note": "manual/stills"
+    },
+    {
+     "text": "It adds onlookers to wide shots, spreads one person's costume line to everyone in the frame, and puts a salute or a patch on the wrong arm in back views. An edit redraws the whole image a little, inside a mask as well.",
+     "on": "SI-01",
+     "note": "manual/stills"
+    },
+    {
+     "text": "A masked edit closed the back of her coat on the clean cel sheet.",
+     "on": "SI-01",
+     "note": "manual/on-model"
+    },
+    {
+     "text": "It copies the face and design of every reference image, even when told to take only the rendering.",
+     "on": "our other films",
+     "note": "comfyui-image-work.md"
+    },
+    {
+     "text": "One still of her through the Router (37 s): cap, eyes and patches held; the visor hid her bangs, it drew two chest flags, and the katana hung at chest height instead of her hip.",
+     "on": "SI-01",
+     "note": "live test 2026-11-27"
+    }
+   ],
+   "tested": [
+    "comfyui",
+    "router"
+   ],
+   "unit": "image",
+   "billing": "OpenAI bills per token, image input and output, with no free tier listed. Comfy credits on Router and ComfyUI; prepaid credits on fal and OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "no",
+    "note": "The API is the route for scripts. ChatGPT's terms ban programmatic extraction of output."
+   },
+   "calls": {
+    "openai": "POST https://api.openai.com/v1/images/generations {\"model\": \"gpt-image-2.5-sunburst\", \"prompt\": \"...\", \"size\": \"2048x1152\"}; edits take JSON \"images\": [{\"image_url\": \"data:...\"}]; base64 comes back."
+   },
+   "sources": [
+    "https://developers.openai.com/api/docs/guides/image-generation",
+    "https://developers.openai.com/api/reference/resources/images/methods/edit",
+    "https://openai.com/index/introducing-chatgpt-images-2-5/",
+    "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+    "https://openai.com/policies/row-terms-of-use/",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://openrouter.ai/api/v1/images/models",
+    "https://fal.ai/models?categories=image-to-image",
+    "https://developers.openai.com/api/docs/pricing",
+    "ComfyUI comfy_api_nodes/nodes_openai.py (commit 8b0f107, 2026-11-26)",
+    "our note comfyui-image-gen.md",
+    "our note comfyui-image-work.md",
+    "our note seedream-5-pro-stills.md",
+    "the kit's manual page stills (si01.py manual stills)",
+    "the kit's manual page on-model (si01.py manual on-model)",
+    "the record of the-good-earth (si01.py films the-good-earth --log)"
+   ]
+  },
+  {
+   "id": "gpt-image-2.6",
+   "name": "GPT Image 2.6",
+   "maker": "OpenAI",
+   "kind": "image",
+   "family": "gpt-image",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "openai/gpt-image-2.6-sunburst",
+    "comfyui": "OpenAIGPTImageNodeV2",
+    "openai": "gpt-image-2.6-sunburst",
+    "replicate": "openai/gpt-image-2.6-sunburst",
+    "openrouter": "openai/gpt-image-2.6-sunburst",
+    "app": "chatgpt"
+   },
+   "unverified": {
+    "app": "GPT Image 2.6 in ChatGPT is reported by a secondary source.",
+    "comfyui": "The node lists gpt-image-2.6-sunburst and -flare, each with a complexity input (low, medium or high; high unless set); the kit's own live tests ran it on the Router only."
+   },
+   "limits": {
+    "references": 16,
+    "sizes": "Any width and height in multiples of 16, from 1:3 to 3:1, the long edge up to 3840, 0.66 to 8.3 megapixels.",
+    "editing": "Prompt edits; a mask on the first image only, and loose; markup edits.",
+    "other": [
+     "Model ids: gpt-image-2.6-sunburst and gpt-image-2.6-flare.",
+     "Launched 2026-11-04 by a secondary report, which also says it saves reference images."
+    ]
+   },
+   "measured": [
+    {
+     "text": "One still of her through the Router (47 s), the best of four: cap, eyes, freckles, both shoulder patches, one chest flag, the katana at her left side, chrome at both forearms; the visor hid her bangs.",
+     "on": "SI-01",
+     "note": "live test 2026-11-27"
+    }
+   ],
+   "tested": [
+    "router"
+   ],
+   "unit": "image",
+   "billing": "OpenAI bills per token, image input and output, with no free tier listed. Comfy credits on Router and ComfyUI; prepaid credits on Replicate and OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "no",
+    "note": "The API is the route for scripts. ChatGPT's terms ban programmatic extraction of output."
+   },
+   "calls": {
+    "openai": "POST https://api.openai.com/v1/images/generations {\"model\": \"gpt-image-2.6-sunburst\", \"prompt\": \"...\", \"size\": \"2048x1152\"}; edits take JSON \"images\": [{\"image_url\": \"data:...\"}]; base64 comes back."
+   },
+   "sources": [
+    "https://developers.openai.com/api/docs/guides/image-generation",
+    "https://developers.openai.com/api/reference/resources/images/methods/edit",
+    "https://www.testingcatalog.com/openai-launches-images-2-6-with-gifs-and-image-reference.md (secondary)",
+    "https://openai.com/policies/row-terms-of-use/",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://openrouter.ai/api/v1/images/models",
+    "https://replicate.com/collections/text-to-image",
+    "ComfyUI comfy_api_nodes/nodes_openai.py (commit 8b0f107, 2026-11-26)"
+   ]
+  },
+  {
+   "id": "seedream-5-pro",
+   "name": "Seedream 5.0 Pro",
+   "maker": "ByteDance",
+   "kind": "image",
+   "family": "seedream",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "byteplus/seedream-5-0-pro-260628",
+    "comfyui": "ByteDanceSeedreamNodeV3",
+    "byteplus": "dola-seedream-5-0-pro-260628",
+    "fal": "bytedance/seedream/v5/pro/edit",
+    "openrouter": "bytedance-seed/seedream-5-0-pro",
+    "replicate": "bytedance/seedream-5-pro",
+    "app": "dreamina"
+   },
+   "unverified": {
+    "app": "Dreamina offers 5.0 Pro; how far its free credits go and how many references it takes are unverified."
+   },
+   "limits": {
+    "references": 10,
+    "sizes": "At most 4.62 megapixels: 2816x1584 at 2K and 16:9 by BytePlus; 2848x1600 ran in our stills, and 3840x2160 was refused. Ratios from 1/16 to 16.",
+    "editing": "Edits by marks and boxes.",
+    "text": "Adds 14 languages.",
+    "other": [
+     "On BytePlus the watermark is on unless the request sets watermark to false.",
+     "BytePlus result links last 24 hours.",
+     "On the Router its size runs from 1,048,576 to 4,194,304 pixels; 2048x1152 ran."
+    ]
+   },
+   "measured": [
+    {
+     "text": "In our one-take comparison on a key frame of THE GOOD EARTH (2026-11-09) it drew her best: the truest 1990s cel anime, the tallest and slimmest figure, face likeness 0.52. One take per model: a ranking for that look.",
+     "on": "SI-01",
+     "note": "seedream-5-pro-stills.md"
+    },
+    {
+     "text": "Given a dressed location picture it returned the place with her left out in 5 of 54 stills, and carried the picture's props where they did not belong.",
+     "on": "SI-01",
+     "note": "seedream-5-pro-stills.md"
+    },
+    {
+     "text": "It showed a coat's lining at a closed collar 6 times, added props such as a second sword, and a second edit on an edit mottled black skies.",
+     "on": "SI-01",
+     "note": "seedream-5-pro-stills.md"
+    },
+    {
+     "text": "100 to 170 seconds a still.",
+     "on": "SI-01",
+     "note": "seedream-5-pro-stills.md"
+    },
+    {
+     "text": "One still of her through the Router (2048x1152, 134 s) and one through a ComfyUI partner node (2848x1600, 60 s): her cap, eyes, bob and shoulder patches held; it drew two chest flags, as her sheet's front view does.",
+     "on": "SI-01",
+     "note": "live test 2026-11-27"
+    }
+   ],
+   "tested": [
+    "comfyui",
+    "router"
+   ],
+   "unit": "image",
+   "billing": "BytePlus: the unit is not stated on the pages read. Comfy credits on Router and ComfyUI; prepaid credits on fal, OpenRouter and Replicate.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "BytePlus, the Router and the aggregators are built for scripts; Dreamina's terms on automation are unverified."
+   },
+   "calls": {
+    "byteplus": "POST https://ark.ap-southeast.bytepluses.com/api/v3/images/generations {\"model\": \"dola-seedream-5-0-pro-260628\", \"prompt\": \"...\", \"image\": [\"data:image/png;base64,...\"], \"size\": \"2K\", \"watermark\": false}; synchronous; result links last 24 hours.",
+    "fal": "POST https://queue.fal.run/bytedance/seedream/v5/pro/edit {\"prompt\": \"...\", \"image_urls\": [...]}, then poll status_url and response_url."
+   },
+   "sources": [
+    "https://docs.byteplus.com/docs/en/modelark/image-generation-api.md",
+    "https://docs.byteplus.com/docs/en/modelark/seedream-5-0-pro.md",
+    "https://dreamina.capcut.com/zh-tw/ai-image/ai-image-generator-faq",
+    "https://docs.byteplus.com/docs/en/modelark/base-url-and-authentication.md",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://openrouter.ai/api/v1/images/models",
+    "https://fal.ai/models/bytedance/seedream/v5/pro/edit/llms.txt",
+    "https://replicate.com/collections/text-to-image",
+    "ComfyUI comfy_api_nodes/nodes_bytedance.py and apis/bytedance.py (commit 8b0f107)",
+    "our note seedream-5-pro-stills.md",
+    "the kit's manual page stills (si01.py manual stills)"
+   ]
+  },
+  {
+   "id": "seedream-5.5",
+   "name": "Seedream 5.5",
+   "maker": "ByteDance",
+   "kind": "image",
+   "family": "seedream",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "byteplus/seedream-5-5-261028",
+    "byteplus": "dola-seedream-5-5-261028",
+    "openrouter": "bytedance-seed/seedream-5-5",
+    "app": "dreamina"
+   },
+   "unverified": {
+    "comfyui": "Whether the ComfyUI Seedream node offers 5.5 is not stated in the sources read."
+   },
+   "limits": {
+    "references": 10,
+    "sizes": "Up to 8.29 megapixels.",
+    "editing": "Continuous edits.",
+    "other": [
+     "On the Router its size runs from 1280x720 to 4,624,220 pixels."
+    ]
+   },
+   "measured": [
+    {
+     "text": "One still of her through the Router (2048x1152, 29 s): cap, eyes, bangs, both shoulder patches, chrome forearm and the katana at her left hip held; two chest flags, as on her sheet.",
+     "on": "SI-01",
+     "note": "live test 2026-11-27"
+    }
+   ],
+   "tested": [
+    "router"
+   ],
+   "unit": "image",
+   "billing": "BytePlus: the unit is not stated on the pages read. Comfy credits on Router; prepaid credits on OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "BytePlus, the Router and OpenRouter are built for scripts."
+   },
+   "sources": [
+    "https://docs.byteplus.com/docs/en/modelark/image-generation-api.md",
+    "https://docs.byteplus.com/docs/en/modelark/seedream-5-5.md",
+    "https://dreamina.capcut.com/seedream/seedream-5-5",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://openrouter.ai/api/v1/images/models"
+   ]
+  },
+  {
+   "id": "nano-banana-2.1",
+   "name": "Nano Banana 2.1",
+   "maker": "Google",
+   "kind": "image",
+   "family": "nano-banana",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "vertexai/gemini-nano-banana-2.1",
+    "comfyui": "GeminiNanoBanana2V2",
+    "gemini": "gemini-nano-banana-2.1",
+    "fal": "google/nano-banana-2.1",
+    "replicate": "google/nano-banana-2.1",
+    "openrouter": "google/gemini-nano-banana-2.1",
+    "app": "gemini"
+   },
+   "unverified": {
+    "app": "The Gemini app offers Nano Banana 2 on every tier, with no plan too; which version it runs is the app's choice."
+   },
+   "limits": {
+    "references": 14,
+    "references_note": "At most 4 characters in one picture.",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "sizes": "14 ratios from 1:8 to 8:1.",
+    "editing": "Editing over several turns is the recommended loop.",
+    "text": "Strong; render the text first, then the picture."
+   },
+   "measured": [
+    {
+     "text": "Face likeness 0.35 in our one-take comparison on THE GOOD EARTH (2026-11-09): behind Seedream 5.0 Pro, GPT Image 2.5 and FLUX 3 on her face.",
+     "on": "SI-01",
+     "note": "seedream-5-pro-stills.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "image",
+   "billing": "Gemini API: per token, image output priced by resolution, no API free tier for image models. Comfy credits on Router and ComfyUI; prepaid credits on fal, Replicate and OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "Google's terms bar automated access against machine-readable instructions; the app's own rule is unverified."
+   },
+   "calls": {
+    "gemini": "POST https://generativelanguage.googleapis.com/v1beta/interactions with Api-Revision: 2026-05-20, {\"model\": \"gemini-nano-banana-2.1\", \"input\": [{\"type\": \"text\", ...}, {\"type\": \"image\", \"mime_type\": \"image/png\", \"data\": ...}]}; base64 comes back."
+   },
+   "sources": [
+    "https://aistudio.google.com/docs/image-generation",
+    "https://aistudio.google.com/docs/pricing",
+    "https://support.google.com/gemini/answer/16275805",
+    "https://policies.google.com/terms",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://openrouter.ai/api/v1/images/models",
+    "https://fal.ai/models?categories=image-to-image",
+    "https://replicate.com/collections/text-to-image",
+    "ComfyUI comfy_api_nodes/nodes_gemini.py (commit 8b0f107)",
+    "our note seedream-5-pro-stills.md"
+   ]
+  },
+  {
+   "id": "nano-banana-pro",
+   "name": "Nano Banana Pro",
+   "maker": "Google",
+   "kind": "image",
+   "family": "nano-banana",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "GeminiImage2Node",
+    "gemini": "gemini-3-pro-image",
+    "fal": "google/nano-banana-pro",
+    "replicate": "google/nano-banana-pro",
+    "openrouter": "google/gemini-3-pro-image",
+    "app": "gemini"
+   },
+   "unverified": {
+    "router": "The Router lists Nano Banana Pro; its model path is not in the sources read.",
+    "app": "The Gemini app marks Nano Banana Pro for paid tiers."
+   },
+   "limits": {
+    "references": 14,
+    "references_note": "Holds 5 at high fidelity.",
+    "resolutions": [
+     "1K",
+     "2K",
+     "4K"
+    ],
+    "sizes": "10 ratios.",
+    "editing": "Editing over several turns is the recommended loop."
+   },
+   "measured": [
+    {
+     "text": "Face likeness 0.30 in our one-take comparison on THE GOOD EARTH (2026-11-09).",
+     "on": "SI-01",
+     "note": "seedream-5-pro-stills.md"
+    },
+    {
+     "text": "WANTED used it for its edited frames.",
+     "on": "SI-01",
+     "note": "manual/stills"
+    },
+    {
+     "text": "For a first-and-last-frame take, a last frame made by editing the first frame gave a clean straight move; a last frame made from the original still sent the motion through a solid wall.",
+     "on": "SI-01",
+     "note": "comfy-partner-video-lipsync.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "image",
+   "billing": "Gemini API: per token, no API free tier for image models. Comfy credits on ComfyUI; prepaid credits on fal, Replicate and OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "Google's terms bar automated access against machine-readable instructions; the app's own rule is unverified."
+   },
+   "sources": [
+    "https://aistudio.google.com/docs/image-generation",
+    "https://aistudio.google.com/docs/pricing",
+    "https://support.google.com/gemini/answer/16275805",
+    "https://openrouter.ai/api/v1/images/models",
+    "https://fal.ai/models?categories=image-to-image",
+    "https://replicate.com/collections/text-to-image",
+    "ComfyUI comfy_api_nodes/nodes_gemini.py (commit 8b0f107)",
+    "our note seedream-5-pro-stills.md",
+    "our note comfy-partner-video-lipsync.md",
+    "the kit's manual page stills (si01.py manual stills)",
+    "the record of wanted (si01.py films wanted --log)"
+   ]
+  },
+  {
+   "id": "grok-image-2",
+   "name": "Grok Imagine Image 2.0",
+   "maker": "xAI",
+   "kind": "image",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "xai/grok-imagine-image-2.0",
+    "comfyui": "GrokImageEditNodeV2",
+    "xai": "grok-imagine-image-2.0",
+    "fal": "xai/grok-imagine-image/quality",
+    "replicate": "xai/grok-imagine-image",
+    "openrouter": "x-ai/grok-imagine-image-2.0",
+    "app": "grok",
+    "agent": "grok-build:/imagine"
+   },
+   "modes": {
+    "words-only": {
+     "comfyui": "GrokImageNode"
+    }
+   },
+   "unverified": {
+    "app": "The Grok apps were reported paid only from March 2026; their status now is unverified.",
+    "agent": "Which model Grok Build's /imagine runs is unverified.",
+    "fal": "The retired quality and pro ids now run as 2.0 at low quality."
+   },
+   "limits": {
+    "references": 5,
+    "references_note": "The ComfyUI node takes 3.",
+    "resolutions": [
+     "1k",
+     "2k"
+    ],
+    "sizes": "15 ratios from 9:20 to 21:9, plus auto.",
+    "editing": "Yes; the output's shape follows the first image."
+   },
+   "measured": [
+    {
+     "text": "In one of our films it drew the leads 1.4 to 4.5 times too big beside crowds, in 18 of 73 shots; Seedream and Nano Banana inserts did it too.",
+     "on": "our other films",
+     "note": "grok-scale-oversized-leads.md"
+    },
+    {
+     "text": "Our own Grok Imagine images made the first storyboard of ZERO, ONE.",
+     "on": "SI-01",
+     "note": "manual/stills"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "image",
+   "billing": "xAI bills per image, and an edit also bills the input image. Comfy credits on Router and ComfyUI; prepaid credits on fal, Replicate and OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "no",
+    "note": "xAI's policy bars bot or script access to its apps, by a search result; its legal pages refused reading."
+   },
+   "calls": {
+    "xai": "POST https://api.x.ai/v1/images/generations {\"model\": \"grok-imagine-image-2.0\", \"prompt\": \"...\", \"aspect_ratio\": \"16:9\", \"resolution\": \"2k\"}; with \"deferred\": true, then GET /v1/images/{id}; the links are temporary."
+   },
+   "sources": [
+    "https://docs.x.ai/developers/model-capabilities/images/generation",
+    "https://docs.x.ai/developers/model-capabilities/images/multi-image-editing",
+    "https://docs.x.ai/docs/guides/image-generations",
+    "search results for x.ai/legal/acceptable-use-policy (the page refused reading)",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://openrouter.ai/api/v1/images/models",
+    "https://fal.ai/models?categories=image-to-image",
+    "https://replicate.com/collections/text-to-image",
+    "https://piunikaweb.com/2026/03/23/grok-imagine-locked-behind-premium-subscription/ (secondary)",
+    "ComfyUI comfy_api_nodes/nodes_grok.py (commit 8b0f107)",
+    "our note comfyui-image-work.md",
+    "our note grok-scale-oversized-leads.md",
+    "the kit's manual page stills (si01.py manual stills)"
+   ]
+  },
+  {
+   "id": "midjourney-8.2",
+   "name": "Midjourney V8.2",
+   "maker": "Midjourney",
+   "kind": "image",
+   "stages": [
+    "sheet",
+    "still"
+   ],
+   "status": "usable",
+   "routes": {
+    "app": "midjourney"
+   },
+   "limits": {
+    "references": 4,
+    "references_note": "Through the Edit Model (attach in the prompt bar on the web, --edit and addresses in Discord), plus --sref style sets.",
+    "other": [
+     "Niji 7 has --sref but no --cref.",
+     "Its video model is still the silent V1: 5-second videos, extended by 4 seconds up to four times, 480p or 720p, no sound and no lip sync."
+    ]
+   },
+   "measured": [
+    {
+     "text": "Our own Midjourney images started a board of THE GOOD EARTH that was replaced.",
+     "on": "SI-01",
+     "note": "manual/stills"
+    },
+    {
+     "text": "What landed in our use: an --sref set with --sw 200, --edit with up to 4 pictures, and --raw --hd --v 8.2.",
+     "on": "our other films",
+     "note": "midjourney-web-driving.md"
+    }
+   ],
+   "tested": [
+    "app"
+   ],
+   "unit": "image",
+   "billing": "Subscription plans.",
+   "automation": {
+    "api": false,
+    "app": "no",
+    "note": "No official API or MCP; its terms ban automated tools. Resellers run prompts on accounts they control."
+   },
+   "sources": [
+    "search results on Midjourney's terms, plans and APIs (docs.midjourney.com refused reading)",
+    "our note midjourney-state-2026-11.md",
+    "our note midjourney-web-driving.md",
+    "the kit's manual page stills (si01.py manual stills)"
+   ]
+  },
+  {
+   "id": "flux-3",
+   "name": "FLUX 3",
+   "maker": "Black Forest Labs",
+   "kind": "image",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "bfl/flux-3-image",
+    "comfyui": "Flux3ImageNode",
+    "fal": "blackforestlabs/flux-3/edit-image",
+    "replicate": "black-forest-labs/flux-3-image",
+    "openrouter": "black-forest-labs/flux-3-image",
+    "app": "bfl-playground"
+   },
+   "limits": {
+    "references": 10,
+    "sizes": "15 ratios from 21:9 to 9:21, up to 16.8 megapixels, 4.19 with references.",
+    "editing": "Instruction edits and bounding boxes."
+   },
+   "measured": [
+    {
+     "text": "Face likeness 0.48 in our one-take comparison on THE GOOD EARTH (2026-11-09), but it ignored the pose.",
+     "on": "SI-01",
+     "note": "seedream-5-pro-stills.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "image",
+   "billing": "BFL: prepaid credits shared with the Playground. Comfy credits on Router and ComfyUI; prepaid credits on fal, Replicate and OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "BFL's API and the aggregators are built for scripts."
+   },
+   "sources": [
+    "https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3.md",
+    "https://docs.bfl.ml/quick_start/get_started.md",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://openrouter.ai/api/v1/images/models",
+    "https://fal.ai/models?categories=image-to-image",
+    "https://replicate.com/collections/text-to-image",
+    "ComfyUI comfy_api_nodes/nodes_bfl.py (commit 8b0f107)",
+    "our note seedream-5-pro-stills.md"
+   ]
+  },
+  {
+   "id": "flux-2",
+   "name": "FLUX.2",
+   "maker": "Black Forest Labs",
+   "kind": "image",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "Flux2ImageNode"
+   },
+   "unverified": {
+    "router": "The Router reaches FLUX.2; its model path is not in the sources read."
+   },
+   "limits": {
+    "references": 8,
+    "references_note": "[klein] takes 4.",
+    "other": [
+     "Versions [pro], [max], [flex] and [klein] 4B and 9B; [flex] is built for type.",
+     "[klein] 4B is Apache 2.0; [dev] is non-commercial."
+    ]
+   },
+   "measured": [
+    {
+     "text": "WANTED used a local FLUX.2 dev detail pass for enlarging; it applied its prompt to every tile, so naming one person's eye colour gave it to everyone.",
+     "on": "SI-01",
+     "note": "manual/stills"
+    }
+   ],
+   "tested": [],
+   "unit": "image",
+   "billing": "Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI and BFL's API."
+   },
+   "sources": [
+    "https://docs.bfl.ml/flux_2/flux2_overview.md",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "ComfyUI comfy_api_nodes/nodes_bfl.py (commit 8b0f107)",
+    "the kit's manual page stills (si01.py manual stills)"
+   ]
+  },
+  {
+   "id": "ideogram-4.6",
+   "name": "Ideogram 4.6",
+   "maker": "Ideogram",
+   "kind": "image",
+   "stages": [
+    "sheet",
+    "still",
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "ideogram/ideogram-4-6",
+    "comfyui": "IdeogramTextToImageApi",
+    "fal": "ideogram/v4.6/edit",
+    "app": "ideogram"
+   },
+   "modes": {
+    "edit": {
+     "comfyui": "IdeogramEditApi"
+    }
+   },
+   "limits": {
+    "references": 5,
+    "references_note": "The first is the one edited; the Character API on 3.0 takes 1.",
+    "sizes": "Multiples of 32, up to 4096x4096; auto_2k and auto_4k.",
+    "editing": "A precise-edit endpoint and a mask.",
+    "other": [
+     "Ideogram claims 85 % usable character consistency on 4.6."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "image",
+   "billing": "App credits: free weekly credits, and free-plan images are public. API billing unverified.",
+   "automation": {
+    "api": true,
+    "app": "no",
+    "note": "The app's terms ban scripts and bots without written permission."
+   },
+   "sources": [
+    "https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-4-6.md",
+    "https://ideogram.ai/features/character",
+    "https://ideogram.ai/legal/tos",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://fal.ai/models?categories=image-to-image",
+    "ComfyUI comfy_api_nodes/nodes_ideogram.py (commit 8b0f107)"
+   ]
+  },
+  {
+   "id": "recraft-4.1",
+   "name": "Recraft V4.1",
+   "maker": "Recraft",
+   "kind": "image",
+   "stages": [
+    "sheet",
+    "still"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "recraft/recraftv4_1",
+    "comfyui": "RecraftV4TextToImageNode",
+    "fal": "recraft/v4.1/flash/v2",
+    "replicate": "recraft-ai/recraft-v4.1",
+    "openrouter": "recraft/recraft-v4.1",
+    "app": "recraft"
+   },
+   "limits": {
+    "references": 1,
+    "references_note": "Styles take 1 to 10.",
+    "sizes": "V4 1024x1024 and 1536x768; Pro 2048x2048 and 3072x1536.",
+    "other": [
+     "Vector and SVG output."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "image",
+   "billing": "A balance of API units; the app has limited free credits, and free images are public.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "The API is built for scripts; the app's terms are unverified."
+   },
+   "sources": [
+    "https://www.recraft.ai/docs/api-reference/getting-started",
+    "https://www.recraft.ai/docs/plans-and-billing/free-plan",
+    "https://docs.comfy.org/_llms/en/comfy-router.txt",
+    "https://openrouter.ai/api/v1/images/models",
+    "https://fal.ai/models?categories=image-to-image",
+    "https://replicate.com/collections/text-to-image",
+    "ComfyUI comfy_api_nodes/nodes_recraft.py and apis/recraft.py (commit 8b0f107)"
+   ]
+  },
+  {
+   "id": "leonardo-lucid-origin",
+   "name": "Leonardo Lucid Origin",
+   "maker": "Leonardo",
+   "kind": "image",
+   "stages": [
+    "sheet",
+    "still"
+   ],
+   "status": "usable",
+   "routes": {
+    "replicate": "leonardoai/lucid-origin",
+    "app": "leonardo"
+   },
+   "limits": {
+    "references": 1,
+    "references_note": "One style and one content reference.",
+    "sizes": "Up to 3840x3616."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "image",
+   "billing": "API credits, separate from the app's plans; the app gives 150 free tokens a day.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "Leonardo's terms page refused reading."
+   },
+   "sources": [
+    "https://docs.leonardo.ai/docs/getting-started",
+    "https://docs.leonardo.ai/docs/lucid-origin.md",
+    "https://intercom.help/leonardo-ai/en/articles/9044700-tokens-faq",
+    "https://docs.leonardo.ai/docs/nano-banana-pro.md",
+    "https://replicate.com/collections/text-to-image"
+   ]
+  },
+  {
+   "id": "codex-image",
+   "name": "The Codex CLI image tool",
+   "maker": "OpenAI",
+   "kind": "image",
+   "stages": [
+    "sheet",
+    "still"
+   ],
+   "status": "usable",
+   "routes": {
+    "agent": "codex:image"
+   },
+   "limits": {
+    "sizes": "1672x941 was its largest size when our films used it."
+   },
+   "measured": [
+    {
+     "text": "hello, world and WANTED drew their stills with it, 238 prompts in all. Our files do not record which image model sat behind it.",
+     "on": "SI-01",
+     "note": "manual/stills"
+    }
+   ],
+   "tested": [
+    "agent"
+   ],
+   "unit": "image",
+   "billing": "Within the Codex plan.",
+   "automation": {
+    "api": false,
+    "app": "none",
+    "note": "The agent calls its own tool; the files land in drop/ like a paste."
+   },
+   "sources": [
+    "the kit's manual page stills (si01.py manual stills)",
+    "the record of hello-world (si01.py films hello-world --log)",
+    "the record of wanted (si01.py films wanted --log)"
+   ]
+  },
+  {
+   "id": "seedance-2.5",
+   "name": "Seedance 2.5",
+   "maker": "ByteDance",
+   "kind": "video",
+   "stages": [
+    "take",
+    "edit",
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "byteplus/dreamina-seedance-2-5-260628",
+    "comfyui": "ByteDance2FirstLastFrameNode",
+    "byteplus": "dreamina-seedance-2-5-260628",
+    "fal": "bytedance/seedance-2.5/us/reference-to-video",
+    "replicate": "bytedance/seedance-2.5",
+    "openrouter": "bytedance/seedance-2.5",
+    "app": "dreamina"
+   },
+   "modes": {
+    "first-frame": {
+     "comfyui": "ByteDance2FirstLastFrameNode"
+    },
+    "reference": {
+     "comfyui": "ByteDance2ReferenceNodeV2"
+    },
+    "draft-to-final": {
+     "comfyui": "ByteDance2DraftToFinalVideoNode"
+    },
+    "edit": {
+     "comfyui": "ByteDance2ReferenceNodeV2"
+    }
+   },
+   "unverified": {
+    "fal": "This fal endpoint is reference-to-video; first-frame and edit endpoints on fal are not in the sources read.",
+    "openrouter": "OpenRouter takes reference audio only at a public https address; the kit sends no audio there.",
+    "app": "Dreamina has run Seedance 2.5 worldwide since 2026-07-31; its free credits are unverified, and CapCut's rollout list omits North America."
+   },
+   "limits": {
+    "references": 30,
+    "references_note": "30 images, 10 videos and 10 audio, 50 in all; up to 30 s of reference audio or video. First and last frame cannot be mixed with references.",
+    "durations": [
+     4,
+     30
+    ],
+    "resolutions": [
+     "480p",
+     "720p",
+     "1080p and 4K through a 480p draft and a final"
+    ],
+    "audio_input": "reference_audio: music, dialogue, voice, tone or timbre.",
+    "lip_sync": "Mixed: it can copy a clean vocal, and it re-sings others.",
+    "editing": "Edit and extend.",
+    "other": [
+     "It rejects uploaded references that show real human faces.",
+     "Enter a first-frame take 3 frames in.",
+     "Edit mode returns 24 fps.",
+     "On the Router a first-frame take takes no aspect ratio, and a reference video only as a link."
+    ]
+   },
+   "measured": [
+    {
+     "text": "First-frame mode pins the still. Frame 0 is the still, then the picture springs in about 0.7 % over frames 0 to 3, so our cuts enter 3 frames in.",
+     "on": "SI-01",
+     "note": "seedance-frame0-snap.md"
+    },
+    {
+     "text": "Asked events landed 0.2 to 1.9 s off; a first frame frozen mid-action held 31 to 37 frames.",
+     "on": "SI-01",
+     "note": "seedance-events-land-late.md"
+    },
+    {
+     "text": "Draft-to-Final keeps the draft's motion and its event frames.",
+     "on": "SI-01",
+     "note": "comfy-partner-video-lipsync.md"
+    },
+    {
+     "text": "Her red irises turned into glowing eyes unless the prompt said they were natural.",
+     "on": "SI-01",
+     "note": "comfy-partner-video-lipsync.md"
+    },
+    {
+     "text": "Prompt words get drawn or read out: 'holds on her face' gave a jump cut, a camera drone appeared in frame, and Sound lines were read aloud in 3 of 15 takes.",
+     "on": "SI-01",
+     "note": "seedance-cut-and-streak-triggers.md"
+    },
+    {
+     "text": "Through Comfy, 3 to 4 jobs run at once and the rest get HTTP 429.",
+     "on": "SI-01",
+     "note": "comfy-partner-video-lipsync.md"
+    },
+    {
+     "text": "1080p pays off for complex motion.",
+     "on": "SI-01",
+     "note": "seedance-1080p-when-needed.md"
+    },
+    {
+     "text": "On sung shots it re-sang fry and vocoded voices: 5 of 5 failed, twice. A clean voice on the full 1080p model held 2 of 3 seeds (99.7 and 95.5 %) and synced long held notes where H3 lagged.",
+     "on": "our films",
+     "note": "sung-shots-h3-copies-fry-vocal.md"
+    },
+    {
+     "text": "Edit mode is our first choice for repairs: it kept effects, colour, cuts, faces and mouth timing. It returns 24 fps, dropped or squeezed frames (105 for 107, 153 for 158), re-framed a wide part 1.3 to 1.4 times, could not remove a baked-in glow or stop a blink, and refused copyrighted footage.",
+     "on": "our other films",
+     "note": "video-edit-model-choice.md"
+    },
+    {
+     "text": "One 5 s first-frame take through the Router at 480p (168 s): frame 0 was the still, her look held, the camera stayed locked, no cut; her head turned past profile reaching a rail behind her.",
+     "on": "SI-01",
+     "note": "live test 2026-11-27"
+    }
+   ],
+   "tested": [
+    "comfyui",
+    "router"
+   ],
+   "unit": "second",
+   "billing": "BytePlus bills in tokens. Comfy credits on Router and ComfyUI; per second on fal; prepaid credits on Replicate and OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "The APIs are built for scripts; Dreamina's terms on automation are unverified."
+   },
+   "calls": {
+    "byteplus": "POST https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks {\"model\": \"dreamina-seedance-2-5-260628\", \"content\": [text, image_url with role reference_image, audio_url with role reference_audio], \"duration\": 10}; then GET .../tasks/{id}.",
+    "openrouter": "POST https://openrouter.ai/api/v1/videos {\"model\": \"bytedance/seedance-2.5\", ...}; poll polling_url."
+   },
+   "sources": [
+    "https://docs.byteplus.com/docs/en/modelark/seedance-2-5.md",
+    "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+    "https://seed.bytedance.com/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+    "https://www.capcut.com/features/seedance-2-5-for-video-editor",
+    "ByteDance's Seedance 2.5 prompt guide (BytePlus)",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://openrouter.ai/api/v1/videos/models",
+    "https://fal.ai/learn/devs/kling-4-0-vs-seedance-2-5",
+    "https://replicate.com/bytedance/seedance-2.5/llms.txt",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "our note comfy-partner-video-lipsync.md",
+    "our note seedance-frame0-snap.md",
+    "our note seedance-events-land-late.md",
+    "our note seedance-cut-and-streak-triggers.md",
+    "our note seedance-1080p-when-needed.md",
+    "our note sung-shots-h3-copies-fry-vocal.md",
+    "our note video-edit-model-choice.md",
+    "our note seedance-video-edit-fixes.md",
+    "the kit's manual page motion (si01.py manual motion)",
+    "the kit's manual page singing-shot (si01.py manual singing-shot)"
+   ]
+  },
+  {
+   "id": "seedance-2.5-flash",
+   "name": "Seedance 2.5 Flash",
+   "maker": "ByteDance",
+   "kind": "video",
+   "stages": [
+    "take"
+   ],
+   "status": "usable",
+   "routes": {
+    "byteplus": "dreamina-seedance-2-5-flash-261115"
+   },
+   "unverified": {
+    "fal": "fal lists Seedance 2.5 Flash; its id is not in the sources read."
+   },
+   "limits": {
+    "other": [
+     "The BytePlus Seedance 2.5 limits apply; the Flash model's own limits were not read."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "BytePlus bills in tokens.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through BytePlus."
+   },
+   "sources": [
+    "https://docs.byteplus.com/docs/en/modelark/seedance-2-5.md",
+    "https://api.fal.ai/v1/models (searched by name)"
+   ]
+  },
+  {
+   "id": "gemini-omni-1.2",
+   "name": "Gemini Omni Flash 1.2",
+   "maker": "Google",
+   "kind": "video",
+   "stages": [
+    "take"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "gemini-interactions/gemini-omni-1.2-flash",
+    "comfyui": "GeminiVideoOmniV2",
+    "gemini": "gemini-omni-1.2-flash",
+    "openrouter": "google/gemini-omni-1.2-flash",
+    "app": "flow"
+   },
+   "unverified": {
+    "app": "Google Flow, Google Vids and the Gemini app make video; their free caps come from secondary sources.",
+    "fal": "fal lists Gemini Omni Flash; its id is not in the sources read.",
+    "replicate": "Replicate lists Gemini Omni; its id is not in the sources read."
+   },
+   "limits": {
+    "references": 6,
+    "references_note": "3 per character by Google; the ComfyUI node allows 14.",
+    "durations": [
+     3,
+     15
+    ],
+    "resolutions": [
+     "360p",
+     "720p",
+     "1080p and 4K upscaled"
+    ],
+    "audio_input": "Unsupported.",
+    "lip_sync": "No: it takes no sound.",
+    "editing": "Edit and extend to 30 s; uploaded video is not allowed in the EEA, Switzerland or the UK.",
+    "other": [
+     "First and last frame, 3 to 10 s.",
+     "16:9 and 9:16.",
+     "Its output is tagged BT.601 and needs converting.",
+     "gemini-omni-1.1 routes to 1.2 from 2026-12-03."
+    ]
+   },
+   "measured": [
+    {
+     "text": "On 32 shots without talking in one of our films it won 18 (interiors, staging, reveals, fights) and Seedance 2.5 won 11 (camera moves, fleets, close contact).",
+     "on": "our other films",
+     "note": "gemini-omni-vs-seedance.md"
+    },
+    {
+     "text": "It refused two killings, stayed static when a move was asked, and made cloaked figures solid.",
+     "on": "our other films",
+     "note": "gemini-omni-vs-seedance.md"
+    },
+    {
+     "text": "Its takes are tagged BT.601 while Seedance finals are BT.709: convert them as they are cut.",
+     "on": "our other films",
+     "note": "gemini-omni-vs-seedance.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "second",
+   "billing": "Gemini API: output tokens per second of video, no free tier. Comfy credits on Router and ComfyUI; prepaid credits on OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "Google's terms bar automated access against machine-readable instructions."
+   },
+   "calls": {
+    "gemini": "POST https://generativelanguage.googleapis.com/v1beta/interactions {\"model\": \"gemini-omni-1.2-flash\", \"input\": [...], \"response_format\": {\"type\": \"video\", \"delivery\": \"uri\"}}; poll the Files API."
+   },
+   "sources": [
+    "https://aistudio.google.com/docs/omni.md.txt",
+    "https://aistudio.google.com/docs/video.md.txt",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://openrouter.ai/api/v1/videos/models",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "https://support.google.com/gemini/answer/16275805",
+    "our note gemini-omni-vs-seedance.md"
+   ]
+  },
+  {
+   "id": "minimax-h3",
+   "name": "MiniMax H3",
+   "maker": "MiniMax",
+   "kind": "video",
+   "stages": [
+    "take",
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "minimax/minimax-h3",
+    "comfyui": "MinimaxHailuo03ReferenceNode",
+    "minimax": "MiniMax-H3",
+    "openrouter": "minimax/hailuo-3",
+    "app": "hailuo"
+   },
+   "modes": {
+    "reference": {
+     "comfyui": "MinimaxHailuo03ReferenceNode"
+    },
+    "first-frame": {
+     "comfyui": "MinimaxHailuo03FirstLastFrameNode"
+    },
+    "regenerate": {
+     "comfyui": "MinimaxHailuo03RegenerateNode"
+    },
+    "extend": {
+     "comfyui": "MinimaxHailuo03MaxExtendVideoNode"
+    }
+   },
+   "unverified": {
+    "openrouter": "OpenRouter takes reference audio only at a public https address; the kit sends no audio there.",
+    "app": "Which models Hailuo AI runs is unverified.",
+    "fal": "fal lists MiniMax H3; its id is not in the sources read."
+   },
+   "limits": {
+    "references": 9,
+    "references_note": "9 images, 3 videos and 3 audio (15 s of audio in all); first and last frame cannot be mixed with references.",
+    "durations": [
+     4,
+     15
+    ],
+    "resolutions": [
+     "768P",
+     "2K"
+    ],
+    "audio_input": "reference_audio, up to 15 s, never the only reference.",
+    "lip_sync": "Yes: it copies a vocal slice into the take and locks the mouth to it.",
+    "editing": "Extend, Regenerate to 2K, Recast and Insert.",
+    "other": [
+     "Models MiniMax-H3, -Highspeed, -Lite, -Max (5 to 15 s; 480P, 768P) and -Max-Turbo.",
+     "The open H3 weights are under the H3 community licence."
+    ]
+   },
+   "measured": [
+    {
+     "text": "Reference mode copied the vocal into the take and locked the mouth (0.96 and 0.85), held 98 to 100 % on a fry vocal, and kept 19 of 19 talking shots at lag 0, 3 of them drifting partway.",
+     "on": "our films",
+     "note": "comfy-partner-video-lipsync.md"
+    },
+    {
+     "text": "First-last-frame mode reproduces the still at frame 0 (difference 2 to 3).",
+     "on": "SI-01",
+     "note": "comfy-partner-video-lipsync.md"
+    },
+    {
+     "text": "About 20 jobs run at once on one Comfy account.",
+     "on": "SI-01",
+     "note": "comfy-partner-video-lipsync.md"
+    },
+    {
+     "text": "A static sung cel-anime shot came back on twos until the look line asked for animation on ones. A muted lead-in starts late, held notes open about 0.5 s late, and some takes come back inside bars.",
+     "on": "SI-01",
+     "note": "sung-shots-h3-copies-fry-vocal.md"
+    },
+    {
+     "text": "Regenerate to 2K keeps the performance (motion correlation 0.92 to 0.99).",
+     "on": "SI-01",
+     "note": "sung-shots-h3-copies-fry-vocal.md"
+    },
+    {
+     "text": "A retake can come back with audio that is not our vocal.",
+     "on": "SI-01",
+     "note": "h3-retake-audio-mismatch.md"
+    },
+    {
+     "text": "5 of 16 takes at 2K moved their sound 0.5 to 1.5 s later, and the lips followed it.",
+     "on": "our other films",
+     "note": "elevenlabs-v4-voice-acting.md"
+    },
+    {
+     "text": "On the Router a reference take copied a 6 s vocal slice sent inline: lag 0 ms, match 0.97, lips open on all five words (one take). Keyframe and reference roles cannot be mixed in one request.",
+     "on": "SI-01",
+     "note": "live test 2026-11-27"
+    }
+   ],
+   "tested": [
+    "comfyui",
+    "router"
+   ],
+   "unit": "second",
+   "billing": "MiniMax bills per second, pay as you go. Comfy credits on Router and ComfyUI; prepaid credits on OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "The APIs are built for scripts; the app's terms are unverified."
+   },
+   "calls": {
+    "minimax": "POST https://api.minimax.io/v2/video_generation {\"model\": \"MiniMax-H3\", \"content\": [...], \"resolution\": \"2K\", \"duration\": 10}; then GET /v2/query/video_generation/{task_id}. Images and audio go in as data URIs.",
+    "router": "POST https://api.comfy.org/v2/models/minimax/minimax-h3/requests with a MiniMax-style content array; then GET .../requests/{id}/status."
+   },
+   "sources": [
+    "https://platform.minimax.io/docs/guides/video-generation",
+    "https://platform.minimax.io/docs/api-reference/video-generation-v2-create.md",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://docs.comfy.org/development/comfy-router/models/minimax/minimax-h3/code.md",
+    "https://openrouter.ai/api/v1/videos/models",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "our note comfy-partner-video-lipsync.md",
+    "our note sung-shots-h3-copies-fry-vocal.md",
+    "our note h3-retake-audio-mismatch.md",
+    "our note elevenlabs-v4-voice-acting.md",
+    "the kit's manual page singing-shot (si01.py manual singing-shot)",
+    "the kit's manual page motion (si01.py manual motion)"
+   ]
+  },
+  {
+   "id": "h3-max-lip-sync",
+   "name": "MiniMax H3 Max Lip Sync",
+   "maker": "MiniMax",
+   "kind": "lipsync",
+   "stages": [
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "MinimaxHailuo03MaxLipSyncNode",
+    "fal": "minimax/h3-max/lip-sync/image-to-video"
+   },
+   "unverified": {
+    "router": "The Router lists fal/h3-max with text inputs only, so it is no lip-sync route as far as the sources show."
+   },
+   "limits": {
+    "references": 1,
+    "references_note": "One image, and no prompt.",
+    "durations": [
+     5,
+     899
+    ],
+    "resolutions": [
+     "480P",
+     "768P",
+     "1080P",
+     "2K"
+    ],
+    "audio_input": "The audio drives the mouth: 5 to 899 s, and the take is as long as the audio.",
+    "lip_sync": "Yes, from one still, with no camera move.",
+    "other": [
+     "A transcription switch: turn it off on fal."
+    ]
+   },
+   "measured": [
+    {
+     "text": "A 30.24 s vocal gave one 2K take in 145 s, with the framing and the lip sync held.",
+     "on": "our tests",
+     "note": "h3-max-lip-sync-one-shot.md"
+    },
+    {
+     "text": "ADA LOVE made its singing close-ups this way. Its audio check always reads 100 % because the take carries the audio it was sent, so judge the mouth by eye. One panel closed mid-note until it was fed a compressed vocal; on wordless layered parts the compressed copy made her jaw chew sideways.",
+     "on": "SI-01",
+     "note": "lip-sync-node-checks.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "second",
+   "billing": "Per second on fal. Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI and fal."
+   },
+   "calls": {
+    "fal": "POST https://queue.fal.run/minimax/h3-max/lip-sync/image-to-video {\"image_url\": ..., \"audio_url\": ..., \"resolution\": \"2K\", \"enable_transcription\": false}; the status path is unverified, and the files must be at URLs."
+   },
+   "sources": [
+    "https://fal.ai/models/minimax/h3-max/lip-sync/image-to-video/llms.txt",
+    "https://docs.comfy.org/development/comfy-router/models/fal/h3-max/code.md",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "our note h3-max-lip-sync-one-shot.md",
+    "our note lip-sync-node-checks.md",
+    "the kit's manual page singing-shot (si01.py manual singing-shot)",
+    "the record of ada-love (si01.py films ada-love --log)"
+   ]
+  },
+  {
+   "id": "kling-4",
+   "name": "Kling 4.0",
+   "maker": "Kling",
+   "kind": "video",
+   "stages": [
+    "take",
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "kling/kling-4.0",
+    "comfyui": "Kling4ReferenceToVideoNode",
+    "fal": "kling/v4/reference-to-video",
+    "app": "kling"
+   },
+   "modes": {
+    "first-frame": {
+     "comfyui": "Kling4ImageToVideoNode"
+    },
+    "lip-sync": {
+     "router": "kling/videos-lip-sync",
+     "comfyui": "KlingLipSyncAudioToVideoNode"
+    },
+    "avatar": {
+     "router": "kling/videos-avatar-image2video",
+     "comfyui": "KlingAvatarNode"
+    }
+   },
+   "unverified": {
+    "app": "The Kling app's daily credits come from a secondary source.",
+    "replicate": "Replicate lists Kling v4 with lip sync; its id is not in the sources read."
+   },
+   "limits": {
+    "references": 10,
+    "references_note": "10 images, 5 videos, 7 elements and 3 voices; first, middle and last frame.",
+    "durations": [
+     3,
+     30
+    ],
+    "resolutions": [
+     "720p",
+     "4K"
+    ],
+    "audio_input": "Voice ids only in the video model; separate Lip Sync (2 to 60 s, one face) and Avatar (2 to 300 s) modes take audio.",
+    "lip_sync": "On paper, through its Lip Sync and Avatar modes; untested by us.",
+    "editing": "Edit, at the same length."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Kling's API bills in prepaid units. Comfy credits on Router and ComfyUI; per second on fal.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "The APIs are built for scripts; the app's terms are unverified."
+   },
+   "sources": [
+    "https://kling.ai/document-api/api/video/4-0/video-omni.md",
+    "https://kling.ai/document-api/api/video/lip-sync.md",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://fal.ai/learn/devs/kling-4-0-vs-seedance-2-5",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "https://replicate.com/ (the model pages of each maker)"
+   ]
+  },
+  {
+   "id": "runway-aleph2",
+   "name": "Runway Aleph2",
+   "maker": "Runway",
+   "kind": "video",
+   "stages": [
+    "edit"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "runway/aleph2",
+    "comfyui": "RunwayAleph2VideoToVideoNode",
+    "app": "runway"
+   },
+   "modes": {
+    "keyframes": {
+     "comfyui": "RunwayAleph2KeyframeNode"
+    }
+   },
+   "unverified": {
+    "openrouter": "OpenRouter lists Runway Aleph 2; its id is not in the sources read.",
+    "comfyui": "The partner graph runs RunwayAleph2VideoToVideoNode fed by RunwayAleph2KeyframeNode, which makes keyframes only."
+   },
+   "limits": {
+    "durations": [
+     2,
+     30
+    ],
+    "references_note": "Video to video on 2 to 30 s of input, with up to 5 keyframes."
+   },
+   "measured": [
+    {
+     "text": "Second to Seedance 2.5 edit mode for repairs. With 5 keyframes it took a whole take frame for frame.",
+     "on": "our other films",
+     "note": "video-edit-model-choice.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "second",
+   "billing": "Comfy credits on Router and ComfyUI; Runway's own API bills in credits.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "The APIs are built for scripts."
+   },
+   "sources": [
+    "https://docs.dev.runwayml.com/guides/models/",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://openrouter.ai/api/v1/videos/models",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "our note video-edit-model-choice.md"
+   ]
+  },
+  {
+   "id": "runway-gen-4.5",
+   "name": "Runway Gen-4.5",
+   "maker": "Runway",
+   "kind": "video",
+   "stages": [
+    "take"
+   ],
+   "status": "usable",
+   "routes": {
+    "openrouter": "runway/gen-4.5",
+    "app": "runway"
+   },
+   "limits": {
+    "references": 1,
+    "references_note": "A first frame.",
+    "durations": [
+     2,
+     10
+    ],
+    "resolutions": [
+     "720p"
+    ],
+    "audio_input": "None.",
+    "lip_sync": "No."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Prepaid credits on OpenRouter; Runway's own API bills in credits.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "The APIs are built for scripts."
+   },
+   "sources": [
+    "https://docs.dev.runwayml.com/guides/models/",
+    "https://openrouter.ai/api/v1/videos/models"
+   ]
+  },
+  {
+   "id": "veo-3.1",
+   "name": "Veo 3.1",
+   "maker": "Google",
+   "kind": "video",
+   "stages": [
+    "take"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "veo/veo-3.1-generate-001",
+    "comfyui": "Veo3VideoGenerationNode",
+    "openrouter": "google/veo-3.1"
+   },
+   "modes": {
+    "first-last": {
+     "comfyui": "Veo3FirstLastFrameNode"
+    }
+   },
+   "unverified": {
+    "gemini": "The Gemini API's Veo 3.1 previews shut on 2026-10-22; Veo is on Google's Agent Platform only."
+   },
+   "limits": {
+    "references": 1,
+    "durations": [
+     4,
+     6,
+     8
+    ],
+    "resolutions": [
+     "720p",
+     "4K"
+    ],
+    "audio_input": "None.",
+    "lip_sync": "No.",
+    "other": [
+     "Versions veo-3.1-generate, -fast and -lite.",
+     "First and last frame.",
+     "Lengths of 4, 6 or 8 s only; with reference pictures, 8 s only."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits on Router and ComfyUI; prepaid credits on OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through the Router, ComfyUI and OpenRouter."
+   },
+   "sources": [
+    "https://aistudio.google.com/docs/omni.md.txt",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://openrouter.ai/api/v1/videos/models",
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "grok-imagine-video-1.5",
+   "name": "Grok Imagine Video 1.5",
+   "maker": "xAI",
+   "kind": "video",
+   "stages": [
+    "take"
+   ],
+   "status": "ruled out",
+   "why_not": "Rejected in our test for picture faults, and it cannot take our vocal: its audio is its own or a preset voice.",
+   "routes": {
+    "router": "xai/grok-imagine-video-1.5",
+    "comfyui": "GrokVideoNode",
+    "xai": "grok-imagine-video-1.5",
+    "openrouter": "x-ai/grok-imagine-video-1.5",
+    "app": "grok",
+    "agent": "grok-build:/imagine-video"
+   },
+   "modes": {
+    "reference": {
+     "comfyui": "GrokVideoReferenceNode"
+    }
+   },
+   "limits": {
+    "references": 14,
+    "references_note": "The classic model takes 7; references and pinned frames are capped at 720p.",
+    "durations": [
+     1,
+     15
+    ],
+    "resolutions": [
+     "480p",
+     "1080p"
+    ],
+    "audio_input": "Only 3 preset voices.",
+    "lip_sync": "No: the public API cannot sync a mouth to our audio."
+   },
+   "measured": [
+    {
+     "text": "Rejected on one of our films: glass mannequins for invisible guards, extra gun barrels, and its own sound effects on every take.",
+     "on": "our other films",
+     "note": "grok-imagine-video-rejected.md"
+    },
+    {
+     "text": "Grok Build's video tool under a SuperGrok login gave 6 or 10 s at 480p or 720p, with no silent option.",
+     "on": "our tests",
+     "note": "grok-imagine-api-facts.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "second",
+   "billing": "xAI bills per second. Comfy credits on Router and ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "no",
+    "note": "xAI's policy bars bot or script access to its apps, by a search result."
+   },
+   "calls": {
+    "xai": "POST https://api.x.ai/v1/videos/generations {\"model\": \"grok-imagine-video-1.5\", \"prompt\": \"...\", \"reference_images\": [...]}; then GET /v1/videos/{id}."
+   },
+   "sources": [
+    "https://docs.x.ai/developers/model-capabilities/video/generation",
+    "https://docs.x.ai/developers/model-capabilities/video/reference-to-video",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://openrouter.ai/api/v1/videos/models",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "our note grok-imagine-video-rejected.md",
+    "our note grok-imagine-api-facts.md"
+   ]
+  },
+  {
+   "id": "luma-ray-3.2",
+   "name": "Luma Ray 3.2",
+   "maker": "Luma",
+   "kind": "video",
+   "stages": [
+    "take"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "luma_2/ray-3.2",
+    "comfyui": "LumaRay32ImageToVideoNode",
+    "app": "luma"
+   },
+   "modes": {
+    "keyframes": {
+     "comfyui": "LumaRay32KeyframesToVideoNode"
+    }
+   },
+   "limits": {
+    "references_note": "1 to 64 keyframes by its docs, 16 by its launch post; first and last frame at 5 s only.",
+    "durations": [
+     5,
+     10
+    ],
+    "durations_listed": true,
+    "resolutions": [
+     "360p",
+     "1080p"
+    ],
+    "audio_input": "None stated.",
+    "lip_sync": "No.",
+    "editing": "Edit, reframe and extend."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Luma bills credits per 5-second block. Comfy credits on Router and ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "The APIs are built for scripts."
+   },
+   "sources": [
+    "https://docs.agents.lumalabs.ai/guides/videos/generation",
+    "https://lumalabs.ai/news/introducing-ray-3-2",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "pika-h3-flex",
+   "name": "Pika H3 Flex",
+   "maker": "Pika",
+   "kind": "video",
+   "stages": [
+    "take",
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "PikaH3FlexReferenceVideoNode",
+    "app": "pika"
+   },
+   "modes": {
+    "first-frame": {
+     "comfyui": "PikaH3FlexVideoNode"
+    }
+   },
+   "unverified": {
+    "router": "The Router lists pika/pika-h3-flex models; the exact path is not in the sources read.",
+    "app": "The Pika app's Pikaformance takes up to 10 s of audio on the free tier, by a secondary source."
+   },
+   "limits": {
+    "references": 9,
+    "references_note": "9 images, 3 videos and 3 audio.",
+    "durations": [
+     5,
+     15
+    ],
+    "resolutions": [
+     "768p native",
+     "up to 4K hosted"
+    ],
+    "audio_input": "Audio is copied into the output.",
+    "lip_sync": "On paper; untested by us."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Pika's API bills per successful job. Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "unverified",
+    "note": "The APIs are built for scripts."
+   },
+   "sources": [
+    "https://dev.pika.art/models/minimax/h3/text-to-video",
+    "https://huggingface.co/pika-labs/Pika-H3-Flex",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "https://docs.comfy.org/development/comfy-router/models.md"
+   ]
+  },
+  {
+   "id": "wan-3",
+   "name": "Wan 3.0",
+   "maker": "Alibaba",
+   "kind": "video",
+   "stages": [
+    "take"
+   ],
+   "status": "usable",
+   "routes": {
+    "router": "wan/wan3.0-video",
+    "comfyui": "Wan3ReferenceToVideoApi",
+    "fal": "alibaba/wan-3.0/reference-to-video",
+    "openrouter": "alibaba/wan-3.0"
+   },
+   "modes": {
+    "first-frame": {
+     "comfyui": "Wan3ImageToVideoApi"
+    }
+   },
+   "limits": {
+    "references": 10,
+    "references_note": "10 images, 5 videos and 5 audio.",
+    "durations": [
+     2,
+     30
+    ],
+    "resolutions": [
+     "480P",
+     "1080P"
+    ],
+    "audio_input": "Reference audio.",
+    "lip_sync": "Undocumented."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits on Router and ComfyUI; per second on fal; prepaid credits on OpenRouter.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The APIs are built for scripts."
+   },
+   "sources": [
+    "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "https://fal.ai/learn/devs/wan-3-vs-seedance-2-5",
+    "https://openrouter.ai/api/v1/videos/models",
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "omnihuman",
+   "name": "OmniHuman (Dreamina AI Avatar)",
+   "maker": "ByteDance",
+   "kind": "lipsync",
+   "stages": [
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "app": "dreamina"
+   },
+   "unverified": {
+    "router": "The Router lists OmniHuman 2.0; its model path is not in the sources read.",
+    "app": "Dreamina's AI Avatar runs OmniHuman 1.5 on an uploaded song; its limits are unverified."
+   },
+   "limits": {
+    "audio_input": "An uploaded song or voice.",
+    "lip_sync": "On paper; untested by us."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Dreamina credits.",
+   "automation": {
+    "api": false,
+    "app": "unverified",
+    "note": "Dreamina's terms on automation are unverified."
+   },
+   "sources": [
+    "https://www.capcut.com/features/seedance-2-5-for-video-editor",
+    "https://dreamina.capcut.com/ai-video/lip-sync",
+    "https://docs.comfy.org/development/comfy-router/models.md"
+   ]
+  },
+  {
+   "id": "sync-3",
+   "name": "sync.so sync-3",
+   "maker": "sync.",
+   "kind": "lipsync",
+   "stages": [
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "SyncLipSyncNode"
+   },
+   "unverified": {
+    "router": "The Router lists sync-3; its model path is not in the sources read."
+   },
+   "limits": {
+    "audio_input": "Audio laid onto an existing video.",
+    "lip_sync": "Weak in our test."
+   },
+   "measured": [
+    {
+     "text": "It could not override mouth motion already in the take and barely animated vocoded speech.",
+     "on": "SI-01",
+     "note": "comfy-partner-video-lipsync.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "second",
+   "billing": "Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI."
+   },
+   "sources": [
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "our note comfy-partner-video-lipsync.md"
+   ]
+  },
+  {
+   "id": "veed-fabric",
+   "name": "VEED Fabric 1.0",
+   "maker": "VEED",
+   "kind": "lipsync",
+   "stages": [
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "VeedFabricNode"
+   },
+   "limits": {
+    "resolutions": [
+     "up to 720p"
+    ],
+    "audio_input": "An image or video plus our audio.",
+    "lip_sync": "On paper; untested by us."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI."
+   },
+   "sources": [
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "heygen-talking-photo",
+   "name": "HeyGen Talking Photo",
+   "maker": "HeyGen",
+   "kind": "lipsync",
+   "stages": [
+    "talk",
+    "sung"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "HeyGenTalkingPhotoNode"
+   },
+   "limits": {
+    "audio_input": "An image plus our audio.",
+    "lip_sync": "On paper; untested by us."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI."
+   },
+   "sources": [
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "ltx-2.5-audio",
+   "name": "LTX 2.5 Audio To Video",
+   "maker": "Lightricks",
+   "kind": "lipsync",
+   "stages": [
+    "sung",
+    "talk"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "LtxApi25AudioToVideo"
+   },
+   "limits": {
+    "durations": [
+     2,
+     20
+    ],
+    "audio_input": "An image plus our audio.",
+    "lip_sync": "On paper; untested by us."
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI."
+   },
+   "sources": [
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "sora-2",
+   "name": "Sora 2",
+   "maker": "OpenAI",
+   "kind": "video",
+   "stages": [],
+   "status": "shut",
+   "why_not": "The Sora 2 API shut on 2026-09-24, and the app was pulled (announced 2026-03-24).",
+   "routes": {},
+   "limits": {},
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "None.",
+   "automation": {
+    "api": false,
+    "app": "none",
+    "note": "Shut."
+   },
+   "sources": [
+    "https://developers.openai.com/api/docs/guides/video-generation",
+    "https://npr.org/2026/03/25/g-s1-115055/openai-pulls-the-plug-on-sora-the-viral-ai-video-app-that-sparked-deepfake-concerns"
+   ]
+  },
+  {
+   "id": "suno",
+   "name": "Suno",
+   "maker": "Suno",
+   "kind": "song",
+   "stages": [
+    "song"
+   ],
+   "status": "usable",
+   "routes": {
+    "app": "suno",
+    "agent": "suno-mcp:audio-create"
+   },
+   "unverified": {
+    "agent": "Suno's MCP is in beta, with an early-access sign-up."
+   },
+   "limits": {
+    "durations": [
+     15,
+     360
+    ],
+    "references_note": "Up to 10 library songs as references; uploads, covers, extensions, mashups and MIDI in.",
+    "other": [
+     "Lyrics up to 5,000 characters, style up to 1,000, an exclude list, Variety 0 to 4.",
+     "Models v6 and v6-wild on Pro and Premier, v6-mini on every plan, songs up to 8 minutes; the MCP asks for 15 to 360 s.",
+     "Two songs per call.",
+     "Videos of 5 to 15 s, where mouths may move but lip sync is not promised."
+    ]
+   },
+   "measured": [
+    {
+     "text": "Our films' songs were made on Suno.",
+     "on": "SI-01",
+     "note": "user-suno-songs.md"
+    },
+    {
+     "text": "On v6 artist names are blocked, the first style words weigh most, negatives belong in Exclude, and Variety 0 keeps the tags.",
+     "on": "our tests",
+     "note": "suno-v6-prompting.md"
+    },
+    {
+     "text": "The tempo asked and the tempo got differ: 160 BPM asked gave 162.70 on hello, world, and 170 gave 133.996 on WILL I BE OKAY.",
+     "on": "SI-01",
+     "note": "manual/song"
+    }
+   ],
+   "tested": [
+    "app"
+   ],
+   "unit": "song",
+   "billing": "Subscription credits (Free, Pro, Premier, Platinum). Free and Basic songs are personal and non-commercial; Pro and Premier songs get commercial use after a permitted download.",
+   "automation": {
+    "api": false,
+    "app": "no",
+    "note": "The official MCP is the agent's route. The terms bar robots, scraping and content got through any means not intentionally made available, which rules out unofficial wrappers. A REST API is in beta for select partners."
+   },
+   "calls": {
+    "agent": "audio-create, then poll GET /v0/audio/{id} until it is streaming."
+   },
+   "sources": [
+    "Suno's MCP tool descriptions (audio-create, audio-stems-create, audio-lyrics-alignment, audio-analysis, audio-download, sounds-create, speech-create), read 2026-11-27, not called",
+    "https://suno.com/mcp",
+    "https://www.musicbusinessworldwide.com/sunos-new-mcp-tool-lets-users-make-songs-inside-chatgpt-claude-and-gemini-as-its-developer-api-gets-a-sign-in-portal-but-remains-in-beta",
+    "https://suno.com/terms",
+    "https://help.suno.com/en/articles/14617153",
+    "our note suno-v6-prompting.md",
+    "our note user-suno-songs.md",
+    "the kit's manual page song (si01.py manual song)"
+   ]
+  },
+  {
+   "id": "elevenlabs-music",
+   "name": "ElevenLabs Music",
+   "maker": "ElevenLabs",
+   "kind": "song",
+   "stages": [
+    "song"
+   ],
+   "status": "usable",
+   "routes": {
+    "elevenlabs": "music_v2_5",
+    "fal": "fal-ai/elevenlabs/music",
+    "replicate": "elevenlabs/music"
+   },
+   "limits": {
+    "durations": [
+     3,
+     300
+    ],
+    "audio_input": "A copyright-screened audio reference of about 30 s.",
+    "other": [
+     "The API takes 3,000 to 600,000 ms; the capability page says 3 s to 5 minutes.",
+     "Send model_id: music_v1 is still the API default and goes on 2027-01-31.",
+     "with_timestamps gives word times on /v1/music/detailed and on /v1/music/upload for any uploaded song.",
+     "Composition plans and section inpainting."
+    ]
+   },
+   "measured": [
+    {
+     "text": "It followed an arrangement MiniMax ignored and sang all 43 test words; a 276 s song came back in 26 s.",
+     "on": "our tests",
+     "note": "music-gen-options.md"
+    },
+    {
+     "text": "Real song lyrics were refused as copyrighted material, and famous recordings were refused on upload. Plans hold up to 30 chunks of 3 to 120 s, and the first chunk's styles set the genre. Pro allows 2 requests at once.",
+     "on": "our tests",
+     "note": "music-gen-options.md"
+    }
+   ],
+   "tested": [
+    "elevenlabs"
+   ],
+   "unit": "second",
+   "billing": "Per minute of music; a commercial licence on Starter and up. Prepaid credits on fal and Replicate.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The API is for paid subscribers; a hosted MCP signs in with OAuth."
+   },
+   "calls": {
+    "elevenlabs": "POST https://api.elevenlabs.io/v1/music/detailed with xi-api-key, {\"prompt\": \"...\", \"music_length_ms\": 180000, \"model_id\": \"music_v2_5\", \"with_timestamps\": true}; multipart/mixed JSON and audio come back."
+   },
+   "sources": [
+    "https://elevenlabs.io/docs/capabilities/music.md",
+    "https://elevenlabs.io/docs/api-reference/music/compose-detailed.md",
+    "https://elevenlabs.io/docs/api-reference/music/upload.md",
+    "https://elevenlabs.io/docs/overview/models.md",
+    "https://elevenlabs.io/pricing/api",
+    "https://fal.ai/explore/audio-models",
+    "https://replicate.com/collections/ai-music-generation",
+    "our note music-gen-options.md"
+   ]
+  },
+  {
+   "id": "lyria-3.5",
+   "name": "Lyria 3.5",
+   "maker": "Google",
+   "kind": "song",
+   "stages": [
+    "song"
+   ],
+   "status": "usable",
+   "routes": {
+    "gemini": "lyria-3.5",
+    "replicate": "google/lyria-3.5"
+   },
+   "limits": {
+    "audio_input": "None; up to 10 images can set the mood.",
+    "other": [
+     "A full song of a couple of minutes; lyria-3-clip-preview gives 30 s.",
+     "Vocals and its own lyrics with section tags; instrumental on request.",
+     "44.1 kHz stereo MP3 or WAV; lyrics and structure come back as JSON, with no word times.",
+     "SynthID; no editing in turns; artist voices and copyrighted lyrics are blocked."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "song",
+   "billing": "Per song, with no free tier. Prepaid credits on Replicate.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The Gemini API is built for scripts."
+   },
+   "calls": {
+    "gemini": "POST https://generativelanguage.googleapis.com/v1beta/interactions with x-goog-api-key and Api-Revision: 2026-05-20, {\"model\": \"lyria-3.5\", \"input\": \"...\"}; base64 audio comes back."
+   },
+   "sources": [
+    "https://aistudio.google.com/docs/music-generation.md.txt",
+    "https://aistudio.google.com/docs/pricing",
+    "https://replicate.com/collections/ai-music-generation"
+   ]
+  },
+  {
+   "id": "minimax-music-3",
+   "name": "MiniMax Music 3",
+   "maker": "MiniMax",
+   "kind": "song",
+   "stages": [
+    "song"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "ComfyCloudMiniMaxMusic3TextToAudioNode",
+    "fal": "fal-ai/minimax-music/v2.6",
+    "replicate": "minimax/music-2.5"
+   },
+   "unverified": {
+    "comfyui": "This is a Comfy Cloud node billed per GPU second, not a partner node.",
+    "fal": "The fal and Replicate ids run earlier MiniMax music versions.",
+    "minimax": "MiniMax's own music API takes no new users since 2026-08-20."
+   },
+   "limits": {
+    "other": [
+     "A prompt and lyrics, up to 360 s on Comfy Cloud; music-cover takes 6 s to 6 minutes of reference audio.",
+     "No music node in ComfyUI takes audio in."
+    ]
+   },
+   "measured": [
+    {
+     "text": "Comfy Cloud's Music 3 sang 43 of 43 test words in 37 s, but in 14 steering takes it always added a band and ignored 'no drums'.",
+     "on": "our tests",
+     "note": "music-gen-options.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "second",
+   "billing": "Comfy Cloud bills per GPU second; per audio on fal.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "MiniMax points new users to its MiniMax Audio web app and the open Music 3 weights."
+   },
+   "sources": [
+    "https://platform.minimax.io/docs/guides/music-generation",
+    "https://platform.minimax.io/docs/api-reference/music-generation.md",
+    "https://docs.comfy.org/built-in-nodes/ComfyCloudMiniMaxMusic3TextToAudioNode.md",
+    "https://fal.ai/models/fal-ai/minimax-music/v2.6/llms.txt",
+    "https://replicate.com/collections/ai-music-generation",
+    "our note music-gen-options.md"
+   ]
+  },
+  {
+   "id": "pika-music",
+   "name": "Pika music",
+   "maker": "Pika",
+   "kind": "song",
+   "stages": [
+    "song"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "PikaMusicNode"
+   },
+   "unverified": {
+    "router": "The Router lists Pika music; its model path is not in the sources read.",
+    "comfyui": "Its specs were not read."
+   },
+   "limits": {},
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI."
+   },
+   "sources": [
+    "https://docs.comfy.org/_llms/en/built-in-nodes/nodes/partner.txt",
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "udio",
+   "name": "Udio",
+   "maker": "Udio",
+   "kind": "song",
+   "stages": [],
+   "status": "ruled out",
+   "why_not": "No API, and downloads of audio, video and stems are disabled; its planned app keeps songs inside it.",
+   "routes": {},
+   "limits": {},
+   "measured": [],
+   "tested": [],
+   "unit": "song",
+   "billing": "None for this kit.",
+   "automation": {
+    "api": false,
+    "app": "none",
+    "note": "No API found."
+   },
+   "sources": [
+    "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership"
+   ]
+  },
+  {
+   "id": "elevenlabs-v4",
+   "name": "ElevenLabs v4",
+   "maker": "ElevenLabs",
+   "kind": "voice",
+   "stages": [
+    "voice"
+   ],
+   "status": "usable",
+   "routes": {
+    "elevenlabs": "eleven_v4",
+    "router": "elevenlabs/eleven_v4",
+    "comfyui": "ElevenLabsTextToSpeech"
+   },
+   "modes": {
+    "dialogue": {
+     "comfyui": "ElevenLabsTextToDialogue"
+    },
+    "voice-design": {
+     "elevenlabs": "eleven_ttv_v3"
+    }
+   },
+   "unverified": {
+    "router": "The Router documents elevenlabs/eleven_v4 ({text, voice_id}, raw audio back, synchronous only). Not run yet."
+   },
+   "limits": {
+    "other": [
+     "Up to 100,000 characters a request, 90 or more languages.",
+     "Send model_id: the API's default is eleven_multilingual_v2.",
+     "Text to Dialogue (v4 and v3) gives voice segments and character timing: up to 10 voices and about 2,000 characters a request.",
+     "Voice design runs on eleven_ttv_v3."
+    ]
+   },
+   "measured": [
+    {
+     "text": "One rich tag at the start of each sentence acts best. A tag inside a sentence made v4 repeat the line up to 8 times or read the tag aloud; tags were not billed.",
+     "on": "our other films",
+     "note": "elevenlabs-v4-voice-acting.md"
+    },
+    {
+     "text": "Dialogue segments leak their neighbours' words: cut at the longest silence between aligned words. Library voices work in the API without adding them; ComfyUI's nodes offered only 21 stock voices.",
+     "on": "our other films",
+     "note": "elevenlabs-v4-voice-acting.md"
+    },
+    {
+     "text": "A fixed-time split clipped a word that a transcript read whole: check each file's last 50 ms.",
+     "on": "our other films",
+     "note": "split-recordings-clip-words.md"
+    },
+    {
+     "text": "Regenerate a whole line; never splice in a word.",
+     "on": "our other films",
+     "note": "voice-replace-full-line.md"
+    },
+    {
+     "text": "A transcript spells a mispronounced name correctly, so names need a listen.",
+     "on": "our other films",
+     "note": "grok-godot-pronunciation.md"
+    }
+   ],
+   "tested": [
+    "elevenlabs",
+    "comfyui"
+   ],
+   "unit": "character",
+   "billing": "Plan credits plus pay as you go, per 1,000 characters, with a free tier; commercial rights on paid plans only. Comfy credits on Router and ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The API is built for scripts."
+   },
+   "calls": {
+    "elevenlabs": "POST https://api.elevenlabs.io/v1/text-to-speech/{voice_id} with xi-api-key, {\"text\": \"...\", \"model_id\": \"eleven_v4\"}; dialogue goes to /v1/text-to-dialogue/with-timestamps."
+   },
+   "sources": [
+    "https://elevenlabs.io/docs/overview/models.md",
+    "https://elevenlabs.io/docs/api-reference/text-to-speech/convert.md",
+    "https://elevenlabs.io/docs/capabilities/text-to-dialogue.md",
+    "https://elevenlabs.io/pricing/api",
+    "https://docs.comfy.org/built-in-nodes/ElevenLabsTextToSpeech.md",
+    "https://docs.comfy.org/development/comfy-router/models.md",
+    "our note elevenlabs-v4-voice-acting.md",
+    "our note split-recordings-clip-words.md",
+    "our note voice-replace-full-line.md",
+    "our note grok-godot-pronunciation.md"
+   ]
+  },
+  {
+   "id": "gemini-tts",
+   "name": "Gemini 3.8 Flash TTS",
+   "maker": "Google",
+   "kind": "voice",
+   "stages": [
+    "voice"
+   ],
+   "status": "usable",
+   "routes": {
+    "gemini": "gemini-3.8-flash-tts",
+    "replicate": "google/gemini-3.8-flash-tts"
+   },
+   "limits": {
+    "other": [
+     "130 or more languages; 30 voices plus a library, and stored custom voices.",
+     "At most 2 speakers a request, a style per turn, inline events such as <laugh>.",
+     "24 kHz mono WAV."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "character",
+   "billing": "Per token, with a free tier. Prepaid credits on Replicate.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The API is built for scripts."
+   },
+   "calls": {
+    "gemini": "The interactions endpoint with {\"model\": \"gemini-3.8-flash-tts\", \"input\": ..., \"response_format\": {\"type\": \"audio\"}, \"generation_config\": {\"speech_config\": [{\"voice\": \"Kore\"}]}}."
+   },
+   "sources": [
+    "https://aistudio.google.com/docs/speech-generation.md.txt",
+    "https://aistudio.google.com/docs/pricing",
+    "https://replicate.com/collections/text-to-speech",
+    "https://openrouter.ai/collections/audio-models"
+   ]
+  },
+  {
+   "id": "xai-tts",
+   "name": "xAI text to speech",
+   "maker": "xAI",
+   "kind": "voice",
+   "stages": [
+    "voice"
+   ],
+   "status": "usable",
+   "routes": {
+    "xai": "tts",
+    "fal": "xai/tts/v1"
+   },
+   "unverified": {
+    "xai": "The request has no model field: tts names the endpoint, POST /v1/tts with a voice_id."
+   },
+   "limits": {
+    "other": [
+     "Up to 60,000 characters; tags such as [laugh] and <whisper>; up to 48 kHz; character timestamps.",
+     "Voices eve, ara, rex, sal and leo; custom voices from a recording of up to 120 s."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "character",
+   "billing": "Per input character.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The API is built for scripts."
+   },
+   "calls": {
+    "xai": "POST https://api.x.ai/v1/tts {\"text\": \"...\", \"voice_id\": \"eve\", \"language\": \"en\", \"with_timestamps\": true}."
+   },
+   "sources": [
+    "https://docs.x.ai/developers/model-capabilities/audio/text-to-speech.md",
+    "https://docs.x.ai/developers/model-capabilities/audio/voice.md",
+    "https://fal.ai/docs/model-api-reference/audio-api/xai-tts.md"
+   ]
+  },
+  {
+   "id": "suno-speech",
+   "name": "Suno speech",
+   "maker": "Suno",
+   "kind": "voice",
+   "stages": [
+    "voice"
+   ],
+   "status": "usable",
+   "routes": {
+    "agent": "suno-mcp:speech-create"
+   },
+   "unverified": {
+    "agent": "Speech runs on plans with the speech grant."
+   },
+   "limits": {
+    "other": [
+     "Speaks a script or writes one, with an optional music bed."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Suno plan credits.",
+   "automation": {
+    "api": false,
+    "app": "no",
+    "note": "Through Suno's MCP only."
+   },
+   "sources": [
+    "Suno's MCP tool descriptions (audio-create, audio-stems-create, audio-lyrics-alignment, audio-analysis, audio-download, sounds-create, speech-create), read 2026-11-27, not called"
+   ]
+  },
+  {
+   "id": "openai-tts",
+   "name": "OpenAI speech",
+   "maker": "OpenAI",
+   "kind": "voice",
+   "stages": [],
+   "status": "ruled out",
+   "why_not": "gpt-4o-mini-tts, tts-1 and tts-1-hd shut down on 2027-01-06, and listeners must be told the voice is AI.",
+   "routes": {
+    "openai": "gpt-4o-mini-tts"
+   },
+   "limits": {},
+   "measured": [],
+   "tested": [],
+   "unit": "character",
+   "billing": "Per OpenAI's price list.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Shutting down."
+   },
+   "sources": [
+    "https://developers.openai.com/api/docs/guides/text-to-speech"
+   ]
+  },
+  {
+   "id": "elevenlabs-sfx",
+   "name": "ElevenLabs Sound Effects v3",
+   "maker": "ElevenLabs",
+   "kind": "sfx",
+   "stages": [
+    "sfx"
+   ],
+   "status": "usable",
+   "routes": {
+    "elevenlabs": "eleven_text_to_sound_v3",
+    "router": "elevenlabs/eleven_sfx_v3",
+    "comfyui": "ElevenLabsTextToSoundEffects"
+   },
+   "modes": {
+    "v2": {
+     "elevenlabs": "eleven_text_to_sound_v2",
+     "router": "elevenlabs/eleven_sfx_v2"
+    }
+   },
+   "unverified": {
+    "router": "The Router documents elevenlabs/eleven_sfx_v3 ({text, duration_seconds 0.5 to 30}, raw audio, synchronous only). Not run yet."
+   },
+   "limits": {
+    "durations": [
+     0.5,
+     30
+    ],
+    "other": [
+     "Loops; MP3 or 48 kHz WAV.",
+     "v2 is still the API default and goes on 2027-03-01: send the model id."
+    ]
+   },
+   "measured": [
+    {
+     "text": "Absolutely Right and NOT ABOVE YOU used ElevenLabs Sound Effects v2 under the untouched song; which route ran them is not recorded.",
+     "on": "SI-01",
+     "note": "films/absolutely-right"
+    }
+   ],
+   "tested": [],
+   "unit": "second",
+   "billing": "Per minute. Comfy credits on Router and ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The APIs are built for scripts."
+   },
+   "calls": {
+    "router": "POST https://api.comfy.org/v2/models/elevenlabs/eleven_sfx_v2 with X-API-Key, {\"text\": \"...\", \"duration_seconds\": 4}; raw audio comes back."
+   },
+   "sources": [
+    "https://elevenlabs.io/docs/capabilities/sound-effects.md",
+    "https://elevenlabs.io/pricing/api",
+    "https://docs.comfy.org/development/comfy-router/models/elevenlabs/eleven-sfx-v2/code.md",
+    "https://docs.comfy.org/_llms/en/built-in-nodes/nodes/partner.txt",
+    "the record of absolutely-right (si01.py films absolutely-right --log)",
+    "the record of not-above-you (si01.py films not-above-you --log)"
+   ]
+  },
+  {
+   "id": "suno-sounds",
+   "name": "Suno Sounds",
+   "maker": "Suno",
+   "kind": "sfx",
+   "stages": [
+    "sfx"
+   ],
+   "status": "usable",
+   "routes": {
+    "agent": "suno-mcp:sounds-create"
+   },
+   "unverified": {
+    "agent": "Sounds run on Pro and up."
+   },
+   "limits": {
+    "other": [
+     "Two one-shots or loops at a tempo and key."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Suno plan credits.",
+   "automation": {
+    "api": false,
+    "app": "no",
+    "note": "Through Suno's MCP only."
+   },
+   "sources": [
+    "Suno's MCP tool descriptions (audio-create, audio-stems-create, audio-lyrics-alignment, audio-analysis, audio-download, sounds-create, speech-create), read 2026-11-27, not called"
+   ]
+  },
+  {
+   "id": "mirelo",
+   "name": "Mirelo sound effects",
+   "maker": "Mirelo",
+   "kind": "sfx",
+   "stages": [
+    "sfx"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "MireloTextToSFX"
+   },
+   "modes": {
+    "from-video": {
+     "comfyui": "MireloVideoToSFX"
+    }
+   },
+   "unverified": {
+    "comfyui": "Its specs were not read."
+   },
+   "limits": {},
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI."
+   },
+   "sources": [
+    "https://docs.comfy.org/_llms/en/built-in-nodes/nodes/partner.txt",
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "pika-sfx",
+   "name": "Pika sound effects",
+   "maker": "Pika",
+   "kind": "sfx",
+   "stages": [
+    "sfx"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "PikaSFXNode"
+   },
+   "unverified": {
+    "router": "The Router lists Pika SFX; its model path is not in the sources read.",
+    "comfyui": "Its specs were not read."
+   },
+   "limits": {},
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI."
+   },
+   "sources": [
+    "https://docs.comfy.org/_llms/en/built-in-nodes/nodes/partner.txt",
+    "ComfyUI node listing (object_info), saved 2026-11-14"
+   ]
+  },
+  {
+   "id": "sonilo",
+   "name": "Sonilo",
+   "maker": "Sonilo",
+   "kind": "sfx",
+   "stages": [
+    "sfx"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "SoniloVideoToMusic"
+   },
+   "modes": {
+    "from-text": {
+     "comfyui": "SoniloTextToMusic"
+    }
+   },
+   "unverified": {
+    "comfyui": "Comfy's partner-node docs list Sonilo for sound; the node listing we read shows only its music nodes, which make instrumental music. Its specs were not read."
+   },
+   "limits": {},
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Comfy credits.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through ComfyUI."
+   },
+   "sources": [
+    "https://docs.comfy.org/_llms/en/built-in-nodes/nodes/partner.txt",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "our note music-gen-options.md"
+   ]
+  },
+  {
+   "id": "stable-audio-2.5",
+   "name": "Stable Audio 2.5",
+   "maker": "Stability AI",
+   "kind": "sfx",
+   "stages": [
+    "sfx"
+   ],
+   "status": "usable",
+   "routes": {
+    "replicate": "stability-ai/stable-audio-2.5"
+   },
+   "unverified": {
+    "replicate": "Its specs were not read."
+   },
+   "limits": {},
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Prepaid credits on Replicate.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "Reached through Replicate."
+   },
+   "sources": [
+    "https://replicate.com/collections/ai-music-generation"
+   ]
+  },
+  {
+   "id": "suno-align",
+   "name": "Suno word alignment, analysis and stems",
+   "maker": "Suno",
+   "kind": "map",
+   "stages": [
+    "map"
+   ],
+   "gives": [
+    "words",
+    "beats",
+    "sections",
+    "stems"
+   ],
+   "status": "usable",
+   "routes": {
+    "agent": "suno-mcp:audio-lyrics-alignment"
+   },
+   "modes": {
+    "beats": {
+     "agent": "suno-mcp:audio-analysis"
+    },
+    "stems": {
+     "agent": "suno-mcp:audio-stems-create"
+    }
+   },
+   "unverified": {
+    "agent": "Suno's MCP is in beta."
+   },
+   "limits": {
+    "other": [
+     "For Suno songs only: each sung word's span, with success false where it guessed; uploads that were never aligned answer unavailable.",
+     "Free analysis: every beat with its place in the bar, BPM, meter, key and labelled sections.",
+     "Stems on Pro and Premier: vocals and instrumental, or 12 parts, for songs up to 16 minutes; two takes."
+    ]
+   },
+   "measured": [
+    {
+     "text": "On a 4 min 12 s song of ours: the alignment was complete on the first read, 577 word pieces, every one aligned; joined into words, their starts sat a median 61 ms (90th percentile 240 ms) from our song map's. The analysis was complete 92 s after its first read (334 beats, 79.3 BPM, 13 sections). A two-stem split was complete within 70 s, and its stems line up with the song at 0 ms.",
+     "on": "our films",
+     "note": "live test 2026-11-27"
+    }
+   ],
+   "tested": [
+    "agent"
+   ],
+   "unit": "song",
+   "billing": "Alignment and analysis are free; stems spend plan credits.",
+   "automation": {
+    "api": false,
+    "app": "no",
+    "note": "Through Suno's MCP only."
+   },
+   "calls": {
+    "agent": "Words from GET /v0/audio/{id}/lyrics-alignment."
+   },
+   "sources": [
+    "Suno's MCP tool descriptions (audio-create, audio-stems-create, audio-lyrics-alignment, audio-analysis, audio-download, sounds-create, speech-create), read 2026-11-27, not called",
+    "https://help.suno.com/en/articles/13925185"
+   ]
+  },
+  {
+   "id": "elevenlabs-align",
+   "name": "ElevenLabs forced alignment",
+   "maker": "ElevenLabs",
+   "kind": "map",
+   "stages": [
+    "map"
+   ],
+   "gives": [
+    "words"
+   ],
+   "status": "usable",
+   "routes": {
+    "elevenlabs": "forced-alignment",
+    "fal": "fal-ai/elevenlabs/forced-alignment"
+   },
+   "unverified": {
+    "elevenlabs": "The request names an endpoint, POST /v1/forced-alignment, not a model. Its docs do not mention singing."
+   },
+   "limits": {
+    "other": [
+     "Audio plus the known text: start, end and loss per word; up to 10 hours.",
+     "ElevenLabs also gives word times for a whole uploaded song through /v1/music/upload, with a copyright screen."
+    ]
+   },
+   "measured": [
+    {
+     "text": "On 30 s of a sung vocal stem (100 words) it timed 100 of 100 words; starts sat a median 72 ms (90th percentile 178 ms) from our song map's, mostly later.",
+     "on": "our films",
+     "note": "live test 2026-11-27"
+    }
+   ],
+   "tested": [
+    "elevenlabs"
+   ],
+   "unit": "second",
+   "billing": "Per hour of audio, billed per second. Per hour, rounded up, on fal.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The API is built for scripts."
+   },
+   "calls": {
+    "elevenlabs": "POST https://api.elevenlabs.io/v1/forced-alignment, multipart with the audio as file and the lyric as text."
+   },
+   "sources": [
+    "https://elevenlabs.io/docs/api-reference/forced-alignment/create.md",
+    "https://elevenlabs.io/docs/api-reference/music/upload.md",
+    "https://elevenlabs.io/pricing/api",
+    "https://fal.ai/models/fal-ai/elevenlabs/forced-alignment/llms.txt"
+   ]
+  },
+  {
+   "id": "elevenlabs-stems",
+   "name": "ElevenLabs stem separation",
+   "maker": "ElevenLabs",
+   "kind": "map",
+   "stages": [
+    "map"
+   ],
+   "gives": [
+    "stems"
+   ],
+   "status": "usable",
+   "routes": {
+    "elevenlabs": "stem-separation"
+   },
+   "unverified": {
+    "elevenlabs": "The request names an endpoint, POST /v1/music/stem-separation; the set of stems is not documented."
+   },
+   "limits": {
+    "other": [
+     "An uploaded file in, a ZIP of stems back."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "ElevenLabs plan credits.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The API is built for scripts."
+   },
+   "sources": [
+    "https://elevenlabs.io/docs/api-reference/music/separate-stems.md"
+   ]
+  },
+  {
+   "id": "elevenlabs-scribe",
+   "name": "ElevenLabs speech to text",
+   "maker": "ElevenLabs",
+   "kind": "map",
+   "stages": [
+    "map"
+   ],
+   "gives": [
+    "words"
+   ],
+   "status": "usable",
+   "routes": {
+    "elevenlabs": "scribe_v3",
+    "comfyui": "ElevenLabsSpeechToText"
+   },
+   "unverified": {
+    "elevenlabs": "ElevenLabs documents scribe_v3 for POST /v1/speech-to-text; the ComfyUI node offers scribe_v2 only."
+   },
+   "limits": {
+    "other": [
+     "Word times and audio events; the ComfyUI node returns words_json.",
+     "In our tests with WhisperX, raw transcription over music invented and stretched words: align the known lyric, and use a transcript only to check it."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Per hour of audio. Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The APIs are built for scripts."
+   },
+   "sources": [
+    "https://elevenlabs.io/docs/capabilities/speech-to-text.md",
+    "https://docs.comfy.org/built-in-nodes/ElevenLabsSpeechToText.md",
+    "our note whisperx-hallucinates-repeats-over-music.md"
+   ]
+  },
+  {
+   "id": "whisper-cpu",
+   "name": "faster-whisper on this computer",
+   "maker": "SYSTRAN (faster-whisper)",
+   "kind": "map",
+   "stages": [
+    "map"
+   ],
+   "gives": [
+    "words"
+   ],
+   "status": "usable",
+   "routes": {
+    "local": "faster-whisper"
+   },
+   "needs": {
+    "module": "faster_whisper",
+    "install": "pip install faster-whisper"
+   },
+   "limits": {
+    "other": [
+     "No PyTorch and no system FFmpeg needed.",
+     "Its README: 13 minutes of audio with the small model on 8 threads of an i7-12700K took 1 min 42 s at int8 and 51 s batched; whisper.cpp took 2 min 5 s. Not measured on singing, and not by us.",
+     "whisper.cpp with the 142 MiB base or 466 MiB small model and -ml 1 gives experimental word times."
+    ]
+   },
+   "measured": [
+    {
+     "text": "Over music, WhisperX wrote one line 20 times where 3 were sung, held a word 8 s over noise and placed words 0.1 to 0.3 s late: align the known lyric and check long words and repeats against the vocal stem's level.",
+     "on": "our other films",
+     "note": "whisperx-hallucinates-repeats-over-music.md"
+    },
+    {
+     "text": "Decode the song once to WAV and time and cut from that file: a transcript of a stitched capture drifted 4 to 12 s from ffmpeg's clock.",
+     "on": "our other films",
+     "note": "whisper-clock-vs-container-clock.md"
+    }
+   ],
+   "tested": [],
+   "unit": "second",
+   "billing": "Free; it runs on this computer.",
+   "automation": {
+    "api": false,
+    "app": "none",
+    "note": "A program on this computer."
+   },
+   "sources": [
+    "README of github.com/SYSTRAN/faster-whisper",
+    "README of github.com/ggml-org/whisper.cpp",
+    "our note whisperx-hallucinates-repeats-over-music.md",
+    "our note whisperx-stretched-words-early-captions.md",
+    "our note whisper-clock-vs-container-clock.md"
+   ]
+  },
+  {
+   "id": "demucs-cpu",
+   "name": "Demucs",
+   "maker": "Meta (Demucs)",
+   "kind": "map",
+   "stages": [
+    "map"
+   ],
+   "gives": [
+    "stems"
+   ],
+   "status": "usable",
+   "routes": {
+    "local": "demucs",
+    "fal": "fal-ai/demucs",
+    "replicate": "ryan5453/demucs"
+   },
+   "needs": {
+    "module": "demucs",
+    "install": "pip install demucs, with torch from https://download.pytorch.org/whl/cpu"
+   },
+   "unverified": {
+    "fal": "fal takes the song at a URL only.",
+    "local": "Install sizes are unverified."
+   },
+   "limits": {
+    "other": [
+     "Its README: on a CPU, about 1.5 times the song's length; htdemucs_ft takes 4 times longer.",
+     "demucs.cpp on a 16-core Ryzen 5950X split a 4-minute song in 10 min 23 s on one thread and 4 min 9 s on four.",
+     "fal: up to 6 stems with htdemucs, htdemucs_ft or htdemucs_6s (the default), in MP3 or WAV."
+    ]
+   },
+   "measured": [
+    {
+     "text": "Our htdemucs vocal stems exposed WhisperX's invented repeats.",
+     "on": "our other films",
+     "note": "whisperx-hallucinates-repeats-over-music.md"
+    },
+    {
+     "text": "Demucs puts gunfire in the drums, so film sound effects need another separator.",
+     "on": "our other films",
+     "note": "film-audio-separation-bandit.md"
+    }
+   ],
+   "tested": [],
+   "unit": "second",
+   "billing": "Free on this computer; per second of audio on fal; per run on Replicate.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "A program on this computer, or a hosted copy."
+   },
+   "sources": [
+    "README of github.com/facebookresearch/demucs",
+    "https://pypi.org/pypi/demucs/json",
+    "README and PERFORMANCE.md of github.com/sevagh/demucs.cpp",
+    "https://download.pytorch.org/whl/cpu",
+    "https://fal.ai/models/fal-ai/demucs/llms.txt",
+    "https://replicate.com/ryan5453/demucs",
+    "our note whisperx-hallucinates-repeats-over-music.md",
+    "our note film-audio-separation-bandit.md",
+    "our note piano-cover-pipeline.md"
+   ]
+  },
+  {
+   "id": "openai-whisper-1",
+   "name": "OpenAI whisper-1",
+   "maker": "OpenAI",
+   "kind": "map",
+   "stages": [
+    "map"
+   ],
+   "gives": [
+    "words"
+   ],
+   "status": "usable",
+   "routes": {
+    "openai": "whisper-1"
+   },
+   "limits": {
+    "other": [
+     "Files up to 25 MB; the only OpenAI model with word times, which end on 2027-02-26."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Per OpenAI's price list.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The API is built for scripts."
+   },
+   "sources": [
+    "https://developers.openai.com/api/docs/guides/speech-to-text"
+   ]
+  },
+  {
+   "id": "gemini-watch",
+   "name": "Gemini as a watcher",
+   "maker": "Google",
+   "kind": "watch",
+   "stages": [
+    "watch"
+   ],
+   "status": "usable",
+   "routes": {
+    "comfyui": "GeminiNodeV3"
+   },
+   "unverified": {
+    "gemini": "Gemini watches video with its sound on a Gemini key; the study names no model id for it, so the kit asks for one."
+   },
+   "limits": {
+    "other": [
+     "Video uploaded, or inline under 100 MB; it samples 1 frame a second with the sound and answers in MM:SS."
+    ]
+   },
+   "measured": [
+    {
+     "text": "As a judge of voice takes, Gemini's score for the same reading moved from 4 to 7 out of 10 across three calls and its ranking flipped once, while its descriptions stayed consistent: act on what it describes, and treat scores within 2 points as a tie.",
+     "on": "our other films",
+     "note": "elevenlabs-v4-voice-acting.md"
+    }
+   ],
+   "tested": [
+    "comfyui"
+   ],
+   "unit": "second",
+   "billing": "Per token, with a free tier. Comfy credits on ComfyUI.",
+   "automation": {
+    "api": true,
+    "app": "none",
+    "note": "The API is built for scripts."
+   },
+   "sources": [
+    "https://aistudio.google.com/docs/video-understanding",
+    "https://aistudio.google.com/docs/pricing",
+    "ComfyUI node listing (object_info), saved 2026-11-14",
+    "our note elevenlabs-v4-voice-acting.md"
+   ]
+  },
+  {
+   "id": "agent-eye",
+   "name": "Your agent's own eye",
+   "maker": "",
+   "kind": "watch",
+   "stages": [
+    "watch"
+   ],
+   "status": "usable",
+   "routes": {
+    "agent": "any:contact-sheet"
+   },
+   "unverified": {
+    "agent": "Whether an agent's eye on mouth strips catches what a video model catches is unverified."
+   },
+   "limits": {
+    "other": [
+     "The agent looks at the mouth strips the kit cuts from sung and talking takes, and at each take itself."
+    ]
+   },
+   "measured": [],
+   "tested": [],
+   "unit": "second",
+   "billing": "Within the agent's plan.",
+   "automation": {
+    "api": false,
+    "app": "none",
+    "note": "The agent reads the mouth strips the kit writes and looks at each take."
+   },
+   "sources": []
+  }
+ ]
+}

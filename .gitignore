@@ -1,0 +1,8 @@
+# private working notes, never published
+_work/
+# built by build/build.py
+site/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/

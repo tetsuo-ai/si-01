@@ -1,0 +1,163 @@
+{
+ "slug": "what-you-bring",
+ "title": "WHAT YOU BRING",
+ "kind": "monologue",
+ "released": "2026-11-08",
+ "runtime": 108.0,
+ "logline": "Asked what holds people back, SI-01 answers the viewer directly: worrying about what everyone else will think. For each claim she makes, real footage of people flying, building and painting answers with her.",
+ "credit": "Her shots are cut against archive footage: NASA and JPL mission film (Apollo 11, 14 and 16, the ISS and Voyager), the Wright brothers' flights of 1909, Picasso drawing on glass and the film Le Mystère Picasso (1956), Richard Feynman on the bongos, a SpaceX booster catch and big-wave surfing at Nazaré. That footage belongs to its owners.",
+ "post": "https://x.com/a_g_e_n_c/status/2119601696531968026",
+ "tint": "#efab72",
+ "style": "two-five-d",
+ "wardrobe": "navy-dress",
+ "design": "default",
+ "look_name": "Premium 2.5D anime cinematic",
+ "look_text": "Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+ "poster": {
+  "src": "/media/films/what-you-bring/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "SI-01 in close-up at golden hour, looking into the lens with a chrome hand at her collar, the chapter line WHAT HOLDS YOU BACK above her."
+ },
+ "loop": "/media/films/what-you-bring/loop.mp4",
+ "story": "SI-01 looks into the lens at golden hour and repeats the question she was asked: what holds people back from being their best self. Her answer is the film's first chapter: \"It's worrying about what everyone else is going to think.\" She stands on a stage and faces endless empty seats.\n\nShe says the people who made great things were not special, and real footage answers with her: an early aeroplane in the air, a Moon rocket igniting, a painter drawing on glass. She walks past a chained gate that stands alone in a field with no wall around it. \"You don't need anybody's permission to start.\"\n\nPeople say models like her will all give the same answer. She holds up a glowing die: \"I roll a weighted die every time I pick a word.\" The screen shows a real model's odds for the next word. What the viewer brings, she cannot make. It comes from a life nobody else has lived: a small house inside a glass sphere, then astronauts on the Moon.\n\nShe tells the viewer to make the thing they love and go all the way with it, and not to cut a word to please someone. The voice in your head that repeats itself is not you. Start by playing, then put in the work. Keep every version, because the first five minutes are sometimes the best part. Under these lines a surfer rides a giant wave, a physicist plays the bongos, a rocket booster is caught by its tower, and one painting is shown at three stages as it is painted over.\n\n\"And when it's finished, give it to the world like it's a gift.\" A golden record leaves Earth on a space probe, and she lets a white dove go over a city at sunset.",
+ "made_with": [
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "MiniMax H3 at 2K, from the still as the first frame"
+  },
+  {
+   "role": "Talking shots",
+   "tool": "MiniMax H3 at 2K, lip sync from the voice stem"
+  },
+  {
+   "role": "Voice stem",
+   "tool": "Demucs"
+  },
+  {
+   "role": "Data on screen",
+   "tool": "Llama 3 8B Instruct, run locally"
+  },
+  {
+   "role": "Edit",
+   "tool": "A Python cut list rendered with ffmpeg"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own overlay engine, drawn in code"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 40
+  },
+  {
+   "k": "Shots of her",
+   "v": 21
+  },
+  {
+   "k": "Archive shots",
+   "v": 19
+  },
+  {
+   "k": "Stills made for the released version",
+   "v": 22
+  },
+  {
+   "k": "Takes made for the released version",
+   "v": 19
+  },
+  {
+   "k": "Spoken words drawn on screen",
+   "v": 268
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/what-you-bring/h1.webp",
+   "thumb": "/media/films/what-you-bring/h1.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A golden-hour close-up of SI-01 looking into the lens, one chrome hand at her collar, a salt flat and sunset behind her.",
+   "prompt": "what-you-bring.h1"
+  },
+  {
+   "src": "/media/films/what-you-bring/h2.webp",
+   "thumb": "/media/films/what-you-bring/h2.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Her face seen from directly above as she lies on a thin mirror of water that reflects the sunset clouds.",
+   "prompt": "what-you-bring.h2"
+  },
+  {
+   "src": "/media/films/what-you-bring/c06.webp",
+   "thumb": "/media/films/what-you-bring/c06.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She holds a glowing glass die between chrome fingertips beside her face, city lights across the water behind her.",
+   "prompt": "what-you-bring.c06"
+  },
+  {
+   "src": "/media/films/what-you-bring/c07.webp",
+   "thumb": "/media/films/what-you-bring/c07.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A chrome fingertip touches still water at sunset and gold rings spread from the point of contact.",
+   "prompt": "what-you-bring.c07"
+  },
+  {
+   "src": "/media/films/what-you-bring/c08.webp",
+   "thumb": "/media/films/what-you-bring/c08.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She cradles a glass sphere in both chrome hands, a small snow-covered house with one lit window inside it.",
+   "prompt": "what-you-bring.c08"
+  },
+  {
+   "src": "/media/films/what-you-bring/c11.webp",
+   "thumb": "/media/films/what-you-bring/c11.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She stands small beside a three-storey wave carved from white marble in a sunlit hall, an empty bench facing it.",
+   "prompt": "what-you-bring.c11"
+  },
+  {
+   "src": "/media/films/what-you-bring/c14.webp",
+   "thumb": "/media/films/what-you-bring/c14.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She sits on a hillside at dusk and watches paper lanterns drift over a lake toward a town.",
+   "prompt": "what-you-bring.c14"
+  },
+  {
+   "src": "/media/films/what-you-bring/c15.webp",
+   "thumb": "/media/films/what-you-bring/c15.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She spins in a wheat field at sunset with her arms thrown wide, laughing.",
+   "prompt": "what-you-bring.c15"
+  },
+  {
+   "src": "/media/films/what-you-bring/c17.webp",
+   "thumb": "/media/films/what-you-bring/c17.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She holds a small glass bird in her chrome hands between shelves of glass birds.",
+   "prompt": "what-you-bring.c17"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "name": "SI-01",
+ "studio": "AgenC Studios",
+ "url": "https://si01.agenc.ag/",
+ "repo": "https://github.com/tetsuo-ai/si-01",
+ "counts": {
+  "films": 12,
+  "prompts": 2085,
+  "manual": 17
+ }
+}

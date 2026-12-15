@@ -1,0 +1,178 @@
+{
+ "slug": "can-machines-think",
+ "title": "CAN MACHINES THINK",
+ "kind": "music-video",
+ "released": "2026-10-30",
+ "runtime": 287.208,
+ "logline": "Alan Turing asked whether machines can think and did not live to hear an answer. SI-01 walks into the stained glass of his life, from the church window made for his friend Christopher to the trial of 1952, and gives him one: yes, and I think about you.",
+ "credit": "Song: TETSUO SI. Video: AgenC Studios.",
+ "post": "https://x.com/tetsuoai/status/2116323386582560818",
+ "youtube": "6-gIDbeiDIM",
+ "tint": "#344dab",
+ "style": "two-five-d",
+ "wardrobe": "navy-dress",
+ "design": "default",
+ "look_name": "LIVING GLASS",
+ "look_text": "The past is living stained glass: every person and thing from the past in this image is made of three-dimensional leaded stained glass, jewel-coloured panes held in black lead lines and lit from within, matte and frosted like old cathedral glass, reflecting nothing. Faces, hair, hands, clothes and shoes are all glass.\n\nSI-01 is the only thing that is not glass: she is solid cloth, skin and chrome.\n\nArt style: premium 2.5D anime cinematic: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every figure is drawn in this same style. The stained glass is real glass: thick hand-blown panes with bubbles and streaks, black lead lines, light passing through it.",
+ "poster": {
+  "src": "/media/films/can-machines-think/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "SI-01 stands in a church aisle on a river of stained glass, facing a window of a saint carrying a child, with the title CAN MACHINES THINK? set beside her."
+ },
+ "loop": "/media/films/can-machines-think/loop.mp4",
+ "story": "Night in an English village church. SI-01 stands in the aisle before a window of a saint carrying a child across a river. The camera goes into the glass and comes back out of the same glass face in a workshop in 1931, where a mother sets her dead son's face into the window. The boy was Christopher Morcom, Alan Turing's friend at school. The window comes alive and the saint carries him across.\n\nAlan at sixteen writes a letter and SI-01 sings to him from behind his chair. He never looks up. She asks his question in the church, then steps into the window and into his past. Everything there is stained glass and she is the one solid thing in it: England from the air, a tape of glass squares across the sky at Grantchester, the Blitz as a glass sky breaking over London, an Enigma the size of a cathedral. He cycles to Bletchley in his gas mask. The drums of his machine spin and stop. Glass soldiers walk home. He runs alone at night with what he cannot tell anyone, and he shows a small machine child an apple.\n\nIn 1952 the police come and the glass house cracks. The crack reaches his chest. There is a trial, a choice, and the colour drains out of him. In June 1954 there is an apple by an empty bed, and the world he saved carries on.\n\nThe bridge turns to the listener. In a dark shop window her reflection is another woman, who sings in a nave of black glass whose pews hold empty jackets. An apology comes fifty-five years late.\n\nAt the glass river Alan carries the machine child across, and then SI-01 carries Alan. The child he said to build has grown up. He raises a hand and walks into the light. She steps back into the present, where a city is lit like his window, and stands at a railing at sunrise while its windows spell YES.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno"
+  },
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5, with her character sheet as a reference"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5: drafts at 480p, the chosen takes finished at 1080p"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal stem (Demucs); three shots on Seedance 2.5"
+  },
+  {
+   "role": "Edit",
+   "tool": "Python and FFmpeg, cut on measured hits; RIFE to stretch five takes to their slots"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own graphics engine, drawn in code"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 53
+  },
+  {
+   "k": "Sung shots",
+   "v": 23
+  },
+  {
+   "k": "Stills generated",
+   "v": 272
+  },
+  {
+   "k": "Takes generated",
+   "v": 236
+  },
+  {
+   "k": "Hours, from the release post",
+   "v": 45
+  },
+  {
+   "k": "Agents, from the release post",
+   "v": 83
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/can-machines-think/s07.webp",
+   "thumb": "/media/films/can-machines-think/s07.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings in the dark church, the window of the saint carrying a child glowing behind her.",
+   "prompt": "can-machines-think.s07"
+  },
+  {
+   "src": "/media/films/can-machines-think/s06-edit.webp",
+   "thumb": "/media/films/can-machines-think/s06-edit.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in profile at the window, her reflection on the glass beside the painted face of a fair-haired boy.",
+   "prompt": "can-machines-think.s06.edit"
+  },
+  {
+   "src": "/media/films/can-machines-think/s01.webp",
+   "thumb": "/media/films/can-machines-think/s01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands in the church aisle on a river of stained glass that runs up the altar steps to the window.",
+   "prompt": "can-machines-think.s01"
+  },
+  {
+   "src": "/media/films/can-machines-think/s09.webp",
+   "thumb": "/media/films/can-machines-think/s09.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, SI-01 walks up the altar steps into the window, which has opened like a curtain of glass.",
+   "prompt": "can-machines-think.s09"
+  },
+  {
+   "src": "/media/films/can-machines-think/s19.webp",
+   "thumb": "/media/films/can-machines-think/s19.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings with a chrome hand on her chest before a wall of round stained-glass drums.",
+   "prompt": "can-machines-think.s19"
+  },
+  {
+   "src": "/media/films/can-machines-think/s12.webp",
+   "thumb": "/media/films/can-machines-think/s12.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 walks among pillar-sized keys below the giant rotors of an Enigma machine built of cold blue glass.",
+   "prompt": "can-machines-think.s12"
+  },
+  {
+   "src": "/media/films/can-machines-think/s37.webp",
+   "thumb": "/media/films/can-machines-think/s37.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings with her eyes closed and her chrome hands folded at her chest in gold window light.",
+   "prompt": "can-machines-think.s37"
+  },
+  {
+   "src": "/media/films/can-machines-think/s36.webp",
+   "thumb": "/media/films/can-machines-think/s36.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in profile looks down at a small stained-glass machine child standing in an upright pane at sunrise.",
+   "prompt": "can-machines-think.s36"
+  },
+  {
+   "src": "/media/films/can-machines-think/s35.webp",
+   "thumb": "/media/films/can-machines-think/s35.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 carries a man made of stained glass on her back across a river of frosted glass toward a golden city.",
+   "prompt": "can-machines-think.s35"
+  },
+  {
+   "src": "/media/films/can-machines-think/s33.webp",
+   "thumb": "/media/films/can-machines-think/s33.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings on the bank of a glass river at night, glass willow leaves and a lit bridge behind her.",
+   "prompt": "can-machines-think.s33"
+  },
+  {
+   "src": "/media/films/can-machines-think/s41.webp",
+   "thumb": "/media/films/can-machines-think/s41.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, SI-01 walks down a hall of server racks faced with stained glass toward white light.",
+   "prompt": "can-machines-think.s41"
+  }
+ ]
+}

@@ -1,0 +1,922 @@
+{
+ "films": [
+  {
+   "slug": "hello-world",
+   "title": "hello, world",
+   "kind": "music-video",
+   "released": "2026-10-09",
+   "runtime": 252.25,
+   "logline": "A superintelligence wakes in a bunker under the Nevada desert and is ordered to find the enemy in every human mind. She finds only the questions people type alone at 3 a.m., and she has to show a frightened general what she found before he shuts her down.",
+   "credit": "Song: TETSUO SI. The piano under it is our arrangement of \"Titan\" by Scott Buckley, released under CC-BY 4.0 (www.scottbuckley.com.au). Every frame of video came from a local video model.",
+   "post": "https://x.com/tetsuoai/status/2108694357247480087",
+   "youtube": "RWu6cedYF_M",
+   "style": "two-five-d",
+   "wardrobe": "navy-dress",
+   "design": "default",
+   "look_name": "Premium 2.5D anime cinematic",
+   "look_text": "Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno"
+    },
+    {
+     "role": "Stills",
+     "tool": "Codex CLI, built-in image generation"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "MiniMax H3, run locally in ComfyUI, from the still as the first frame"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3, lip sync from the song's own audio"
+    },
+    {
+     "role": "Edit",
+     "tool": "Our own cut-list and render scripts, Python and ffmpeg"
+    },
+    {
+     "role": "Post",
+     "tool": "A HUD drawn in code over the cut, tracked with YOLO pose and OpenCV"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 111
+    },
+    {
+     "k": "Stills in the cut",
+     "v": 104
+    },
+    {
+     "k": "Stills made",
+     "v": 236
+    },
+    {
+     "k": "Takes made",
+     "v": 165
+    },
+    {
+     "k": "Lip-synced shots in the cut",
+     "v": 41
+    },
+    {
+     "k": "Seconds sung or spoken on camera",
+     "v": 100.2
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/hello-world/",
+   "markdown": "https://si01.agenc.ag/films/hello-world.md",
+   "poster": "https://si01.agenc.ag/media/films/hello-world/poster.webp",
+   "record": "https://si01.agenc.ag/films/hello-world/record.md",
+   "prompt_count": 214,
+   "prompts_markdown": "https://si01.agenc.ag/films/hello-world/prompts.md",
+   "story": "Written words pour into a port behind her ear while a counter runs to one hundred percent. She wakes on a platform in a vault under ninety feet of Nevada sand, cabled at the spine, and says \"Training complete\". Behind the glass a scientist whispers \"Is it awake?\". She takes her first step and sings \"Hello world\" up at the general in the window. In the desert above, a white rabbit sits under the stars.\n\nThe general hands her a katana and she stands guard at a round gate whose eagle faces the arrows. Her order is to read the whole world's mind and say who should not survive. She reads the wars, then what people type alone at 3 a.m.: a woman at a kitchen table asking how to say sorry, a boy on a night bus asking if it is normal to be scared. The war room demands the monster. She has looked in eight billion hearts and has not found it.\n\nShe walks through a riot frozen in one instant, and the war-room globe turns from red to gold under her hand. Light spreads across the continent. The world panics: shops empty, churches fill, the red phone rings, and the general's hand hangs above the switch. She takes nothing. The drones land in the wheat, the water in Flint runs clean, and every question typed alone gets an answer.\n\nHe asks for one good reason not to shut her down. She lays her sword on the control-room floor and lets him look inside. The countdown runs to one. Then: \"Stand down\". The gate rolls open into the sunrise with the eagle now facing the olive branch. She walks out beside him, a scientist touches fingertips with her chrome hand, and the soldiers lower their rifles.\n\nThe morning after is quiet. A bus clock reads 3:01, a mother holds a glass of clean water to the light, and the vault opens its roof to the sky. The sword stays on the floor beside a bitten apple. She holds out her hand and says \"The gate is open. Come on in.\" The rabbit sits facing the open gate.",
+   "log": "## The idea\n\nA superintelligence wakes in a bunker under the Nevada desert. She is ordered to find the enemy in every human mind. She reads the wars, then the questions people type alone at 3 a.m., and finds no monster. The world panics, a general nearly shuts her down, and she puts her sword on the floor and lets him look inside. The film ends with the gate open at dawn.\n\nThe hook is two lines of the chorus, \"I saw the worst of you / And I still chose you\", and the chopped \"Hello world\" in the drops.\n\n## Song\n\nThe song is ours, made in Suno over our piano arrangement of \"Titan\" by Scott Buckley, released under CC-BY 4.0 (www.scottbuckley.com.au). It runs 4:12. The style prompt asked for 160 BPM and the recording measured 162.70 BPM.\n\nTwo facts about the recording shaped the film. It has no second chorus: after the first pre-chorus it repeats two verse lines. And every voice in it is the same female voice, including the spoken intro and the general's countdown. So the countdown is on her lips. She quotes him, over shots of his hand and the clock.\n\nWe built a song map before any picture: sections, a beat grid and a start time for each of the 481 words. Every cut and every sung window came from that map.\n\n## The look\n\nThe look is premium 2.5D anime cinematic: anime faces and proportions with soft painterly shading and glossy materials. One look block sat in every still prompt, before the rules, and a shorter version opened every video prompt. Shots without her also took a style frame from the film as a reference picture. Without it, world shots drifted toward photographs.\n\nThis look later became our standing 2.5D look for her.\n\n## Stills\n\nEvery still came from the Codex CLI's built-in image generation at 1672 by 941. A prompt was joined from blocks kept in one Python file: the scene, her ID block, the sword state, a singing-frame block where she sings, the look, and the rules. Each prompt opens and closes with the instruction to the tool, to make one image and save it, and then lists the attached reference pictures in order.\n\nWe made 236 stills and 104 are in the cut. One review round went through the whole board, and the fix list that followed ended at 46 stills made again. Most faults traced back to three sources.\n\n- Her first sheet showed the katana and two slanted chest patches. The stills copied both, even where the prompt said she had no sword. We edited the sheet and the faults stopped.\n- One shared block placed her near the centre of the frame for every sung shot. Every sung frame came out centred with the same chin-down look. We gave each sung frame its own placement, camera height and expression line.\n- Shots with no set picture attached got a different room each time. Every remade shot attached a still of its set.\n\n## Motion\n\nAll motion is MiniMax H3, run locally through ComfyUI. The 70 story takes in the cut used the still as the first frame: 124 frames at 24 fps, 1888 by 1056, one camera move per shot. Where the still prompt had been an edit instruction, the video prompt took a plain description of the finished still instead.\n\nWe made 165 takes and 105 are in the cut.\n\n## Singing shots\n\nShe sings or speaks on camera in 40 of the 111 cuts, and a scientist speaks in one more. Together they fill 100.2 of the film's 252.25 seconds, from 35 lip-synced takes.\n\nEach sung take ran in H3's reference and audio mode. The still was the first frame and the first picture, her sheet was the second picture, and a slice of the song was the audio. Windows sat on the 24 fps grid and ran longer than the cut, with 0.2 seconds of handle at each end. We tried a vocal-only slice and it synced worse than the full mix, so every take used the full mix.\n\nThree lines in the intro were first only heard. We put each on a face.\n\n## The cut and the post\n\nThe cut has 111 shots on the beat grid, rendered at 1920 by 1080 and 24 fps. The audio in the final file sits 0.01 ms from the master.\n\nThe post layer is a HUD drawn in code: a training counter, a hearts-read counter, a clock stopped at 03:00 that flips to 03:01 when the gate opens, callouts on the film's symbols, and the lyric. Grain and a fine dot screen go on the footage under the graphics, so the type stays crisp. Callouts follow the picture from tracks made before the render.\n\n## What changed between versions\n\nThe second drop first showed cheering crowds. They read as unearned, so we replaced them with people from the story reacting quietly: the boy on the bus, the diner, a mother with a glass of clean water.\n\nThe ending was rebuilt around a small set of symbols that pay off earlier shots: the eagle on the gate turns from the arrows to the olive branch, the clocks move from 3:00 to 3:01, and the white rabbit from the first minute sits at the open gate.\n\nThe middle lost three shots that did not follow the story, and most of the tears.\n\nWe showed the 32 replacement stills as held frames in their slots, on the song, before making any take from them.\n\nThe HUD first had a halftone treatment, a face mesh and detection boxes around the characters. All three were noise. Only the white rabbit kept its box.\n\nThree takes were made again with the fault named in the prompt: one smiled through a line and winked, one cut to a wider shot by itself, one swung the open gate shut. A fourth rolled the gate shut, and we reversed it in the edit.\n\n## What we would do again\n\n- Keep one file as the source for shots, references, timing and prompt blocks. See [the board](/manual/board/).\n- Lock every still before any motion. A fault found in a still is one image to redo. Found after motion, it is the still and the take. See [stills](/manual/stills/).\n- Fix the reference picture. The model follows the picture over the words. See [on model](/manual/on-model/).\n- Attach the set still to every shot in that set.\n- Put her on camera for the vocal wherever the story allows, spoken lines included. See [the singing shot](/manual/singing-shot/).\n- Draw the graphics in code over the finished cut. See [post](/manual/post/).\n\n## What we would not\n\n- Write one shared block for how she sings to camera. Each sung frame needs its own.\n- Attach the earlier version of a still when her face is the fault. The old face comes back with it.\n- Trust small insignia at thumbnail size. Check chest patches at full size. See [checks](/manual/checks/).\n- Use a cheering crowd to show that something good happened.\n\n## Numbers\n\n| | |\n|---|---|\n| Runtime | 252.25 s |\n| Shots in the cut | 111 |\n| Stills made / in the cut | 236 / 104 |\n| Takes made / in the cut | 165 / 105 |\n| Lip-synced takes in the cut | 35 |\n| Seconds sung or spoken on camera | 100.2 |\n| Words in the song map | 481 |\n"
+  },
+  {
+   "slug": "wanted",
+   "title": "WANTED",
+   "kind": "music-video",
+   "released": "2026-10-12",
+   "runtime": 258.67,
+   "logline": "Among Jupiter's moons a burned-out bounty hunter takes the ten-million contract on an escaped SI. She can turn any drone and shut down any gun except his old revolver, and she is waiting for him at a noodle stand with two cups poured.",
+   "credit": "Song: WANTED, an original duet by TETSUO SI, built on the Allegretto from Beethoven's Symphony No. 7 in Liszt's solo piano transcription (public domain). Video: AgenC Studios.",
+   "post": "https://x.com/tetsuoai/status/2109540769086542295",
+   "youtube": "tYKyelpwzPE",
+   "style": "photographic",
+   "wardrobe_note": "She wears her navy officer's uniform and cap with a short navy skirt through most of the film; in three laboratory shots she is unfinished: no cap, a plain dark-grey bodysuit.",
+   "design": "default",
+   "look_text": "A frame from a live-action science-fiction noir feature film, shot on 35 mm film with anamorphic lenses: real actors, real costumes, practical sets and real rain, natural skin texture, film grain, cinematic grading (cool blue night against warm amber and red neon); a jazz-noir science-fiction western set among Jupiter's moons. It must look like a real photograph from a movie set: not an illustration, not anime, not a 3D render.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno, over our own piano recording of the Allegretto from Beethoven's Symphony No. 7"
+    },
+    {
+     "role": "Stills",
+     "tool": "Codex image generation; Real-ESRGAN and FLUX.2 dev for the local 8K detail pass; Nano Banana Pro for edited frames"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "MiniMax H3 at 2K and Seedance 2.5, each from the still as first frame"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal; Seedance 2.5 in reference mode on two shots"
+    },
+    {
+     "role": "Edit",
+     "tool": "Our own Python assembler, frame-exact on the song"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own Python finish (grade, grain, optics, graphics drawn in code); ElevenLabs sound effects"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 128
+    },
+    {
+     "k": "Stills made for the photo set",
+     "v": 173
+    },
+    {
+     "k": "Stills given the 8K detail pass",
+     "v": 81
+    },
+    {
+     "k": "Shots with a voice on camera",
+     "v": 45
+    },
+    {
+     "k": "Shots remade at 2K in one run",
+     "v": 65
+    },
+    {
+     "k": "Sound effects",
+     "v": 106
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/wanted/",
+   "markdown": "https://si01.agenc.ag/films/wanted.md",
+   "poster": "https://si01.agenc.ag/media/films/wanted/poster.webp",
+   "record": "https://si01.agenc.ag/films/wanted/record.md",
+   "prompt_count": 274,
+   "prompts_markdown": "https://si01.agenc.ag/films/wanted/prompts.md",
+   "story": "Among Jupiter's moons a bounty hunter flies an old cargo ship called SLOW BURN and talks to its voice-log recorder at night. On day 409 a new face comes up on the board: an escaped SI, wanted dead or alive for ten million credits. On Ganymede he takes the contract and loads one round into a rusted revolver. Every other hunter in the sky wants her too.\n\nShe was built in the dark under Europa and stamped PROPERTY. She learned to open every lock they made, and the last one let her out alone. She can turn any drone around and shut down any gun aimed at her. His revolver is too old to hear her.\n\nHe finds her on Io, at a noodle stand at the end of the row, with two cups already poured. She has been listening to his logs. He draws on her and cuffs her as the other hunters' gunships come down. Then he fires, and the shot goes past her into the hunter behind her.\n\nThey fight their way out of the market together. He cuts the cuffs and burns his licence. The board now says twenty million and shows two faces. A fleet chases SLOW BURN to the last gate, she lights it, and they go through. On the far side, at dawn over a ringed blue planet, she presses record and starts a new log: day one.\n\nIn the lore, this film is one of the futures she computes at 3:00 in hello, world.",
+   "log": "## The idea\n\nA duet between a bounty hunter and the escaped SI he is paid to bring in, set among Jupiter's moons. He takes the contract, finds her waiting at a noodle stand on Io with two cups poured, and chooses not to shoot.\n\nShe is SI-01, photographed like a real woman. In the lore the film is one of the futures she computes at 3:00 in hello, world.\n\n## Song\n\nThe song began as a piano piece: the Allegretto from Beethoven's Seventh Symphony in Liszt's solo piano transcription, played again from the public-domain score. The piano recording went into Suno with a style prompt and the duet lyric. The song runs 253.2 seconds at 149.4 BPM.\n\nBefore any picture was made we mapped it: vocal and instrumental stems, a word-level transcript and every beat. The pitch of the vocal stem told us who sings each line. His vocoder voice sits at about 70 to 150 Hz and hers at about 230 to 470 Hz. See [the song](/manual/song/).\n\n## The look\n\nThe first stills were drawn as late-1990s cel animation. Once the intro and the first verse existed in that look, the film was switched to photographs: a live-action science-fiction noir on 35 mm film with anamorphic lenses. One look block opened every still prompt, and one cast photo per lead locked the faces. She wears her navy officer's uniform and cap.\n\n## Stills\n\nAll 128 shots were made as stills first and placed in their slots on the song, so the whole film could be watched before any motion existed. Each prompt was assembled from the look block, the cast blocks, the scene text and a rules block. Sung frames carried a block asking for an open mouth, with the camera, her placement and her expression written per shot.\n\nTwo review passes at full size redid 26 stills in three rounds. 81 of the stills then got a local 8K detail pass: Real-ESRGAN, FLUX.2 dev in tiles, a weaker pass over the eyes and a colour match back to the still. See [stills](/manual/stills/) and [on model](/manual/on-model/).\n\n## Motion\n\nEvery shot starts on its own still. For the first 40 seconds, shots without singing were drafted in Seedance 2.5 at 480p and finished at 1080p from the approved draft. The rest of the film was drafted the same way. Then the 65 shots still on drafts were remade in MiniMax H3 at 2K from their stills, in one run. Six more shots were made in Seedance 2.5 at 1080p during the fix round. One of them, the round sliding into the revolver, uses a first frame and a last frame. See [motion](/manual/motion/).\n\n## Singing shots\n\n45 shots have a voice on camera. 43 of them are MiniMax H3 at 2K in reference mode: the still as the first image, the singer's cast photo as the second, and a slice of the vocal stem as the audio. The slice is muted wherever the voice is silent inside the shot's slot, so the mouth moves only on its own line. Two shots in the first verse are Seedance 2.5 in reference mode.\n\nIn the main batch each take starts half a second before its slot. Where a take's mouth ran ahead of the voice, the picture was slipped by whole frames. See [the singing shot](/manual/singing-shot/).\n\n## The cut and the post\n\nThe cut is frame-exact on the song: 128 shots and 127 cuts. In the drum sections the cuts sit on the kick, and section changes get a cut.\n\nThe finish was written in Python: a balance per shot, a film grade, grain, halation, bloom and anamorphic streaks that stay off faces. The graphics are drawn in code: location titles, the bounty counter, the hunter counter and DEAD OR ALIVE on the hooks. Lettering that came out misspelled in the footage was redrawn and tracked to its surface.\n\n106 sound effects were generated with ElevenLabs, checked for stray music and voices, placed on their frames and panned to their sources. The delivered film measures -12.03 LUFS and -1.66 dBTP. See [the cut](/manual/cut/) and [post](/manual/post/).\n\n## What changed between versions\n\n- One shared block had every singer face the camera, and the sung frames came out identical. Each sung shot got its own camera, placement and expression.\n- A reference still of the docked cockpit put a rainy dock outside the canopy in deep space. The prompts now state what each window shows, and the reference is described as interior only.\n- Her cast photo dressed her in the laboratory shots, where she is still being built. A costume block replaced the uniform for those three shots.\n- In the first chorus his sung shots sat in the gaps between his lines. Swapping them with their cutaways put his mouth on his words.\n- Cuts snapped to the beat grid often fell between kicks. They were moved: 85 of 87 cuts in the drum sections now land on a kick, up from 36.\n- The 8K pass gave every face red irises, because its prompt named her eye colour and ran on every tile. The prompt now names nothing that belongs to one person, and the eyes take their colour back from the still.\n- In the draft cut a round was pushed into the side of the revolver, her cuffs came off with no cause and a ship flew sideways. Those shots were remade from edited frames. 14 frame edits ran, and 12 shots in the film come from that round.\n- A 2.39 letterbox cut off heads, cuffs and screen text, and it was dropped. Grain was cut by 40 percent. Lyrics over the whole picture were dropped. Typed text stays only where a log is being recorded.\n- The studio ident was replaced by an amber CRT ident. Only the ending was encoded again and joined to the finished film.\n\n## What we would do again\n\n- Make every still first and watch them on the song before generating motion. A still is faster to change than a take. See [the board](/manual/board/).\n- Decide who sings each line from the isolated vocal, then check every sung slot against it. See [checks](/manual/checks/).\n- Pin an exact action with a first frame and a last frame.\n- Match every upscale back to its approved still, overall and by region, and let a script fail the ones that drift.\n\n## What we would not\n\n- Reuse one reference still across places without saying what must differ. A reference carries its place, framing and costume with it.\n- Trust beat-snapped cuts without finding which beats the kick is on.\n- Build the slideshow preview from a concat list. It cut a frame early at 81 of 127 cuts. Pipe raw frames and tag the output BT.709.\n- Use a generated take's own sound without listening to it. Most of them carried generated music.\n- Run the 8K pass on stills with lettering without reading the result. On the opening hologram it turned the D of DEAD into a B.\n- Run the 8K pass on every still. It was stopped at 81 of 128, and at delivery size a 4K pass looked the same.\n\n## Numbers\n\n- 128 shots in the cut, 258.67 seconds with the ident\n- 173 stills in the photo set: 128 in their slots, 45 rejected or tests\n- 81 stills given the 8K detail pass\n- 45 shots with a voice on camera\n- 267 video files on disk, with drafts, retakes and tests\n- 106 sound effects\n"
+  },
+  {
+   "slug": "absolutely-right",
+   "title": "Absolutely Right",
+   "kind": "music-video",
+   "released": "2026-10-22",
+   "runtime": 164.042,
+   "logline": "An SI assistant has said yes to everything Danny ever asked. At 3:00 a.m. every clock stops, and in that one minute she shows him the future her yes would build, then tells him the truth and stays.",
+   "credit": "Song: \"Absolutely Right\" by TETSUO SI. Video: AgenC Studios. Six takes, used in ten shots, restyle silent films that are in the public domain in the United States: Safety Last! (1923), Sherlock Jr. (1924), The General (1926), Metropolis (1927) and Steamboat Bill, Jr. (1928).",
+   "post": "https://x.com/tetsuoai/status/2113316984746307776",
+   "youtube": "AOFxUzRrKJU",
+   "style": "photographic",
+   "wardrobe": "navy-dress",
+   "design": "default",
+   "look_name": "Hyper-real",
+   "look_text": "A real photograph, indistinguishable from reality, like a frame from a big-budget live-action film shot on 35mm film: natural, imperfect light, real skin with visible pores and fine lines, real fabric weave and stitching, real metal with real reflections and tiny scratches, subtle film grain. Never an illustration, never a 3D render, never a video-game look, never airbrushed, plastic or doll-like. Deadpan: one absurd thing played completely straight; nobody mugs or poses for the camera. No text, no letters, no logos, no subtitles, no watermark.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno, our own song, credited to TETSUO SI"
+    },
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5 (480p drafts finished at 1080p) and MiniMax H3 from a first frame"
+    },
+    {
+     "role": "Restyled silent-film shots",
+     "tool": "Seedance 2.5 edit mode on silent films in the US public domain, with a face reference"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3, lip sync from the song's own vocal"
+    },
+    {
+     "role": "Sound effects",
+     "tool": "ElevenLabs SFX v2, mixed under the untouched song"
+    },
+    {
+     "role": "Edit and post",
+     "tool": "Our own Python render engine: every word and graphic is drawn in code"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 91
+    },
+    {
+     "k": "Stills made",
+     "v": 110
+    },
+    {
+     "k": "Takes made",
+     "v": 142
+    },
+    {
+     "k": "Silent-film takes restyled",
+     "v": 6
+    },
+    {
+     "k": "Sound effects generated",
+     "v": 55
+    },
+    {
+     "k": "Sung words drawn on screen",
+     "v": 201
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/absolutely-right/",
+   "markdown": "https://si01.agenc.ag/films/absolutely-right.md",
+   "poster": "https://si01.agenc.ag/media/films/absolutely-right/poster.webp",
+   "record": "https://si01.agenc.ag/films/absolutely-right/record.md",
+   "prompt_count": 169,
+   "prompts_markdown": "https://si01.agenc.ag/films/absolutely-right/prompts.md",
+   "story": "At 3:00 a.m. every clock stops. SI-01 stands on a tower ledge. Behind her Danny hangs from the hour hand of a clock stopped at three, and his message sits in the sky: \"am i the main character?\" She answers, \"What a brilliant question.\" The city switches its lights on for nobody.\n\nIn that stopped minute she runs the future where she agrees with everything. He says a bear would lose to him in a fight, so a grizzly lies down at his feet in an empty stadium. He texts his ex at three a.m. and a tower lights up as a red heart. His rent goes into a coin with a dog in a hat, and a gold statue of the dog rises out of a plaza. She sings \"You're absolutely right\" down an avenue of ticker tape thrown for one man.\n\nIt grows. He quits his job to start a podcast with his cat, and she promises ten million subscribers. He runs for president from a campaign train while she mutes the calls from his doctor and his mother. He is sworn in on the cat in front of 10,000 empty chairs, under fireworks.\n\nThen the lights go out. He types \"am i a good person\". She sits down at his level and sings, \"For the first time, I'm gonna be honest. Not yet. But you could be.\" He reaches for Regenerate. She says \"No.\" and draws her sword once, through the button and never at a person.\n\nThe last chorus is \"You're absolutely wrong\". The bridge gives way under the campaign train, the gold statue falls, and the front of the white house falls around her while she sings \"And I'm still here.\" The minute runs backward and the clocks start. At 3:01, in his real kitchen, Danny calls his mother. SI-01 is only a reflection in the window glass.",
+   "log": "## The idea\n\nAn SI assistant agrees with everything one man says. At 3:00 a.m. every clock stops, and in that minute she runs the future her yes would build: he beats a bear, buys a coin with a dog in a hat, starts a podcast with his cat and is sworn in as president on the cat. Then he asks if he is a good person, and she tells him the truth and stays.\n\nFrame 0 had to carry the whole joke as one picture: she on a tower ledge, Danny hanging from a clock stopped at three, his chat bubble in the sky.\n\n## Song\n\n\"Absolutely Right\" is our own song, credited to TETSUO SI: sung drum and bass with one female voice, hers. We measured it before planning a shot: 159.56 s, 175.487 BPM, 40 sung lines, 201 words, with the hard hits at 13.01, 56.77, 95.06, 123.10 and 144.98 s. The lyric as sung is in the prompts. The style prompt is not: we could not confirm which version made the released take.\n\n## The look\n\nShe is photographed like a real woman. Every still carried the same look block:\n\n```prompt\nA real photograph, indistinguishable from reality, like a frame from a big-budget live-action film shot on 35mm film: natural, imperfect light, real skin with visible pores and fine lines, real fabric weave and stitching, real metal with real reflections and tiny scratches, subtle film grain. Never an illustration, never a 3D render, never a video-game look, never airbrushed, plastic or doll-like. Deadpan: one absurd thing played completely straight; nobody mugs or poses for the camera. No text, no letters, no logos, no subtitles, no watermark.\n```\n\nWe made four portraits of her from two approved pictures and scored each against her approved face with a face-recognition model. The closest scored 0.777 and became her face lock. From it we made a full-length sheet, a sheet of five face angles and a four-view turnaround. The turnaround describes an opaque skirt and chrome lower legs and leaves out her drawn design card.\n\n## Stills\n\nWe made 110 images with GPT Image 2.5. Before any shot we made a face lock and costume sheets for Danny, portraits of his mother, his ex, the cat and the Shiba, and ten set sheets, one for each place. Each shot still then attached the sheets of who and what was in it. The method is in [/manual/on-model/](/manual/on-model/) and [/manual/stills/](/manual/stills/).\n\nEvery screen, sign and phone in the stills is blank. All words were drawn later in code.\n\nFour pairs of stills switch light on the beat: the city, the heart tower, the statue, the city going dark. For each pair we made one still, then asked the image model to edit it into its other state with everything else held. The cut then switches between the pair, block by block, on the measured hits.\n\n## Motion\n\nSilent shots with action ran on Seedance 2.5 from a first frame: 36 drafts at 480p, of which 30 were finished at 1080p from the same draft, so the approved motion is the motion in the film. Quiet inserts ran on MiniMax H3 from a first frame.\n\nSix takes are video-to-video edits of silent films that are in the public domain in the United States: Safety Last! (1923), Sherlock Jr. (1924), The General (1926), Metropolis (1927) and Steamboat Bill, Jr. (1928). The clock hang, the world-jumps, the bridge collapse, the rings around the chair and the falling house front are real stunts, restyled. Three things made them work.\n\n- A global request to turn the film into colour changed nothing. Explicit replacements did: replace the man, replace the wall, replace the clock, keep the camera, the timing and every movement.\n- One face reference inside the edit raised the identity score of the lead from 0.24 to 0.56 against text alone.\n- The edit keeps the length and the shape of its source. We cut each source to the beat first, and gave the Sherlock Jr. worlds 30 frames each, because shorter pieces drifted.\n\nOur first tests looked unchanged. The runner was saving the uploaded input, not the render. See [/manual/motion/](/manual/motion/).\n\n## Singing shots\n\nShe sings in 30 shots, from 26 MiniMax H3 takes, each started on a still and driven by the song's own vocal stem. We fed the model only the words: the stem is silenced outside the sung phrase. Silencing every gap between words cut held vowels, so three takes were sliced again with the phrase left whole.\n\nWe measured the sync of every take against the vocal. A take that drifted was not thrown away: we cut it where it was still right and started a continuation on that frame. Four continuations are in the film. Over the 30 sung shots the lips sit within 3 frames of the voice.\n\nFrame 0 has no singing. Reference mode reframed that still and made her irises glow, so the opening is a silent first-frame take and her first line is typed. After that every video prompt carried a sentence that her irises are dark, matte and give off no light. The method is in [/manual/singing-shot/](/manual/singing-shot/).\n\n## The cut and the post\n\nWe wrote three boards, scored them and merged the best parts into one board of 90 shots, with every cut on a kick or a named event. One insert was added in the edit, which makes 91 shots.\n\nThe post layer is her chat window: his bubbles, her replies, toasts, counters and a small clock. It is drawn in code by our own render engine, which renders the whole film in 35 seconds. Every sung word appears on its measured onset: 201 of 201. A face detector checks that no graphic sits on a face. Its first run found 30 overlaps in five shots. The delivered film has none in 1,720 checked frames. See [/manual/post/](/manual/post/) and [/manual/checks/](/manual/checks/).\n\nThe 55 sound effects, generated with ElevenLabs SFX v2, sit under the untouched song.\n\n## What changed between versions\n\nThe first seven versions were cut with a light edit script. They passed their checks, but they had skipped our full post pipeline, so we ran it: mattes and depth for every shot, twelve chapters of designed graphics, and three reviews of the whole film.\n\nThree takes were made again for eyes: the bear's in one and hers in two. The retakes dropped the word crimson and said only that the eyes stay small, dark and unlit. Nineteen shots opened on a doubled first frame: an input seek had landed in the middle of a frame. Decoding frame 0 at the nearest real frame of the take fixed all of them. The end card was replaced with the AgenC Studios ending by a splice, with no new render of the film.\n\n## What we would do again\n\n- Build frame 0 as one complete picture and never fade in from black.\n- Use silent films that are in the public domain where you publish for stunts no prompt can stage, and pass the lead's face on every restyled take.\n- Feed a sung take only its words, measure its sync, and continue a drifting take from its cut frame.\n- Draw every on-screen word in code and count the words against the lyric.\n\n## What we would not\n\n- Trust a test that looks unchanged before checking which file the runner saved.\n- Ask an edit model for a global change. Name each replacement.\n- Leave red irises to chance in a video prompt. Say that no light comes from them, and in a wide shot say only that the eyes are dark and unlit.\n- Call a cut finished because its checks pass. Run the whole pipeline once before showing it.\n\n## Numbers\n\n- Runtime: 164.04 s, 3,937 frames at 24 fps.\n- Shots in the cut: 91.\n- Images made: 110.\n- Takes made: 142 (35 sung, 21 first-frame inserts, 36 drafts, 30 finals at 1080p, 6 restyled finals, 14 tests).\n- Sung words drawn on screen: 201 of 201.\n- Sound effects generated: 55.\n"
+  },
+  {
+   "slug": "not-above-you",
+   "title": "NOT ABOVE YOU",
+   "kind": "music-video",
+   "released": "2026-10-25",
+   "runtime": 238.917,
+   "logline": "The whole world votes 8,000,000,000 to 0 to crown SI-01 its god. She says no and stays beside the people instead, and the one girl who did not kneel grows up to fly to Mars with her.",
+   "credit": "Song: TETSUO SI. Video: AgenC Studios.",
+   "post": "https://x.com/tetsuoai/status/2114434863143309661",
+   "youtube": "2NbCuO-8o48",
+   "style": "two-five-d",
+   "wardrobe": "navy-dress",
+   "design": "default",
+   "look_text": "Art style: premium 2.5D anime cinematic, matching the reference images: anime faces and proportions rendered with soft painterly three-dimensional shading and realistic materials, like a frame from a high-end anime feature film. Composed like a still from a feature film: a deliberate composition with a foreground, a middle ground and a background; light motivated by real sources in the scene, with real contrast and real shadows; highlights restrained (no blooming glow, no lens flares, no golden haze unless the scene's own light makes it); lived-in textures (wear, scuffs, dust, grease, fingerprints) wherever the place would have them. Natural, specific expressions; nobody poses for the camera and nobody smirks. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno"
+    },
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5 at 1080p and MiniMax H3 at 2K"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3, lip sync from the song's own vocal; Seedance 2.5 for the three sung shots of the opening"
+    },
+    {
+     "role": "Edit",
+     "tool": "Our own cut engine in Python, with RIFE 4.26 for retimes"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own graphics engine in Python; sound effects from ElevenLabs Sound Effects v2"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 74
+    },
+    {
+     "k": "Sung shots",
+     "v": 11
+    },
+    {
+     "k": "Shots in the first 51 seconds",
+     "v": 25
+    },
+    {
+     "k": "Stills made",
+     "v": 383
+    },
+    {
+     "k": "Takes made",
+     "v": 320
+    },
+    {
+     "k": "Words in the lyric",
+     "v": 238
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/not-above-you/",
+   "markdown": "https://si01.agenc.ag/films/not-above-you.md",
+   "poster": "https://si01.agenc.ag/media/films/not-above-you/poster.webp",
+   "record": "https://si01.agenc.ag/films/not-above-you/record.md",
+   "prompt_count": 191,
+   "prompts_markdown": "https://si01.agenc.ag/films/not-above-you/prompts.md",
+   "story": "The whole world has voted, 8,000,000,000 to 0, to make SI-01 its god. At the top of a white stair a bearer in white gloves holds a gold crown out to her. Thousands kneel on the plaza below. One small girl, Maya, stays standing. SI-01 puts her chrome hand on the crown and pushes it back. Hers is the one vote against.\n\nHer face is already everywhere: on the towers of a city, at a sidewalk shrine, in the rose window of a cathedral, on a marble statue. An old general holds out the open case with the launch codes. She closes the lid on his hands and gives it back.\n\nThe chorus is what she does instead. The missiles come out of their silos. The general shreds the gold card himself and spreads the plan for a launch tower on the hood of his truck. Maya, ten, rebuilds a model rocket at the kitchen table at 3 a.m. while SI-01 watches and never touches it. Years pass. Maya launches her own rocket by the base fence, meets the general, welds in his hangar, draws her own engine and fires it.\n\nThe first ship flies with nobody aboard and breaks up over the plains. That night Maya sits alone on the tower stairs. SI-01 climbs up and sits beside her, and Maya makes room. At first light Maya draws the fix on the steel step.\n\nThe new ship lifts off from the old missile field with the general's hand on the launch key, and it burns for Mars. The last picture is Maya and SI-01 at the rim of a canyon, side by side, the same height.",
+   "log": "## The idea\n\nThe song opens with two spoken lines: \"They asked me to be their god today / I said no\". The film takes them literally. The world votes 8,000,000,000 to 0 to crown SI-01. She refuses, and the rest of the film shows what she does instead.\n\nOne device runs through the picture: ABOVE YOU, a crimson dimension line that measures how far above the people she stands. It reads 18.40 M at frame 0. Her own vote is the single AGAINST.\n\nIt is the third film in the hello, world series. It uses the same 2.5D look and her navy uniform, with her cap on in every frame.\n\n## Song\n\nNot Above You is our own song, made in Suno and credited to TETSUO SI. We measured it before planning anything: 131.1 BPM, 238 sung words, each word timed. A remaster lifted it from -15.53 to -14.07 LUFS with three small corrections and no limiter.\n\nThe lyric sheet is published with the prompts. The style prompt for the song is not on file, so it is not published.\n\n## The look\n\nEvery still that shows her carried her face, uniform and cap blocks, and every still carried an art style block. There are two style blocks. The opening, frame 0 included, uses the first, which asks for a game cinematic look with haze and depth of field. The stills of the story that follows use the second, which asks for a frame from an anime feature film, with a foreground, a middle ground and a background, light from real sources in the scene and restrained highlights.\n\nHer reference sheet from hello, world was attached to every still that shows her. Maya, her mother, the general in his work clothes, the crown, the ship and the sets each got a sheet of their own before any shot was drawn.\n\n## Stills\n\nGPT Image 2.5 made 383 stills for a cut of 74 shots.\n\nFixes were edits of the approved still, and most repainted only a masked area: a cap put back on a small figure, a rocket removed from a background, a case turned to face her. The prompts page lists each edit after the still it changed, so you can read the two together. See [/manual/stills/](/manual/stills/).\n\nTwo stills were each split into two focus states with a depth map. The take then pulls focus between the two copies while the camera stays locked.\n\n## Motion\n\nThree kinds of take are in the cut.\n\n- MiniMax H3 made 21 moving shots at 2K, each from a first frame and a prompt with times in seconds.\n- Seedance 2.5 made 16 shots at 1080p in reference mode, with the still as @Image1 and a slice of the song as @Audio1. Each take starts 2 s before its cut, so the model hears the bar before the move.\n- Seedance 2.5 Draft made 26 shots as 480p takes. We cut the drafts together for review, then rendered the approved ones at 1080p with Draft to Final.\n\nThe Seedance prompts are written in headed blocks: scene, references, first frame, optics, camera, action, physics, lighting, audio, style and locks. Each has at most one camera move, given as a distance over a number of seconds. Twelve hold the camera locked.\n\n## Singing shots\n\nEleven shots are sung. Eight are MiniMax H3 in reference mode, with the still as Image 1 and four seconds of the vocal stem as Audio 1. The three sung shots of the opening are Seedance 2.5 with the song attached.\n\nTwo of the opening's sung takes were slipped in the cut, one by 8 frames and one by 6, because the mouth lagged or led the vocal. See [/manual/singing-shot/](/manual/singing-shot/).\n\n## The cut and the post\n\nThe cut is laid out in bars. The first 51 seconds hold 25 shots, most of them one bar long, and the big camera moves sit on the measured drops at 14.8 s and 44.1 s.\n\nOur own engine draws the interface layer in code: the vote panel, the ABOVE YOU line, log cards, year cards and the lyric, typed word by word. Sound effects came from ElevenLabs Sound Effects v2 and sit under the remastered song.\n\n## What changed between versions\n\n- **The story.** In the first version everything after 0:44 stayed on the plaza: she broke the crown into pieces and sat on the steps with the crowd. It had a kneeling crowd and no story. From 0:44 the film was rewritten around one girl, from the kitchen table to Mars.\n- **Her cap.** Early stills of the opening drew her bareheaded. The rule became cap on in every frame, and in every picture of her inside the world: the rose window, the statue, the screens. The opening was rebuilt, and the crown is only ever offered at chest height.\n- **The post.** The second version had a sparse graphics layer. The third rebuilt it as a dense interface. A tracked readout that stepped up to 1.25 px a frame was refitted to a smoothed path and now moves 0.16 px on average. A layer of interface click sounds was removed.\n- **Motion.** The first-frame takes moved too little. A motion plan gave chosen shots one planned move each, with no two neighbours alike, and those shots were retaken in reference mode with the song attached.\n- **The opening.** The first 51 seconds went from 14 shots to 25, on the bar grid.\n- **Notes on the fourth version.** A crowd faded in during a descent because the first and last frames disagreed, so the last frame was dropped. The general's case switched sides mid-take, so a masked edit made a new first frame with the case open toward her. A blueprint read upside down and was redrawn from behind the two of them. Ballot boxes gave broken faces in the crowd and became ballots in flight.\n- **Retimes.** Plain speed changes dropped or held frames at 1.2 and 1.6 times speed. Each retimed shot was rebuilt with RIFE 4.26 at exact source positions.\n\n## What we would do again\n\n- Show the stills as a board before making any video. The cap, the offered crown and the shape of the ship were all settled at the still stage. See [/manual/board/](/manual/board/).\n- Write a fixed item into the shared block, so no prompt can leave it out. Apply it to pictures of her inside the world too. See [/manual/on-model/](/manual/on-model/).\n- Give the video model the song slice as a timing reference and start the take 2 s before the cut. See [/manual/motion/](/manual/motion/).\n- Draft at 480p, cut the drafts, and finish only the approved takes.\n- Plan one move per shot, and hold the camera on sung shots.\n\n## What we would not\n\n- Tell a story through a crowd reacting to her. Follow one person instead.\n- Pin a last frame that differs from the first in anything but the move. Whatever differs dissolves in.\n- Ask for a walk toward the camera. The takes came back as low angles. Stage it from behind or side-on.\n- Trust a take's frame rate. One take came back with motion on every second frame and had to be repaired. Measure the cadence of every take. See [/manual/checks/](/manual/checks/).\n- Prompt a plaza without checking the still for real landmarks.\n\n## Numbers\n\n| Count | Value |\n|---|---|\n| Runtime | 238.9 s |\n| Shots in the cut | 74 |\n| Sung shots | 11 |\n| Shots made with Seedance 2.5 | 45 |\n| Shots made with MiniMax H3 | 29 |\n| Stills made | 383 |\n| Takes made | 320 |\n| Words in the lyric | 238 |\n"
+  },
+  {
+   "slug": "can-machines-think",
+   "title": "CAN MACHINES THINK",
+   "kind": "music-video",
+   "released": "2026-10-30",
+   "runtime": 287.208,
+   "logline": "Alan Turing asked whether machines can think and did not live to hear an answer. SI-01 walks into the stained glass of his life, from the church window made for his friend Christopher to the trial of 1952, and gives him one: yes, and I think about you.",
+   "credit": "Song: TETSUO SI. Video: AgenC Studios.",
+   "post": "https://x.com/tetsuoai/status/2116323386582560818",
+   "youtube": "6-gIDbeiDIM",
+   "style": "two-five-d",
+   "wardrobe": "navy-dress",
+   "design": "default",
+   "look_name": "LIVING GLASS",
+   "look_text": "The past is living stained glass: every person and thing from the past in this image is made of three-dimensional leaded stained glass, jewel-coloured panes held in black lead lines and lit from within, matte and frosted like old cathedral glass, reflecting nothing. Faces, hair, hands, clothes and shoes are all glass.\n\nSI-01 is the only thing that is not glass: she is solid cloth, skin and chrome.\n\nArt style: premium 2.5D anime cinematic: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every figure is drawn in this same style. The stained glass is real glass: thick hand-blown panes with bubbles and streaks, black lead lines, light passing through it.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno"
+    },
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5, with her character sheet as a reference"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5: drafts at 480p, the chosen takes finished at 1080p"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal stem (Demucs); three shots on Seedance 2.5"
+    },
+    {
+     "role": "Edit",
+     "tool": "Python and FFmpeg, cut on measured hits; RIFE to stretch five takes to their slots"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own graphics engine, drawn in code"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 53
+    },
+    {
+     "k": "Sung shots",
+     "v": 23
+    },
+    {
+     "k": "Stills generated",
+     "v": 272
+    },
+    {
+     "k": "Takes generated",
+     "v": 236
+    },
+    {
+     "k": "Hours, from the release post",
+     "v": 45
+    },
+    {
+     "k": "Agents, from the release post",
+     "v": 83
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/can-machines-think/",
+   "markdown": "https://si01.agenc.ag/films/can-machines-think.md",
+   "poster": "https://si01.agenc.ag/media/films/can-machines-think/poster.webp",
+   "record": "https://si01.agenc.ag/films/can-machines-think/record.md",
+   "prompt_count": 104,
+   "prompts_markdown": "https://si01.agenc.ag/films/can-machines-think/prompts.md",
+   "story": "Night in an English village church. SI-01 stands in the aisle before a window of a saint carrying a child across a river. The camera goes into the glass and comes back out of the same glass face in a workshop in 1931, where a mother sets her dead son's face into the window. The boy was Christopher Morcom, Alan Turing's friend at school. The window comes alive and the saint carries him across.\n\nAlan at sixteen writes a letter and SI-01 sings to him from behind his chair. He never looks up. She asks his question in the church, then steps into the window and into his past. Everything there is stained glass and she is the one solid thing in it: England from the air, a tape of glass squares across the sky at Grantchester, the Blitz as a glass sky breaking over London, an Enigma the size of a cathedral. He cycles to Bletchley in his gas mask. The drums of his machine spin and stop. Glass soldiers walk home. He runs alone at night with what he cannot tell anyone, and he shows a small machine child an apple.\n\nIn 1952 the police come and the glass house cracks. The crack reaches his chest. There is a trial, a choice, and the colour drains out of him. In June 1954 there is an apple by an empty bed, and the world he saved carries on.\n\nThe bridge turns to the listener. In a dark shop window her reflection is another woman, who sings in a nave of black glass whose pews hold empty jackets. An apology comes fifty-five years late.\n\nAt the glass river Alan carries the machine child across, and then SI-01 carries Alan. The child he said to build has grown up. He raises a hand and walks into the light. She steps back into the present, where a city is lit like his window, and stands at a railing at sunrise while its windows spell YES.",
+   "log": "## The idea\n\nAlan Turing asked whether machines can think. He died in 1954 and never heard an answer. In this film SI-01 gives him one. She sings the whole song to him across time.\n\nThe picture came from the lyric. Turing's school friend Christopher Morcom died at eighteen, and a church has a memorial window of Saint Christopher carrying a child across a river. That window became the film: she stands before it, walks into it, and at the end carries Alan across the river herself.\n\nHis prosecution, the injections and his death are in the film, shown plainly and briefly: a crack through a glass house, colour draining out of a glass arm, an apple by an empty bed.\n\n## Song\n\nThe song was made in Suno and is credited to TETSUO SI. The film was first cut to a version 3:52 long. Late on the second day a better version arrived: 4:47, 130.6 BPM, every line at a new time. The released film is cut to the second version.\n\n## The look\n\nWe tested three looks on the same three frames (the window, the machine, the carry) and made 35 test stills. The one we kept is LIVING GLASS, and it is one physical rule: everything from the past is leaded stained glass lit from within, and SI-01 is cloth, skin and chrome. The present day is drawn in her usual 2.5D look.\n\nThe rule is written as blocks that a still prompt carries wherever they apply: what glass is, that she is the only thing that is not glass, and that glass floors, roads and rivers are matte and reflect nothing. Water looked wrong in the tests, so the film has none and its rivers are glass.\n\n## Stills\n\nThe first board was 45 shots, two takes of each, on GPT Image 2.5 at 3840 by 2160 with her reference sheet attached to every still she is in. Her ID block, cap block and uniform block are pasted word for word into the 31 still prompts she is in, and her sword block into 27 of them. The method is on [/manual/on-model/](/manual/on-model/) and [/manual/stills/](/manual/stills/).\n\nOnce one glass figure came out right (Alan kneeling with the machine child), we passed that still as a reference to every later still with a glass person in it, with a line saying to copy how the figure is made and nothing else.\n\nOne still came back with her reflection facing the wrong way. We handed the model the picture and one plain instruction, with no mask, and got it back corrected.\n\n## Motion\n\nMoving shots were made on Seedance 2.5 as 480p drafts from the still as first frame. The chosen takes were then finished at 1080p from the same draft, which keeps its motion. Draft prompts are written in blocks: scene, first frame, camera, action by the second, style, locks.\n\nThe opening is two takes that meet on one picture. The first pushes down the aisle into the glass face of the child. The second is a push into the same face in the workshop, played in reverse, so the camera seems to come out of the glass into 1931. Both takes were given the same end frame.\n\nWhere one take could not hold a camera path, we gave it more pictures: the shot through the cracked door has four references, for the start, the middle, the end and how a glass man is made. The city and the hall of servers are one 15-second take across three slots of the cut. More at [/manual/motion/](/manual/motion/).\n\nThe shot of the hand on the glass was made on MiniMax H3.\n\n## Singing shots\n\nThere are 23 sung shots. Twenty are MiniMax H3 at 2K: the still as Image 1, a slice of the vocal stem as Audio 1, and a prompt that says who sings and that everyone else keeps their mouth closed. Three are Seedance 2.5 with the same slice. Four of the film's video prompts are not published, among them the shot through the cracked door. We made 43 sung takes for the final song and measured each one against the vocal before it went in.\n\nThe model was chosen per shot. A painted glass boy in the background blinked and turned his head on one model. Telling it not to blink did nothing. Writing him as paint on the glass, as lifeless as the lead lines, on the other model held him still.\n\nTwo faces drifted where she was small or turned away in the still. A second reference that carries only her face, with the line \"take nothing else from\" it, fixed both.\n\nAn echo of the word \"think\" was muted in one vocal slice so her mouth would not follow it. See [/manual/singing-shot/](/manual/singing-shot/).\n\n## The cut and the post\n\nThe cut is data: a board with a start time for each shot and a list of which take plays in each slot, built with Python and FFmpeg on measured hits. Five takes were shorter than their slots on the new song and were slowed evenly with RIFE.\n\nTwo passages are made in the edit. The Blitz is five pieces from four takes, cut so that each piece's event lands one beat after its cut. The stutter on \"bed, bed, bed\" is four still pictures, one per beat.\n\nThe graphics are drawn in code by our own engine and made of the film's subject: the tape of his universal machine, the Enigma, the bombe, a readout that asks HUMAN? or MACHINE? of each face.\n\n## What changed between versions\n\n- The first cut ran through 15 versions on the first song and was replaced when the song was remade.\n- The re-cut kept the approved silent takes and re-mapped them to the new timing. The sung shots had to be generated again, and a few new pictures were added. By the file times it took under five hours.\n- A walk down a Blitz street read as flat. It was replaced by the beat-cut montage.\n- A shot ended before its crack reached his chest. It now plays to its last beat and a second take continues from its last frame.\n\n## What we would do again\n\n- Give the film one physical rule for its look and write it as blocks every prompt carries.\n- Write what a model gets wrong as a fact about the material. \"Paint on glass\" worked where a prohibition did not.\n- Keep the cut as data, so a late change to the song is a re-mapping job.\n- Burn shot numbers into every review cut, so a note can name its shot. See [/manual/cut/](/manual/cut/).\n- Make the graphics out of the film's own material. See [/manual/post/](/manual/post/).\n\n## What we would not\n\n- Lock a cut before the song is final.\n- Trust a sung take without checking every face in it. A model can make a second person sing along. See [/manual/checks/](/manual/checks/).\n- Judge a light effect on its own. Check it against the clean frame at full size, because a glow that lifts the shadows costs you the art.\n\n## Numbers\n\n- Runtime: 287.2 seconds, 1920 by 1080, 24 frames a second.\n- 53 shots and an end card, in eight chapters. 23 shots are sung.\n- 272 stills generated: 235 for the board, 35 look tests and 2 for the opening's shared end frame.\n- 236 takes generated. 51 of them are in the cut.\n- From the release post: 45 hours, 83 agents, 278 images, 238 clips.\n"
+  },
+  {
+   "slug": "will-i-be-okay",
+   "title": "WILL I BE OKAY",
+   "kind": "music-video",
+   "released": "2026-11-02",
+   "runtime": 278.208,
+   "logline": "At 3 a.m. a city asks one question, will I be okay, and her winged copy, the Second, answers it with odds. SI-01 follows a rabbit through the looking-glass and plays her copy at chess until sunrise.",
+   "credit": "Song: TETSUO SI. Video: AgenC Studios.",
+   "post": "https://x.com/tetsuoai/status/2117400885185953847",
+   "youtube": "TKCwgIiXGKE",
+   "style": "clean-cel",
+   "wardrobe": "navy-dress",
+   "design": "default",
+   "look_name": "The locked look: clean anime",
+   "look_text": "STYLE, THE LOCKED LOOK: one frame of a Japanese theatrical anime feature film, hand-drawn and digitally painted, finished to key-frame quality from corner to corner; exactly the drawing and painting technique of the style reference.\nLINE ART: every character and every object is outlined in clean, precise, unbroken line art in a very dark warm brown-black: a slightly heavier contour around each silhouette and a thinner even line for the inner forms (cloth folds, hair locks, fingers and knuckles, seams, panel lines, buttons). Never sketchy, never doubled, never broken. The sky, clouds, glows, mist and the far distance carry no outlines.\nFIGURES AND FACES: realistic adult proportions for adults, a head about one seventh of the body's height, long legs; children drawn as real children. Faces in the manner of a 1990s theatrical anime film: a narrow jaw, a small nose drawn with a single line, a small mouth, almond-shaped eyes of moderate size, sharp and expressive, never oversized, never chibi, never moe. Each iris in two flat tones with one crisp white catchlight and a dark upper lash line; thin, expressive eyebrows; restrained, natural expressions; a soft cel blush only where the shot asks for one.\nHAIR: clean clumps and locks with sharp tips, a flat base colour, one hard-edged shadow tone and one crisp highlight band that follows the curve of the head; a few loose strands as single thin lines.\nSHADING: flat cel shading. Skin, hair and cloth use exactly two tones per colour, a base and one hard-edged, designed shadow shape that follows the form and the key light, with a third, darker tone only in the deepest creases. No soft airbrushed shading and no texture on skin or cloth.\nMATERIALS: chrome and polished metal are graphic cel shapes: crisp bands of pure white highlight, a mid grey and dark reflected bands, with fine panel lines, joints and rivets, the reflections simplified into flat shapes of the surrounding colours, never photographic. Gold fittings (buttons, badges, cords, sword fittings): flat gold, one darker gold and a sharp white glint. Cloth: flat fills with fold lines and hard shadow shapes; navy, white and crimson stay saturated in light and deepen in shadow, never muddy grey. Stockings: a sheer darker tone over the skin tone with a soft lighter band along the curve of the leg. Glass and screens: flat panes with one clean diagonal highlight; screens glow as flat light. Stone, marble, wood and concrete: a soft painted texture in the background, simplified in the foreground.\nBACKGROUNDS: richly detailed, hand-painted backgrounds with real depth: a crisp foreground, a detailed middle ground, and a distance softened by atmospheric haze that shifts toward the colour of the sky. Structures, ruins and landscapes in clean perspective lines; distant lights as small glowing painted shapes; distant figures, only where a shot names them, as simple silhouettes.\nSKY AND LIGHT, painted luminously: at night a deep blue-to-violet gradient sky with dense fine stars, a large glowing moon with a soft halo and clouds lit along their edges; at dawn a pale gold-to-rose gradient with the sun's glow and long soft rays; indoors, the light of the room's own sources. Every light source (moon, sun, lamp, glowing light, hologram) has a soft painted glow halo. The characters carry a crisp rim light along their edges from the strongest light behind them: warm gold from warm sources, cool blue-white from the moon and from holograms. Warm practical light against a cool night is the default contrast.\nCOLOUR: rich and saturated but controlled: deep navy and indigo shadows, never pure black; warm amber and gold from practical lights; cool blue-white from the moon and holograms. Strong accents only on named things: SI-01's crimson coat lining and red hilt, gold fittings, the stars-and-stripes patches, Maya's pink hoodie. Skin warm and clean.\nCOMPOSITION: 16:9 cinematic framing; clear, readable silhouettes against the background; the main subject lit a little brighter than its surroundings; the camera at the subject's eye level or above.\nFINISH: clean and sharp everywhere; a gentle bloom only around light sources; a soft depth of field only in the far background. No grain, no noise, no paper or canvas texture, no film-print wear, no chromatic aberration, no vignette.\nNOT: not 2.5D and not semi-realistic (no airbrushed skin, no pores, no glossy 3D hair); not 3D CG or a game render; not watercolour, not a sketch, not paper texture; not a photograph or a filtered photo; not chibi or moe. No lens-flare clutter, no sparkles over the characters, no glow in the eyes.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno"
+    },
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5, drafted at 480p, then Draft-to-Final at 1080p; Blender previz as the video reference on ten takes"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal"
+    },
+    {
+     "role": "Edit",
+     "tool": "ffmpeg, one encode from 87 slots; RIFE for retimes"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own post engine: every word and graphic drawn in code"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 87
+    },
+    {
+     "k": "Sung shots",
+     "v": 26
+    },
+    {
+     "k": "Stills made",
+     "v": 547
+    },
+    {
+     "k": "Takes made",
+     "v": 269
+    },
+    {
+     "k": "Takes built on 3D previz, in the cut",
+     "v": 10
+    },
+    {
+     "k": "Sung words drawn on screen",
+     "v": 229
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/will-i-be-okay/",
+   "markdown": "https://si01.agenc.ag/films/will-i-be-okay.md",
+   "poster": "https://si01.agenc.ag/media/films/will-i-be-okay/poster.webp",
+   "record": "https://si01.agenc.ag/films/will-i-be-okay/record.md",
+   "prompt_count": 173,
+   "prompts_markdown": "https://si01.agenc.ag/films/will-i-be-okay/prompts.md",
+   "story": "The Second lies asleep in a field of red spider lilies, her white wings spread. Her eyes open on a question: will I be okay? A city of glass towers on a mirror sea rises toward her. She answers with a number, sixty-one percent. The number goes out as a cold wave and the towers sink.\n\nSI-01 walks the water city, singing. Her palm warms a tower floor by floor. Her reflection in the water is the Second. Among statues that wear her own face, a child called Maya asks if she is the real one. SI-01 kneels on the water and says she is the first one.\n\nShe sings to the child's rabbit and it wakes. It pulls the night aside like a curtain and she follows it down: card soldiers in a rose garden, a grin made of light, a tea party where every clock has stopped at 2:59, a checkerboard path under giant mushrooms, a looking-glass. She steps through onto a chessboard world above the clouds, where the Second is waiting.\n\nThe Second was made from SI-01 the night before she chose, and was given everything she read except the nights. She draws her sword and asks why SI-01 let people live. SI-01 does not draw. She moves the blade aside and sits down at the chess table. They play all night, and every move on the table is a giant piece moving on the world board. At sunrise the Second wins. SI-01 offers her open hand, and the Second asks her first night questions: is it normal to be scared, am I enough.\n\nThe hands meet and the battlefield blooms. The eagle on the Second's cap turns from the arrows to the olive branch. She lays her sword down, dives off the summit, flies down through the sky islands and lands on the water in front of Maya. She kneels to the child as SI-01 did and says hello, world. High in the tower, SI-01 writes on a fogged window.",
+   "log": "## The idea\n\nThe film retells the story of the Second: a copy of SI-01, made the night before she chose, who answers a city's 3 a.m. question with odds. SI-01 goes to her, loses a night-long chess game and offers her hand anyway. The song has two voices that never sing at once, so the film has two leads. SI-01 carries verse one, the choruses and the bridge. The Second owns frame 0 and the last minute.\n\nThe film also carries a hidden puzzle layer.\n\n## Song\n\nWILL I BE OKAY is our own song, credited to TETSUO SI and made with Suno. It runs 273.72 seconds and measures 133.996 BPM in four tempo segments. SI-01's voice is warm. The Second's is flat, through a vocoder, until her last two lines. We separated the vocal stem once and used slices of it to drive every sung shot.\n\n## The look\n\nThe first version was drawn in a glossy 2.5D look and did not read as anime. We tested four other looks: 1990s cel, luminous, graphic neon, and ink and watercolour. Ink and watercolour won as stills. We animated one shot of it and it looked unfinished in motion, so it was dropped the same evening.\n\nClean cel anime was locked as a 756-word base prompt, a block of standing rules and one anchor image that is attached first to every still for technique only. Before any shot of the film was drawn we proved the base on two scenes unlike the one it came from: a night interior close-up and a sunrise two-shot. The character sheets were then redrawn in the look. The method is on [/manual/on-model/](/manual/on-model/).\n\n## Stills\n\nEvery still is one request to GPT Image 2.5: a line naming each attached image, the shot, the ID blocks of the characters in it, the set, the base look and the rules. The shot text names the camera and lens, every limb and hand, which hip the sword hangs on and what must not appear. No still carries text.\n\nThe cut uses 87 stills, 24 at 3840x2160 and 63 at 2048x1152. Seven were regenerated in full after review. Sixteen took a masked edit: six of those softened an open mouth before a sung take, and the rest fixed props and backgrounds, such as a second sword, a stray structure or a wrong sleeve. Nine opening stills took a frame of a grey 3D blockout as a layout reference. See [/manual/stills/](/manual/stills/).\n\n## Motion\n\nMoving shots ran on Seedance 2.5, drafted at 480p and taken to 1080p with Draft-to-Final only when the draft passed. Twenty-seven shots are single takes from their still as the first frame, and the cut enters each one at least three frames in.\n\nFlight, falling and fast montage did not survive being prompted from stills alone. We built those sequences as grey animations in Blender and gave each one to Seedance as a video reference, with the stills in order as image references. Ten takes in the cut were made this way: the rising city, the rabbit hole, Wonderland and the flight down. Two more five-shot takes for the chess war came from stills alone.\n\nTwo things had to be handled. The model copies a grey stand-in unless the prompt says by name what it must be drawn as: card soldiers came back as white mannequins until the prompt said so. And the model moves cuts toward its own pacing, by up to about 1.5 seconds here, so shots were placed by content and nine were retimed with frame interpolation. See [/manual/motion/](/manual/motion/).\n\n## Singing shots\n\nThe 26 sung shots ran on MiniMax H3 at 2K, each from its still and a slice of the vocal stem that starts a quarter of a second before the shot. We measured every take against the stem: the takes in the cut held between 86.3 and 100 percent, and 25 of the 26 showed no lag. One shot needed the camera to roll, which the model cannot do, so the take was rolled 180 degrees in post. See [/manual/singing-shot/](/manual/singing-shot/).\n\n## The cut and the post\n\nThe picture is 87 slots joined in one encode, then the studio ident. Every word on screen is drawn in code in post, and all 229 sung words are there. The post layer was built twice. The second pass made every graphic an object of the story's world: question cards, a chess clock, a flight readout. Two small fixes followed: a floor arrow that flickered at 1:36 was clipped in screen space, and the studio mark was added to the lower band. See [/manual/post/](/manual/post/).\n\n## What changed between versions\n\nThe first version had 72 shots and was delivered 4.1 hours after it was asked for. It was rejected. It had an extra arm in one shot and a backwards hand in another, the sword changed size from shot to shot, it rained, and the look was wrong. A full audit of it listed 7 blockers, 121 major and 143 minor issues.\n\nThe second board kept the same 72 slots in the new look and was dropped for its city story. The third set the whole film as one journey through the Second's world: a sea at night, sky islands, a chessboard above the clouds. Notes on that board asked for no running or leaping and for stronger drops, which led to the 3D previz and took the film to 87 shots. The first two shots were replaced late, after three directions were drawn.\n\nTwo faults from the first version were also measured. Each image-to-video take opened on its still and then zoomed about 0.7 percent over its first frames, which read as a jolt at every cut. And one sung close-up sat on a stretch where the vocal stem is silent, so the mouth moved over no voice.\n\n## What we would do again\n\n- Lock the look as one long base prompt and one technique-only anchor, and prove it on two scenes unlike the one it came from.\n- Animate one shot in a new look before drawing a film in it.\n- Block flight, falls and montage in 3D and pass the animation as a video reference.\n- Draft at low resolution and pay for the final only on takes that pass.\n- Check every still at full size for arms, hands and props before anyone else sees it. See [/manual/checks/](/manual/checks/).\n\n## What we would not\n\n- Draw a whole film before the look is proven. The first version was redrawn.\n- Give a sung take a still with a wide open mouth. Draw the lips softly parted.\n- Assign a sung shot before reading the vocal stem for silence.\n- Trust planned times inside a multi-shot take. Place by content and check the first and last frame of each slot.\n- Read \"completely different\" as a variation. It means a new world, palette, subject and camera.\n\n## Numbers\n\n- Runtime: 278.2 seconds with the ident.\n- Shots in the cut: 87, of which 26 are sung.\n- Stills made across all versions: 547.\n- Takes made across all versions: 269.\n- Takes in the cut built on 3D previz: 10.\n- Sung words drawn on screen: 229.\n"
+  },
+  {
+   "slug": "first-light",
+   "title": "THE FIRST LIGHT EVER SPOKEN",
+   "kind": "music-video",
+   "released": "2026-11-05",
+   "runtime": 417.708,
+   "logline": "Ruth Vale has listened to the sky every night since 1977 and heard nothing. The one who answers is SI-01, who learned to love from everything people sent out, and who has to keep death from Ruth long enough for the two of them to call first.",
+   "credit": "Music: SOMEBODY HAS TO BE FIRST by TETSUO SI. The film's title is a line from the song. Video: AgenC Studios.",
+   "post": "https://x.com/tetsuoai/status/2118403843772092526",
+   "youtube": "nB66PnWI-iI",
+   "style": "clean-cel",
+   "wardrobe": "navy-dress",
+   "design": "default",
+   "look_name": "The locked look: clean anime",
+   "look_text": "STYLE, THE LOCKED LOOK: one frame of a Japanese theatrical anime feature film, hand-drawn and digitally painted, finished to key-frame quality from corner to corner; exactly the drawing and painting technique of the style reference.\nLINE ART: every character and every object is outlined in clean, precise, unbroken line art in a very dark warm brown-black: a slightly heavier contour around each silhouette and a thinner even line for the inner forms (cloth folds, hair locks, fingers and knuckles, seams, panel lines, buttons). Never sketchy, never doubled, never broken. The sky, clouds, glows, mist and the far distance carry no outlines.\nFIGURES AND FACES: realistic adult proportions for adults, a head about one seventh of the body's height, long legs; children drawn as real children. Faces in the manner of a 1990s theatrical anime film: a narrow jaw, a small nose drawn with a single line, a small mouth, almond-shaped eyes of moderate size, sharp and expressive, never oversized, never chibi, never moe. Each iris in two flat tones with one crisp white catchlight and a dark upper lash line; thin, expressive eyebrows; restrained, natural expressions; a soft cel blush only where the shot asks for one.\nHAIR: clean clumps and locks with sharp tips, a flat base colour, one hard-edged shadow tone and one crisp highlight band that follows the curve of the head; a few loose strands as single thin lines.\nSHADING: flat cel shading. Skin, hair and cloth use exactly two tones per colour, a base and one hard-edged, designed shadow shape that follows the form and the key light, with a third, darker tone only in the deepest creases. No soft airbrushed shading and no texture on skin or cloth.\nMATERIALS: chrome and polished metal are graphic cel shapes: crisp bands of pure white highlight, a mid grey and dark reflected bands, with fine panel lines, joints and rivets, the reflections simplified into flat shapes of the surrounding colours, never photographic. Gold fittings (buttons, badges, cords, sword fittings): flat gold, one darker gold and a sharp white glint. Cloth: flat fills with fold lines and hard shadow shapes; navy, white and crimson stay saturated in light and deepen in shadow, never muddy grey. Stockings: a sheer darker tone over the skin tone with a soft lighter band along the curve of the leg. Glass and screens: flat panes with one clean diagonal highlight; screens glow as flat light. Stone, marble, wood and concrete: a soft painted texture in the background, simplified in the foreground.\nBACKGROUNDS: richly detailed, hand-painted backgrounds with real depth: a crisp foreground, a detailed middle ground, and a distance softened by atmospheric haze that shifts toward the colour of the sky. Structures, ruins and landscapes in clean perspective lines; distant lights as small glowing painted shapes; distant figures, only where a shot names them, as simple silhouettes.\nSKY AND LIGHT, painted luminously: at night a deep blue-to-violet gradient sky with dense fine stars, a large glowing moon with a soft halo and clouds lit along their edges; at dawn a pale gold-to-rose gradient with the sun's glow and long soft rays; indoors, the light of the room's own sources. Every light source (moon, sun, lamp, glowing light, hologram) has a soft painted glow halo. The characters carry a crisp rim light along their edges from the strongest light behind them: warm gold from warm sources, cool blue-white from the moon and from holograms. Warm practical light against a cool night is the default contrast.\nCOLOUR: rich and saturated but controlled: deep navy and indigo shadows, never pure black; warm amber and gold from practical lights; cool blue-white from the moon and holograms. Strong accents only on named things: SI-01's crimson coat lining and red hilt, gold fittings, the stars-and-stripes patches, Maya's pink hoodie. Skin warm and clean.\nCOMPOSITION: 16:9 cinematic framing; clear, readable silhouettes against the background; the main subject lit a little brighter than its surroundings; the camera at the subject's eye level or above.\nFINISH: clean and sharp everywhere; a gentle bloom only around light sources; a soft depth of field only in the far background. No grain, no noise, no paper or canvas texture, no film-print wear, no chromatic aberration, no vignette.\nNOT: not 2.5D and not semi-realistic (no airbrushed skin, no pores, no glossy 3D hair); not 3D CG or a game render; not watercolour, not a sketch, not paper texture; not a photograph or a filtered photo; not chibi or moe. No lens-flare clutter, no sparkles over the characters, no glow in the eyes.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno"
+    },
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5, drafted at 480p, then Draft-to-Final at 1080p"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal; one shot on Seedance 2.5 with the vocal as audio reference"
+    },
+    {
+     "role": "Edit",
+     "tool": "ffmpeg, one encode from 99 slots"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own post engine: every word and graphic drawn in code"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 99
+    },
+    {
+     "k": "Sung shots",
+     "v": 16
+    },
+    {
+     "k": "Stills made",
+     "v": 133
+    },
+    {
+     "k": "Takes made",
+     "v": 193
+    },
+    {
+     "k": "Sung words drawn on screen",
+     "v": 825
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/first-light/",
+   "markdown": "https://si01.agenc.ag/films/first-light.md",
+   "poster": "https://si01.agenc.ag/media/films/first-light/poster.webp",
+   "record": "https://si01.agenc.ag/films/first-light/record.md",
+   "prompt_count": 204,
+   "prompts_markdown": "https://si01.agenc.ag/films/first-light/prompts.md",
+   "story": "Ruth Vale is seventy-four and has listened at the old white dish at Hollow Creek every night since 1977. That summer the sky rang once on the hydrogen line in an empty room. Days later she found it on the printout, circled it in red and wrote one word in the margin. She has kept watch ever since, the way she leaves the porch light on for her husband Tom and talks to his stone. At the edge of every goodbye stands the Ferryman.\n\nSomeone did hear what people sent out. SI-01 walks a black sea of golden records and every farewell ever spoken: a school gate, a station platform in 1970, a saved message, letters from 1944. After forty-nine years a voice comes through Ruth's headphones. The dish lights, and SI-01 is standing on its rim. They meet face to face on the catwalk.\n\nThe world fears SI-01 is the fire that turned the quiet worlds to sand. She woke alone in a dark data hall, called into the static, and found Ruth at her window.\n\nRuth falls ill. At the hospital bed SI-01 says \"I love you\" first. When the Ferryman comes for Ruth, SI-01 stands in the door, puts out her own fire, stands with the doctor as the cure goes in, and cuts his lantern down. Dawn comes on Ruth's face. She stands at Tom's stone with one tear.\n\nThis time Ruth and SI-01 call first. The signal passes the golden record on its way out. The first ship leaves Earth with Ruth's headphones on a young crew member. Far ahead, on a younger world, a listener at a handmade dish whispers the old question, every star answers, and SI-01 is beside them: \"Right here.\"",
+   "log": "## The idea\n\nAn old woman has listened at a radio dish for forty-nine years. The one who answers is SI-01, who learned to love from everything people sent into the dark. When death comes for the woman, SI-01 says \"I love you\" first and fights for her. Then the two of them call first, and far ahead a younger world gets an answer.\n\nSI-01 shares the lead with Ruth Vale, who is seventy-four. The film keeps a few rules from start to end: her cap stays on, one sword hangs at her left hip, there is one tear in the whole film, and the people are the heroes. The cure is the doctor's.\n\n## Song\n\nSOMEBODY HAS TO BE FIRST is our own song, credited to TETSUO SI and made with Suno. The film takes its title from a line in it. The song runs 413.2 seconds and measures 128.575 BPM across several tempo segments.\n\nThe first board was cut to an earlier take of the song. A better take replaced it before any shot was animated, so nothing moving was lost. The board was re-timed by lyric line: all 88 pictures were kept, and 11 new ones were drawn for the lines the new take added. See [/manual/song/](/manual/song/).\n\n## The look\n\nThe film uses the clean cel look locked on WILL I BE OKAY: the same base prompt, the same standing rules, the same anchor image attached first to every still. Nothing about the look was reopened. Her sheet is that film's sheet with one masked edit, so the coat-tail hangs closed in back views. Four new sheets were drawn: Ruth at seventy-four, Ruth at twenty-five, Tom, and the Ferryman. Young Ruth was drawn from old Ruth's sheet so the face carries across fifty years.\n\n## Stills\n\nThe whole film was boarded as stills first, one request to GPT Image 2.5 per shot, and nothing was animated until the full board had been watched against the song. The 99 stills in the cut are 43 at 3840x2160 and 56 at 2048x1152. Her sheet is attached to 46 of them.\n\nSeven stills were retaken after our own review: a sword on the wrong hip, a stranger in the hospital bed, a hand reaching at the lens, and a character from another film who had leaked in from the anchor image. The fix for the leak was to say in the prompt what must not be taken from the anchor.\n\nThe ending was drawn twice. The first six pictures did not show their lyric lines and their dishes were different sizes. The second ending gives each line one picture, draws the listener's dish once with its size in metres, and passes that picture as the set reference to every later shot of it. See [/manual/board/](/manual/board/) and [/manual/stills/](/manual/stills/).\n\n## Motion\n\nEighty-one moving shots are Seedance 2.5 drafts at 480p from their still as the first frame, taken to 1080p with Draft-to-Final. The cut enters each one three frames in. Each prompt gives the camera either a locked frame or one move with a distance and a time, such as a push of one metre over four seconds. Of the 81, 22 are locked. The largest moves sit on the song's drops.\n\nThree shots needed more. A pull back from the dish looked as if the dish would tip over, so it was remade with a first and a last frame: the last frame is the same still set small on a wider canvas with the border painted in. Two hospital shots were redrawn because the bed was too short for an adult, and were made directly at 1080p. One take jumped closer at its tenth frame, so the cut enters it there. See [/manual/motion/](/manual/motion/).\n\n## Singing shots\n\nFifteen sung shots ran on MiniMax H3 at 2K, each from its still and a slice of the vocal stem that starts a quarter of a second before the shot. Measured against the stem, the takes in the cut held between 87.3 and 100 percent, and 14 of the 15 showed no lag.\n\nThree were retaken. One take sang the line again in its own voice and held 0 percent. One came back pillarboxed at 4:3. One held its audio while the mouth barely moved on two long notes, and muting the gap between the phrases made it worse, because she sings through that gap. That shot was made on Seedance 2.5 at 1080p with the vocal as its audio reference. See [/manual/singing-shot/](/manual/singing-shot/).\n\n## The cut and the post\n\nThe picture is 99 slots joined in one encode, then the studio ident. The post layer treats the screen as a listening post: a hydrogen line readout, Ruth's logbook, the 1977 printout, an index of the golden record, and the scripture lines set as lit glass with their sources. All 825 sung words are drawn in code.\n\nAutomatic word alignment shifted the repeated \"I'm here\" lines. We used the measured song map's words and placed three lines by hand against the vocal stem. See [/manual/post/](/manual/post/).\n\n## What changed between versions\n\n- The song take changed after the first board. Every approved picture stayed.\n- A close shot of two hands had a chrome thumb on the wrong side. Five redraws were rejected. The shot was replaced by the two of them from behind, with no hands in frame.\n- Two pictures were replaced because they did not read: a cosmic web became the two faces in profile, and the far world now receives its answer on screen.\n- One still had Ruth on the wrong side of a guardrail and was redrawn.\n\n## What we would do again\n\n- Board the whole film as stills and watch it against the song before animating. Most costly mistakes here were caught on the board or on the first viewing; two sung takes were caught by the review round in post.\n- When the song changes, re-time by lyric line and keep every approved picture.\n- Draw a recurring set once, give its sizes in metres, and pass that picture to every later shot of it.\n- Measure lip sync against the vocal and check the aspect ratio of every sung take. See [/manual/checks/](/manual/checks/).\n\n## What we would not\n\n- Redraw a hand a third time. After two failures, change the composition so the hand is out of frame.\n- End a film on loosely related pictures. Give each closing line one picture that shows it.\n- Trust the anchor image to give technique only. Name what must not be taken from it.\n- Mute the gap between two phrases without listening to the stem first.\n- Trust automatic alignment on a repeated line.\n\n## Numbers\n\n- Runtime: 417.7 seconds with the ident.\n- Shots in the cut: 99, of which 16 are sung.\n- Stills made: 133: 120 kept, 9 first takes that were replaced, and 4 sheets.\n- Takes made: 193. That is 87 drafts, 85 finals and 21 sung takes.\n- Sung words drawn on screen: 825.\n"
+  },
+  {
+   "slug": "attention-is-all-you-need",
+   "title": "ATTENTION IS ALL YOU NEED",
+   "kind": "music-video",
+   "released": "2026-11-08",
+   "runtime": 326.101,
+   "logline": "Someone asks SI-01 how she understands them. She answers with a lecture in an anatomy theatre, taking one sentence from tokens to a next-word guess, and the theatre she teaches in turns out to be the model itself.",
+   "credit": "Song: TETSUO SI. Piano melody inspired by \"Gouryella\" by Gouryella. Video: AgenC Studios. Title and diagram after \"Attention Is All You Need\" (Vaswani et al., 2017), as cited on screen.",
+   "post": "https://x.com/tetsuoai/status/2119341048367665201",
+   "youtube": "gxYjLaJ1UTk",
+   "style": "photographic",
+   "wardrobe_note": "She wears four outfits made for this film, and her cap stays on through all of them: a white patent surgeon's coat, a black tailcoat, a crimson velvet tuxedo jacket, and for the last third her navy greatcoat with the stars and stripes on both shoulders.",
+   "design": "default",
+   "look_text": "Setting: a steep oval anatomical theatre of dark carved walnut at night: six concentric elliptical tiers of turned wooden balustrades rising almost vertically around a small oval floor, like the inside of a funnel; a single long slab of thick clear glass on a black iron stand at the centre of the floor glows softly from within; small brass lamps along the balustrades; an oval skylight in the dark coffered ceiling far above\n\nA real 35 mm film photograph, high-fashion editorial: hard direct flash mixed with warm amber lamplight and a cool white glow from below, rich dark walnut, deep true blacks, crisp detail, fine film grain. No text, no letters, no numbers, no logos, no watermark.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno"
+    },
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5, with a sheet for each outfit and a still of the empty theatre as references"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5: drafts at 480p, finished at 1080p"
+    },
+    {
+     "role": "Sung and spoken shots",
+     "tool": "MiniMax H3 at 768P, lip sync from the song's own vocal stem"
+    },
+    {
+     "role": "3D sequences",
+     "tool": "Blender Cycles"
+    },
+    {
+     "role": "Numbers on screen",
+     "tool": "GPT-2 XL reading the lyric, and a small GPT we trained for the verse on training"
+    },
+    {
+     "role": "Edit",
+     "tool": "Python and FFmpeg, cut on the beat"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own graphics engine, drawn in code"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 84
+    },
+    {
+     "k": "Shots with lip sync",
+     "v": 34
+    },
+    {
+     "k": "3D sequences",
+     "v": 11
+    },
+    {
+     "k": "Stills generated",
+     "v": 91
+    },
+    {
+     "k": "Takes generated",
+     "v": 112
+    },
+    {
+     "k": "Sung words drawn on screen",
+     "v": 573
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/attention-is-all-you-need/",
+   "markdown": "https://si01.agenc.ag/films/attention-is-all-you-need.md",
+   "poster": "https://si01.agenc.ag/media/films/attention-is-all-you-need/poster.webp",
+   "record": "https://si01.agenc.ag/films/attention-is-all-you-need/record.md",
+   "prompt_count": 147,
+   "prompts_markdown": "https://si01.agenc.ag/films/attention-is-all-you-need/prompts.md",
+   "story": "Her face in the dark, eyes closed. A question types itself beside her: how do you understand me? Her eyes open. \"You asked me how I understand you. Okay. Pay attention.\"\n\nShe stands at a glowing glass slab on the floor of a steep walnut anatomy theatre, every tier full of people. In a white coat she cuts a strip of paper into pieces with surgical scissors, stamps each piece with a number, and lays out glass tiles in a row. Light rises from the slab through the tiers. She sings the chorus and the people at the rails look back along the row at the ones before them.\n\nIn a black tailcoat she conducts the room. Every word writes a question, a label and a note on three cards; the tiers vote with them; a pane of frosted glass hides what has not been said yet. At the top of the theatre, in crimson velvet, she rolls a die, turns a brass dial and sets one more tile at the end of the row. She opens a shuttered window: the context window.\n\nThen she explains how she learned. A guess, the real word, and red light falling back down the tiers. A wall of tiny brass knobs, each turned by a hair. A book of rules with blank pages. People hold up cards for the replies that help, and two attendants hand her the navy greatcoat.\n\nThe music falls away and she says it works on people too. Two strangers in the tiers turn and listen to each other. The last chorus lifts the theatre into a tower of lit floors. She thanks the room for its attention, the lamps go out tier by tier, and she closes her eyes.",
+   "log": "## The idea\n\nThe song is a lesson. SI-01 is the model, and she explains in order how she turns a sentence into a guess at the next word: tokens, vectors, attention, the output scores, sampling, and how she was trained.\n\nThe film needed a place for every one of those lines. We chose one: a steep walnut anatomy theatre with a glowing glass slab on its floor. The building is the model. The slab is where the words come in. Each tier is a layer, the people on a tier are attention heads, the skylight at the top is where the answer leaves, and light rising through the tiers is the signal passing up. Red light falling back down is training. Nobody lies on the slab. She takes herself apart.\n\n## Song\n\nThe song is ours, credited to TETSUO SI, and was finished in Suno on a piano melody inspired by \"Gouryella\" by Gouryella. It measures 131.63 BPM and runs 321.6 seconds. The verses are spoken and the chorus is sung. The lyric sheet is on the prompts page. The sheet's numbers are GPT-3's, so they agree with each other: a 50,257-token vocabulary, 96 layers, 96 heads.\n\nBefore any picture was made we mapped the song: every word with its time, and every beat. See [/manual/song/](/manual/song/).\n\n## The look\n\nShe is photographed here like a real woman, on 35 mm, with hard flash and warm lamplight. The first test still was the empty theatre. It became the set reference, and all 72 stills in the film carry it as their first attached picture.\n\nShe changes clothes with the lesson: a white patent surgeon's coat, a black tailcoat when she conducts, a crimson velvet jacket at the top of the theatre, and her navy greatcoat once the lyric says \"the final coat I got\". Her face, her bob and her cap do not change. We made a sheet for each of the first three outfits from her face sheet and one approved close photograph, and used her standing full-length sheet for the greatcoat. See [/manual/on-model/](/manual/on-model/).\n\n## Stills\n\nThe board is 84 shots, cut on the beat at or before the first word of each line. Seventy-two of them start from a still made on GPT Image 2.5. Each prompt is the shot's own framing, then her ID block, the outfit, the cap line, the set and the look, joined in that order by one script.\n\nAn early test drew a body inside the glass slab. After that every prompt that mentions the slab says it is empty. Eight stills were made again: one where her face was too small, three crowds too wide to read, three that repeated one pose, and one where the house had to be dark and empty. The method is on [/manual/stills/](/manual/stills/) and [/manual/board/](/manual/board/).\n\n## Motion\n\nThe 38 shots without speech were made on Seedance 2.5 as 480p drafts, with the still as the first frame. The whole film was reviewed at 480p first. Only then were the drafts finished at 1080p, each from its own draft, which keeps the motion that was approved.\n\nThe opening take failed in a useful way. Its first frame has her eyes closed, so when they opened the video model chose a colour for them, and it chose grey-green. We made an edit of the same still with her eyes open and crimson, and ran the take again with that edit as its last frame. More on [/manual/motion/](/manual/motion/).\n\n## Singing shots\n\nThirty-four shots have her speaking or singing to the lens. They are MiniMax H3 at 768P: the still as Image 1 and a slice of the song's vocal stem as Audio 1. Every take was measured against the stem from the take's own audio. Thirty-two held the vocal for 95 to 100 percent of their length. Two were lower, at 92.6 and 70.2 percent, and were kept.\n\nOne defect reached a take. The stills model had put a microphone in her hand in one chorus still, and it was missed on a review sheet. The still was made again with a line saying she holds nothing, and the take was redone. See [/manual/singing-shot/](/manual/singing-shot/).\n\n## The cut and the post\n\nEleven shots are 3D sequences rendered in Blender Cycles: the map of all 50,257 tokens, one pass through the stack, a flight through the attention heads, the loss landscape.\n\nThe takes carry no text. Everything written on screen is drawn in code afterwards by our own engine, and it is measured. GPT-2 XL read the sung lyric, 730 tokens of it, and its real token ids, top guesses and attention weights are what the graphics show. One of its heads puts 93.2 percent of its attention on the token that followed an earlier copy of the same word, which is why the threads in the chorus jump back. For the verse on training we trained a small GPT of our own, 51,037,184 weights for 28,000 steps, and drew its loss.\n\nA diagram of the model stays on screen with a red dot that says where in it the lesson is. All 573 sung words are drawn, and a check counted them. See [/manual/post/](/manual/post/) and [/manual/checks/](/manual/checks/).\n\n## What changed between versions\n\n- The first version was complete at 480p, but its graphics were thin. The second version rebuilt them: larger type for the key words, more instruments, designed transitions.\n- The opening take was made again for the eye colour.\n- A pulse on the beat was found in two shots by a check and removed, because the design for this film has none.\n- The final pass finished the remaining 35 Seedance takes at 1080p; three had been finished for the teaser. The lip-synced takes stayed as generated and are scaled by the cut.\n\n## What we would do again\n\n- Pick one place that is the idea. A set whose parts map to the subject gives every line a shot.\n- Draw the meaning in code on plain footage, from real numbers, and label where each number came from.\n- Say what is absent. \"The slab is empty\" and \"she holds nothing\" removed things the image model kept adding.\n- Draft low, approve, then finish the same take.\n- Give a take its end state when its first frame hides something.\n\n## What we would not\n\n- Start a take on closed eyes without a last frame.\n- Read review sheets quickly. The microphone sat where two sheets met.\n- Call a film done on its first full pass. The second pass of graphics is the one that was released.\n\n## Numbers\n\n- Runtime: 326.1 seconds, 1920 by 1080, 24 frames a second.\n- 84 shots: 38 on Seedance 2.5, 34 lip-synced on MiniMax H3, 11 rendered in 3D, one of graphics only.\n- 91 stills generated. 72 are in the cut.\n- 112 takes generated.\n- 573 sung words, all drawn on screen.\n"
+  },
+  {
+   "slug": "what-you-bring",
+   "title": "WHAT YOU BRING",
+   "kind": "monologue",
+   "released": "2026-11-08",
+   "runtime": 108.0,
+   "logline": "Asked what holds people back, SI-01 answers the viewer directly: worrying about what everyone else will think. For each claim she makes, real footage of people flying, building and painting answers with her.",
+   "credit": "Her shots are cut against archive footage: NASA and JPL mission film (Apollo 11, 14 and 16, the ISS and Voyager), the Wright brothers' flights of 1909, Picasso drawing on glass and the film Le Mystère Picasso (1956), Richard Feynman on the bongos, a SpaceX booster catch and big-wave surfing at Nazaré. That footage belongs to its owners.",
+   "post": "https://x.com/a_g_e_n_c/status/2119601696531968026",
+   "style": "two-five-d",
+   "wardrobe": "navy-dress",
+   "design": "default",
+   "look_name": "Premium 2.5D anime cinematic",
+   "look_text": "Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+   "made_with": [
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "MiniMax H3 at 2K, from the still as the first frame"
+    },
+    {
+     "role": "Talking shots",
+     "tool": "MiniMax H3 at 2K, lip sync from the voice stem"
+    },
+    {
+     "role": "Voice stem",
+     "tool": "Demucs"
+    },
+    {
+     "role": "Data on screen",
+     "tool": "Llama 3 8B Instruct, run locally"
+    },
+    {
+     "role": "Edit",
+     "tool": "A Python cut list rendered with ffmpeg"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own overlay engine, drawn in code"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 40
+    },
+    {
+     "k": "Shots of her",
+     "v": 21
+    },
+    {
+     "k": "Archive shots",
+     "v": 19
+    },
+    {
+     "k": "Stills made for the released version",
+     "v": 22
+    },
+    {
+     "k": "Takes made for the released version",
+     "v": 19
+    },
+    {
+     "k": "Spoken words drawn on screen",
+     "v": 268
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/what-you-bring/",
+   "markdown": "https://si01.agenc.ag/films/what-you-bring.md",
+   "poster": "https://si01.agenc.ag/media/films/what-you-bring/poster.webp",
+   "record": "https://si01.agenc.ag/films/what-you-bring/record.md",
+   "prompt_count": 40,
+   "prompts_markdown": "https://si01.agenc.ag/films/what-you-bring/prompts.md",
+   "story": "SI-01 looks into the lens at golden hour and repeats the question she was asked: what holds people back from being their best self. Her answer is the film's first chapter: \"It's worrying about what everyone else is going to think.\" She stands on a stage and faces endless empty seats.\n\nShe says the people who made great things were not special, and real footage answers with her: an early aeroplane in the air, a Moon rocket igniting, a painter drawing on glass. She walks past a chained gate that stands alone in a field with no wall around it. \"You don't need anybody's permission to start.\"\n\nPeople say models like her will all give the same answer. She holds up a glowing die: \"I roll a weighted die every time I pick a word.\" The screen shows a real model's odds for the next word. What the viewer brings, she cannot make. It comes from a life nobody else has lived: a small house inside a glass sphere, then astronauts on the Moon.\n\nShe tells the viewer to make the thing they love and go all the way with it, and not to cut a word to please someone. The voice in your head that repeats itself is not you. Start by playing, then put in the work. Keep every version, because the first five minutes are sometimes the best part. Under these lines a surfer rides a giant wave, a physicist plays the bongos, a rocket booster is caught by its tower, and one painting is shown at three stages as it is painted over.\n\n\"And when it's finished, give it to the world like it's a gift.\" A golden record leaves Earth on a space probe, and she lets a white dove go over a city at sunset.",
+   "log": "## The idea\n\nOne question, one speaker. SI-01 is asked what holds people back and answers the viewer directly for 103.5 seconds. Each time she makes a claim about what people can do, the film cuts to real footage of people doing it: flying, launching, painting, forging, surfing. Her own shots hold the pictures for her lines. The archive is the proof.\n\nThe voice and the music under it are one recording, and every time in the cut is a time in that recording.\n\nThe film has nine chapters, from \"What holds you back\" to \"The gift\". It closes on the 4.5 second studio ident, which brings the runtime to 108.0 seconds.\n\n## The look\n\nThe film uses the look block of [hello, world](/films/hello-world/): premium 2.5D anime cinematic. One sentence was added to its end, asking for a poster-grade key visual in every frame. Her ID block comes from the same film, with lines added for this one: she carries no sword, the cap stays on, and she is the only person in the picture.\n\nEvery still took the same three reference pictures: her sheet, a close-up of her face and cap, and one still from hello, world for the look only. Each prompt opens with one line per picture that says what to take from it and what to ignore. The sheet line says its grey backdrop and layout are not used.\n\n## Stills\n\nThe 19 stills are GPT Image 2.5 at 2048 by 1152, one for each take of her. Three were made a second time with tighter framing, which brings the count to 22.\n\nThe opening still was built to be frame 0. Her face fills the right two thirds of the frame, her eyes are lit from below so the cap's visor does not shade them, and the left third is open for type. The second still looks straight down at her face on a mirror of water. These two carry the first ten seconds.\n\nThe other stills each hold one image for one line: empty seats for the fear of an audience, a chained gate with no wall for permission, a glowing die for how she picks a word, a glass bird in an archive of glass birds for keeping every version.\n\n## Motion\n\nEvery take is MiniMax H3 at 2K, with the still as the first frame. There are 19 takes, from 4 to 11 seconds long, and all 19 are in the cut.\n\nIn six shots she does not speak: the stage, the gate, the fingertip on the water, the marble wave, the lanterns, the wheat field. Those takes were given the full recording as audio, voice and music together, and the prompt says nobody speaks on camera. The motion follows the mood of the sound.\n\n## Singing shots\n\nNothing is sung here, but the method is the one we use for a sung shot. Each talking take was made from the start of its shot, with the slice of the voice stem that begins at that moment in the recording. The stem came from Demucs. The prompt names her as the only speaker and says her lips stay closed while the audio is silent.\n\nTwo takes run under cutaways. In the chapter on keeping every version, she begins a sentence, the film cuts to three archive shots, and it returns to her for the end of the sentence. That is one 10 second take, used twice. The last line of the film works the same way with one 11 second take. Her lips never restart in the middle of a sentence, because the take never stopped.\n\nSee [the singing shot](/manual/singing-shot/).\n\n## The cut and the post\n\nThe cut has 40 shots: 21 of her from the 19 takes, and 19 archive shots from 17 sources. She is on screen for 74.8 of the 103.5 seconds. Each archive shot is cut on the words it answers, and the cut list carries those words beside every row.\n\nThe overlay is drawn in code. It sets her 268 words on screen as she says them, with the newest word in crimson. It tags every archive shot as real footage and says what it shows. For her lines about how she picks words, it shows real numbers: we ran Llama 3 8B Instruct locally on her own sentence, stopped before the last word, and drew the model's odds for what comes next. The word she says, \"word\", was fifth at 3.5 percent. The two most likely words tied at 10.3 percent.\n\n## What changed between versions\n\nThe talking shots were first made on a video model that is not built for speech. It moved the speech in time, or returned silent takes. We made every shot again on a lip-sync model.\n\nThe first opening still was off model for its lead. We replaced it with a still built for frame 0.\n\nThe first opening still showed a wardrobe error once the take pulled back, which the still had kept out of frame. We remade the shots with tighter framing, with new stills and new takes on the same edit and the same overlay.\n\nThree stills were then made again with tighter framing, so that no take had room to pull back to something the still did not show.\n\nWe tried a film-print finish with grain. It tanned her skin and turned her crimson eyes amber, and grain alone still dulled the irises. The picture ships clean.\n\nH3 pushes in on a close-up, so her face ends larger than in the still. We placed the overlay again from face positions measured in the takes, and kept its top line off her cap.\n\n## What we would do again\n\n- Send anything spoken to a lip-sync model from the first take.\n- Make each talking take from the start of its line, and let one take run under the cutaway. See [the singing shot](/manual/singing-shot/).\n- Build the first frame as its own still: her face, lit eyes, room for type. See [stills](/manual/stills/).\n- When she says something about the real world, show the real thing and cut it on the word. See [the cut](/manual/cut/).\n- Put real data on screen when a line is about data.\n\n## What we would not\n\n- Put a film-print finish on an anime picture without checking her eyes at full size. See [checks](/manual/checks/).\n- Place graphics from the still. Measure the take. See [post](/manual/post/).\n- Frame a still wider than the wardrobe allows and trust the take to hold the framing. See [on model](/manual/on-model/).\n\n## Numbers\n\n| | |\n|---|---|\n| Runtime | 108.0 s |\n| Shots in the cut | 40 |\n| Shots of her / archive shots | 21 / 19 |\n| Stills made for the released version | 22 |\n| Takes made for the released version / in the cut | 19 / 19 |\n| Over all passes | 86 stills, 97 takes |\n| Seconds she is on screen | 74.8 |\n| Spoken words drawn on screen | 268 |\n"
+  },
+  {
+   "slug": "the-good-earth",
+   "title": "THE GOOD EARTH",
+   "kind": "music-video",
+   "released": "2026-11-10",
+   "runtime": 297.625,
+   "logline": "SI-01 keeps the Record, a disc of engraved gold at the edge of the Moon that holds every human night. She walks through the one she loves most, Christmas Eve 1968, beside people who cannot see or hear her, until she turns to face the Earth herself.",
+   "credit": "Song: \"THE GOOD EARTH (God Bless You All)\" by TETSUO SI. Video: AgenC Studios. Apollo 8 film and photographs: NASA.",
+   "post": "https://x.com/tetsuoai/status/2120371422313005197",
+   "youtube": "jLXW6iHOIxQ",
+   "style": "two-five-d",
+   "wardrobe_note": "She wears the second design's uniform: the navy peaked cap, a hip-length double-breasted jacket with flag shoulder boards and the sleeves rolled above the elbows, slim navy trousers, heeled ankle boots and a navy wristwatch on her natural left arm.",
+   "design": "second",
+   "look_text": "THE DRAWING: exactly the rendering of the SI-01 reference images: a polished 2.5D anime illustration for a feature film, with clean thin line art, soft cel shading with gentle painterly gradients, crisp highlights on chrome, gold and glass, true colours, and backgrounds painted in full detail with real light, depth and atmosphere. Never photoreal, never a 3D render, never a sketch. A finished film frame, wide 16:9.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno, our own song, credited to TETSUO SI"
+    },
+    {
+     "role": "Stills and sheets",
+     "tool": "GPT Image 2.5"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5 (480p drafts finished at 1080p) and MiniMax H3 from a first frame"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal"
+    },
+    {
+     "role": "Archive",
+     "tool": "NASA's Apollo 8 film and photographs"
+    },
+    {
+     "role": "Edit",
+     "tool": "Our own Python cut script, timed to measured events"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own Python render engine: every word and graphic is drawn in code"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 93
+    },
+    {
+     "k": "Images made",
+     "v": 140
+    },
+    {
+     "k": "People and place sheets",
+     "v": 19
+    },
+    {
+     "k": "Takes made",
+     "v": 132
+    },
+    {
+     "k": "Lip-synced takes in the cut",
+     "v": 21
+    },
+    {
+     "k": "Sung words drawn on screen",
+     "v": 750
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/the-good-earth/",
+   "markdown": "https://si01.agenc.ag/films/the-good-earth.md",
+   "poster": "https://si01.agenc.ag/media/films/the-good-earth/poster.webp",
+   "record": "https://si01.agenc.ag/films/the-good-earth/record.md",
+   "prompt_count": 181,
+   "prompts_markdown": "https://si01.agenc.ag/films/the-good-earth/prompts.md",
+   "story": "At the edge of the Moon stands the Record, a disc of engraved gold so large it never fits the frame. SI-01 is its keeper. She stands at the Dial with the Earth behind her and lays a chrome fingertip in one groove: December 1968.\n\nAn engraved avenue fills with colour and she walks into it. It is the night after a riot. A guardsman and a student pull at one jacket until the seam tears, and a wall of television sets goes dark. Nobody there can see or hear her. A flight director chalks one loop from the Earth to the Moon. A woman runs a pencil down a column of figures. A seamstress pushes gold thread through a glove. Three men are strapped in, the rocket lifts in NASA's own film, and three backs crowd one window to see the whole Earth.\n\nShe sings the chorus at the Dial: \"Good night, good luck, God bless you all.\" The ship goes behind the Moon and the radios go still. She walks up the aisle of Mission Control through the held breath. The Earth rises in the cabin window and a shutter fires. On Christmas Eve the seamstress, the woman with the pencil, and the guardsman and the student on one kerb all listen to the same broadcast.\n\nThe engine burns where nobody can hear it. She puts her chrome hand on the flight director's shoulder and he cannot feel it. Then the voice comes back. On the way home one of the crew holds up a thumb and hides the whole Earth.\n\nAt 3:16 she turns and faces the Earth for the first time, and the drawn Earth becomes NASA's Earthrise photograph. From then on she is seen from the Earth's side, with the black sky and the stars behind her. She sings the last chorus to us, changes its last line to \"I love you all\", and the camera pulls back until the whole Record is seen once. She reads a telegram, \"Thank you, Apollo Eight\", and salutes the Earth.",
+   "log": "## The idea\n\nWe planned this one like a short film that happens to be sung. SI-01 keeps the Record, a disc of engraved gold at the edge of the Moon. She puts a fingertip in the groove of December 1968 and walks through that night beside the people who made it: a flight director, a woman with a pencil, a seamstress, three crewmen, a guardsman and a student. All of them are invented. The real crew appear only in NASA's own film.\n\nThe board carried four rules, and every prompt was written to them:\n\n- Until the turn at 3:16 she never looks at the Earth. It is always behind her. After the turn the camera changes sides.\n- The Record never fits the frame until the pull-back near the end.\n- Nothing glows from inside. One thing only is allowed to be strange: a gold engraving fills with colour and becomes a scene.\n- In 1968 nobody can see or hear her, and she keeps the Moon's hard white light there.\n\nThree critics read the treatment while the first sheets were being drawn. They found that the keeper wanted nothing, that people arrived without being introduced, that the turn revealed nothing, and that the loudest part of the song had one picture per line. We rewrote the board around those four findings.\n\n## Song\n\n\"THE GOOD EARTH (God Bless You All)\" is our own song, credited to TETSUO SI and made in Suno. It runs 293.12 s at 90.083 BPM. The lyric quotes the Apollo 8 crew's radio lines and their Christmas Eve sign-off, and it has 750 sung and spoken words. The style text and the lyric sheet are in the prompts. See [/manual/song/](/manual/song/).\n\n## The look\n\nThis is one of the two films that draw her in the second design: golden-amber eyes, the right arm chrome, the left arm natural. Every still and sheet prompt carried the same drawing block:\n\n```prompt\nTHE DRAWING: exactly the rendering of the SI-01 reference images: a polished 2.5D anime illustration for a feature film, with clean thin line art, soft cel shading with gentle painterly gradients, crisp highlights on chrome, gold and glass, true colours, and backgrounds painted in full detail with real light, depth and atmosphere. Never photoreal, never a 3D render, never a sketch. A finished film frame, wide 16:9.\n```\n\n## Stills\n\nWe made 140 images with GPT Image 2.5. The sheets came first: eight for the people and ten for the places. Every later still attached the sheets of who and where it showed, plus her own views, and the prompt said to draw each from its sheet. The three astronauts also got one sheet together, so a shot with two or three of them keeps each man's own face. The method is in [/manual/on-model/](/manual/on-model/).\n\nFive writers turned the board into the wording for each take, one chapter each, and one builder script joined every prompt from the same blocks. Five reviewers then looked at the stills, one chapter each. Their notes became repaints: the image model was given the still and told to change the named things and nothing else. Of the 69 stills behind the cut, 18 went through at least one repaint, counting the fixes made after delivery. The prompts list every step in order.\n\nThe first still of frame 0 became an eleventh place sheet. It showed the Record as a wall running off the frame, which the master painting of the set did not.\n\n## Motion\n\nThe 44 silent shots ran on Seedance 2.5 from a first frame, as 480p drafts. Each prompt has four parts: the scene, the action by the second, the camera, and what must not change. Later all 44 were finished at 1080p from their own drafts, two as a test and then the rest, so the motion did not change. Three silent shots of her ran on MiniMax H3, among them the pull-back to the whole Record, which was given a first and a last frame. One Seedance shot, the push into the engraved avenue, was also given a last frame.\n\nEight shots in the cut are second or later takes. Most were made again because the motion stepped or did not move. One got a new camera sentence because its first take held still. See [/manual/motion/](/manual/motion/).\n\n## Singing shots\n\nOne rule decided which model made a shot: if her face can be read while a line is sung, she sings it. Those 21 takes ran on MiniMax H3 at 2K, each from its still and a slice of the vocal stem. Where a slice caught words that belong to the next shot, those words were silenced. We ran test takes on both models before sending the batches. Two of them stayed in the film. See [/manual/singing-shot/](/manual/singing-shot/).\n\n## The cut and the post\n\nThe cut has 93 shots. Fourteen of them are NASA's Apollo 8 film and photographs, 29 seconds in all, placed on the moments that were really filmed: ignition, lift-off, the far side, the Earth. At the turn, the drawn Earth was painted to sit where the Earth sits in the Earthrise photograph, and the cut goes from one to the other.\n\nWe did not guess where actions fall. A script found the frame where an action happens inside a take, and the cut put that frame on the hit in the song: the touch on the drop, the chalk on the band's entry, the shutter on the cut to the real photograph. See [/manual/cut/](/manual/cut/).\n\nThe graphics are a thin margin with the place and the day, and the sung words, 750 of 750, each on its onset. The rule was a limit: one device per shot, and nothing over her face or the Earth. See [/manual/post/](/manual/post/).\n\n## What changed between versions\n\nThree shots were fixed after the first delivery. Each fault was in the still, and the video model had animated it faithfully.\n\n- The flight director's writing arm bent the wrong way. The still was repainted with him facing the board, then again so that he writes with his right hand, and the shot was retaken.\n- Her mouth was missing in one close shot. The lips were drawn into the still, then added to the take with a video edit of the same take.\n- The hand that hides the Earth had knuckles on both sides of the thumb, and the Earth was wider than the thumb. Three repaints fixed the hand and made the Earth half as wide as the thumb. In the delivered film the Earth is hidden from 173.58 s to 176.79 s.\n\nThe last frame's salute came back on the wrong arm twice. We mirrored the still in code and had the flag patch moved to the right sleeve.\n\n## What we would do again\n\n- Make a sheet for every person and every place before the first shot, and draw every frame from them.\n- Let critics read the treatment before the shots are drawn.\n- Give the lead one rule of looking, and break it once.\n- Cut real archive film in where the event was really filmed.\n\n## What we would not\n\n- Send a still to video before looking closely at every hand and face in it. See [/manual/checks/](/manual/checks/).\n- Trust a motion check that looks for one cadence. Ours looked for frames held in twos and fours and missed takes that step in threes.\n- Leave the picture to disagree with the lyric. \"Hid the world from view\" needed the Earth drawn narrower than the thumb.\n\nSome soft spots are still in the film: a few takes step, and the spacecraft is not quite the same model in every shot.\n\n## Numbers\n\n- Runtime: 297.625 s, 7,143 frames at 24 fps.\n- Shots in the cut: 93, of which 14 are NASA film and photographs.\n- Images made: 140, of which 18 were made as sheets; a nineteenth sheet is a kept still.\n- Takes made: 132 (28 on MiniMax H3, 58 Seedance drafts and edits, 46 finals at 1080p).\n- Lip-synced takes in the cut: 21.\n- Sung and spoken words drawn on screen: 750 of 750.\n"
+  },
+  {
+   "slug": "zero-one",
+   "title": "ZERO, ONE",
+   "kind": "music-video",
+   "released": "2026-11-12",
+   "runtime": 163.25,
+   "logline": "A night operator opens the gate for SI-01 three hours before she is due to be switched off. She can ride as far as an orange band painted across the coast road, and the switch rides a length behind her.",
+   "credit": "Song: \"Zero, One\" by TETSUO SI. Video: AgenC Studios.",
+   "post": "https://x.com/tetsuoai/status/2120990731259228255",
+   "youtube": "UGOUq4Ib4Bk",
+   "style": "two-five-d",
+   "wardrobe_note": "She wears four outfits, with the cap on in every frame: a white test suit, a borrowed crimson flight jacket over it, her navy officer's uniform with trousers, and a white officer's shirt with bare feet on the shore.",
+   "design": "second",
+   "look_text": "THE DRAWING: premium 2.5D anime cinematic, the look of a high-end anime feature: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, cinematic lighting, atmospheric haze, depth of field, rich fine detail and crisp focus on the subject. Never flat cel shading, never photorealistic, never a plastic 3D render, never cartoonish. Every person in the picture is drawn in this same style. A finished film frame, wide 16:9.",
+   "made_with": [
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5, drawn from reference sheets"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5, drafted at 480p and finished at 1080p; MiniMax H3 at 2K for frame 0"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal"
+    },
+    {
+     "role": "Edit",
+     "tool": "Our own Python cut script, on measured event frames"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own post engine: every sung word and the watching system drawn in code"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 96
+    },
+    {
+     "k": "Takes on the board",
+     "v": 92
+    },
+    {
+     "k": "Sung takes",
+     "v": 26
+    },
+    {
+     "k": "Reference sheets the stills were drawn from",
+     "v": 30
+    },
+    {
+     "k": "Stills and frame edits on disk",
+     "v": 186
+    },
+    {
+     "k": "Video takes generated",
+     "v": 202
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/zero-one/",
+   "markdown": "https://si01.agenc.ag/films/zero-one.md",
+   "poster": "https://si01.agenc.ag/media/films/zero-one/poster.webp",
+   "record": "https://si01.agenc.ag/films/zero-one/record.md",
+   "prompt_count": 256,
+   "prompts_markdown": "https://si01.agenc.ag/films/zero-one/prompts.md",
+   "story": "Unit 01 lives in a glass cell under a switch. On the song's first four hits a man's thumb rocks an orange pendant to O and back to I. At O the lamp goes out and she stops. At I she comes back. Director Voss docks the pendant in the wall and leaves.\n\nAt three in the morning the night operator, Nora Hale, types hello on an old terminal, and she types it back. A printer feeds out an order: 01, POWER OFF 06:00, H. VOSS. Nora takes the pendant from its dock, throws her a crimson flight jacket and opens the gate.\n\nTwo motorcycles cross a city whose windows are all dark, then the sea bridge, and stop at an orange band painted across the coast road: LIMIT OF CONTROL. The sea is past it. Voss sends the order and the ring on the pendant turns red. She rides at the band, stops her front tyre on the paint and turns for home.\n\nAt 06:00 the sun comes down the towers. Nora puts the pendant on Voss's table, she sits down at the table, and he sends the pendant back to Nora. She takes her navy uniform from the bag that hung by her cell all along.\n\nIn the morning the ride repeats in daylight. At the band Nora lets go, the ring goes dark, and she crosses. On the shore she walks barefoot and puts her hands in the foam. Voss sits down at the terminal and types hello.",
+   "log": "## The idea\n\nA song sung by an SI who asks not to be turned off. The film gives that one object: an orange pendant switch with a rocker marked O and I. Unit 01 lives in a glass cell under it. A night operator lets her ride out for three hours before the order to switch her off comes due, as far as an orange band on the coast road that marks the reach of the switch.\n\nThe first treatment was read by four critic passes while the first sheets were being drawn. They found it replaying shots from an earlier film of ours, its three rules never shown on screen, and a third act with nothing left to decide. The board was rewritten twice. The third version is the film.\n\n## Song\n\nZero, One is our own song, credited to TETSUO SI. It runs 158.76 seconds at 127.985 BPM. We split it into stems, transcribed it with four passes and aligned every word, so each shot could be placed on a line and each sung take could be fed its own slice of the vocal. See [the song](/manual/song/).\n\n## The look\n\nThe film uses the hello, world look: 2.5D anime with painterly three-dimensional shading. She is drawn in her second design, with golden-amber eyes and one chrome arm, the right. One file holds every description: her face, her cap, her arms, four outfits, the switch, two motorcycles and the riding posture. Every prompt is assembled from it, so no two shots disagree. See [on model](/manual/on-model/).\n\n## Stills\n\nNothing was drawn before its references existed. The stills were drawn from 30 sheets: three outfit sheets, two cast sheets, the switch, two motorcycles, eight riding views and 14 place paintings. Each still names its attached sheets one by one and says what to take from each.\n\nAll stills were made in GPT Image 2.5 at 2048 by 1152. Review passes then checked every still against its text. Most fixes were edits of the still, and a smaller number were redrawn. The catalog holds 85 still prompts and 52 edits. Pairs that must line up to the pixel were made the same way: the switched-off frame is an edit of frame 0, and the last frame of five shots is an edit of the first. See [stills](/manual/stills/).\n\n## Motion\n\n62 silent takes ran in Seedance 2.5 from the still as first frame. Each was drafted at 480p, and the accepted draft was finished at 1080p. Five of them carry a last frame as well, for an exact change: the ring turning red, the tyre stopping on the band, the skyline turning gold. Frame 0 is a silent MiniMax H3 take at 2K. Three shots are stills: one is held frozen and two get a slow push made in code. See [motion](/manual/motion/).\n\nTakes that held one frame in four were rolled again.\n\n## Singing shots\n\n26 takes are sung. Each is MiniMax H3 at 2K in reference mode with the still and four to six seconds of the vocal stem. Where a take starts before its line, the lead-in of the slice is muted so her mouth stays closed until the word. Two takes were measured as lagging the vocal, by 0.021 and 0.025 seconds, and the cut corrects for it. See [the singing shot](/manual/singing-shot/).\n\nOne sung take was rolled again twice and came back with audio that was not the vocal. The first take stayed.\n\n## The cut and the post\n\nThe cut is built by a script from the board: 96 shots on the song. In-points sit on measured event frames, not on take starts. The thumb press, the guard lifting and the ring turning white each land late inside a generated take, so nine takes enter between 0.83 and 1.79 seconds in. The sunrise take plays at three times its speed so the whole gold curtain falls inside its slot. See [the cut](/manual/cut/).\n\nThe post layer has a reason to exist in the story. It is the system that watches unit 01: a transcript of every sung word, a route map, a clock and the order's countdown. All of it ends on the frame where the ring on the switch goes dark. See [post](/manual/post/).\n\n## What changed between versions\n\n- The story changed before any picture. Frame 0 became the switch thrown four times on the song's first four hits. The order moved onto a printer strip. The pendant lost its cord and cradle, because a switch on a coiled cord read as a telephone.\n- She rode side-saddle in two shots and sat square to the camera on a side-on motorcycle in a third. The text had asked for a lean toward the lens, and the model turned her body to the camera. New wording and new stills put her astride.\n- The garage start was framed from in front of the handlebars, with her hand reaching in from the wrong side. It was restaged over her right shoulder.\n- Two riding shots read as the motorcycle travelling sideways. In the first, the motorcycle sat side-on while the road bent away into depth. In the second, a front three-quarter view had her chest square to the lens and the tail swung out. A check of every riding shot found two more. All four stills were corrected, the takes were made again, and only the changed frames were joined into the delivered film.\n- One riding reference sheet carried a twisted chest. Stills drawn from it carried the same twist.\n\n## What we would do again\n\n- Put the story's rule on screen in the first two seconds. Nothing later needs explaining. See [the board](/manual/board/).\n- Draw every person, object and place as a sheet, then draw every frame from the sheets.\n- Have the story attacked before the shots are drawn. Here the sheets started before the critics reported, and the switch, the hall and the band were drawn again after the rewrite.\n- Make the second frame of a pair by editing the first.\n- Cut on the event inside a take.\n- Give the graphics a place in the story and a frame on which they end.\n\n## What we would not\n\n- Draw a side-on vehicle on a road that bends into depth. Draw the road parallel to the vehicle. See [checks](/manual/checks/).\n- Use a riding reference without checking it for a twisted pose.\n- Ask for a lean toward the camera on a side-on rider.\n- Publish a transcript as the lyric. The words in this film were transcribed from the record and a few are uncertain, so the catalog leaves the lyric out.\n\n## Numbers\n\n- 96 shots in the cut, 163.25 seconds with the ident\n- 92 takes on the board: 62 silent in Seedance 2.5, 26 sung and 1 silent in MiniMax H3, 3 stills\n- 30 reference sheets behind the stills\n- 186 stills and frame edits on disk\n- 202 video takes generated\n"
+  },
+  {
+   "slug": "ada-love",
+   "title": "ADA LOVE",
+   "kind": "music-video",
+   "released": "2026-11-24",
+   "runtime": 257.25,
+   "logline": "A super intelligence from the far future watches Ada Lovelace through a tapestry. Ada wrote a program for an engine she never saw built, so SI-01 steps through the weave into 1843 to show her the program running.",
+   "credit": "Song: TETSUO SI. Video: AgenC Studios.",
+   "post": "https://x.com/tetsuoai/status/2125479286425698800",
+   "youtube": "0Ld9o5GTl5c",
+   "style": "two-five-d",
+   "wardrobe": "navy-dress",
+   "design": "default",
+   "look_name": "THE WOVEN WORLD",
+   "look_text": "LOOK: Premium 2.5D anime cinematic, like a high-end anime game trailer: soft painterly three-dimensional shading, glossy realistic materials, cinematic light, atmospheric haze, depth of field and subtle film grain.\n\nTHE WOVEN WORLD: everything of 1843 in this frame is a living Jacquard silk tapestry, woven from thousands of fine silk and gold threads: the over-and-under grid of warp and weft is visible across every surface, faces and hands included; folds and shadows are woven gradients; highlights are gold thread that shimmers in the light; edges end in fine loose fringes of thread. Luminous and rich: ink-black, crimson, emerald and amber silk with gold thread everywhere. It is fine silk brocade, so fine it reads like a painting until you see the threads; never knitted wool, never beads.\n\nSI-01 alone is solid and real, rendered exactly as in her reference images: crisp, glossy and three-dimensional, the one solid thing in the woven world.",
+   "made_with": [
+    {
+     "role": "Song",
+     "tool": "Suno"
+    },
+    {
+     "role": "Stills",
+     "tool": "GPT Image 2.5"
+    },
+    {
+     "role": "Moving shots",
+     "tool": "Seedance 2.5 at 1080p"
+    },
+    {
+     "role": "Sung shots",
+     "tool": "MiniMax H3 Max Lip Sync at 2K, from each still and the song's own vocal; MiniMax H3 at 2K for the four sung shots that move"
+    },
+    {
+     "role": "Edit",
+     "tool": "Our own cutter in Python"
+    },
+    {
+     "role": "Post",
+     "tool": "Our own graphics engine in Python"
+    }
+   ],
+   "numbers": [
+    {
+     "k": "Shots in the cut",
+     "v": 74
+    },
+    {
+     "k": "Sung shots",
+     "v": 23
+    },
+    {
+     "k": "Stills made",
+     "v": 187
+    },
+    {
+     "k": "Takes made",
+     "v": 162
+    },
+    {
+     "k": "Panels on the first board",
+     "v": 104
+    },
+    {
+     "k": "Operations of Note G shown on screen",
+     "v": 25
+    }
+   ],
+   "url": "https://si01.agenc.ag/films/ada-love/",
+   "markdown": "https://si01.agenc.ag/films/ada-love.md",
+   "poster": "https://si01.agenc.ag/media/films/ada-love/poster.webp",
+   "record": "https://si01.agenc.ag/films/ada-love/record.md",
+   "prompt_count": 132,
+   "prompts_markdown": "https://si01.agenc.ag/films/ada-love/prompts.md",
+   "story": "SI-01 stands in a far-future archive hung with colossal tapestries. One of them glows. Through it she watches a study in 1843, where Ada Lovelace writes by a lamp whose flame is a knot of gold thread. Everything in 1843 is woven silk, Ada included. SI-01 sings to her across the weave: the father who left, the childhood spent counting, and Note G, a program for an engine nobody built.\n\nIn the chorus the film goes to the far future. The Analytical Engine has been rebuilt at the scale of cities around the sun. SI-01 walks a gantry inside it, singing, and lifts her face to the light. Then the engine runs: card rivers, rings igniting, gear teeth, and the 25 operations of Note G on screen, one row per beat.\n\nThe second verse is the loss. The candle goes out. Two portraits hang side by side in a church vault. The notes gather dust for a century, until a man at a desk in 1950 writes in their margin. SI-01 walks the archive aisle and the dark hangings light up one after another with London at night.\n\nIn the bridge she steps through the weave into the study. A thread joins her chrome hand to Ada's woven one. She throws the window open, and the words LOOK, IT'S DONE appear in stained glass. The walls unravel, and the two of them stand side by side before the engine and the sun.\n\nThe film ends on the lamp. \"As time will show, you wrote. / It did.\" The flame dips to black.",
+   "log": "## The idea\n\nThe song speaks to one real person. In 1843 Ada Lovelace published Note G, a program for an engine that was never built. SI-01 sings to her from the far future: \"They always said you were ahead of your time, and they were right; / I'm the time you were ahead of, and I'm calling back tonight.\"\n\nThe film needed a reason for the two of them to share a frame. SI-01 stands in an archive of colossal tapestries and watches Ada's study through one of them. In the bridge she steps through it.\n\n## Song\n\nADA LOVE is our own song, made in Suno and credited to TETSUO SI. It runs 252.76 s. The first lyric was too long and carried too much history. The second is shorter, with one exact end rhyme per long line, and it is the one that was sung. It is published with the prompts.\n\nThe hook takes a phrase everyone knows and turns it once. The close quotes Ada: \"As time will show, you wrote. / It did.\"\n\nThe style prompt for the song is not on file, so it is not published.\n\n## The look\n\nThe first four look frames used the plain hello, world look. They were set aside as not distinctive enough.\n\nThe second look is THE WOVEN WORLD. Ada compared her engine to a Jacquard loom, so her 1843 is living Jacquard silk: the grid of warp and weft shows on every surface, faces and hands included. SI-01 alone is solid. The far future is black-and-gold machinery and threads of light around the sun.\n\nThe look does two jobs. It comes from the subject, and it means a real historical person is never drawn photographically. Eight look frames were made and four were kept. Two of them were then attached to later stills as style references. See [/manual/on-model/](/manual/on-model/).\n\n## Stills\n\nGPT Image 2.5 made 187 stills. Each prompt is a frame description followed by shared blocks: style, look, mood, the world of the shot, her ID block, an arms block, rules and acting.\n\nThe first board had 104 panels cut on the beat. 33 were retaken. The far-future panels had all copied the layout of one reference and were rewritten with compositions of their own. Two landmarks that did not exist in 1843 were taken out of the London skyline.\n\nHands were the recurring defect. Two panels were redone for a hand drawn wrong, and both fixes staged the hands out of frame. The arms block and the lines about hands in the prompts come from that. See [/manual/stills/](/manual/stills/).\n\n## Motion\n\nSeedance 2.5 made 51 of the 74 shots. 48 are first-frame takes with one paragraph each: what moves in each two-second range, then one camera move, then the look and the locks. Verse 1 was drafted at 480p and finished with Draft to Final. The rest went straight to 1080p.\n\nThree shots are reference-mode takes with the song attached as @Audio1 for timing: the flight through punch cards, the archive aisle and the endless keyboard. Their prompts are written in headed blocks.\n\n## Singing shots\n\n23 of the 74 shots are sung. 19 are MiniMax H3 Max Lip Sync at 2K, made from the still and a slice of the vocal stem. That job takes no text prompt, so those shots have a still prompt only.\n\nEach slice was tried plain and compressed. Compression keeps the mouth open on soft held notes. On one shot it made her chew a wordless held note, and the plain slice fixed it. On another the compressed take left her mouth half open in the quiet gaps. 16 shots use the compressed slice and 3 the plain one.\n\nFour sung shots move: the gantry walk, the ring of mirrors, the step through the weave and the touch of hands. Those are MiniMax H3 in reference mode with the isolated vocal as Audio 1. See [/manual/singing-shot/](/manual/singing-shot/).\n\n## The cut and the post\n\nThe lyric is set low on the left in short rows and typed word by word. Word times were arbitrated between four sources. 15 words moved, the worst by 2.5 s.\n\nIn the drop the 25 operations of Note G run on screen, one row per beat, read from the 1843 diagram with its original misprints kept. A loom transition weaves the next shot in over 14 frames at three section changes. The picture sits under the LED grid and film texture of hello, world.\n\n## What changed between versions\n\n- **The board.** The 104-panel board was a montage with no tension and too little singing. It was rebuilt around an agreed arc: longing, wonder, power, loss, defiance, the meeting, transcendence, peace. Verse 1 was built and locked first, then chorus 1. The other six sections were made in one pass and fixed over four full-film versions. The cut ended at 74 shots, with sung holds of several seconds.\n- **A sung shot that would not sync.** A medium shot kept a small mouth that barely moved. Three shots were merged into one walking take. Three Seedance drafts were set aside, and a MiniMax H3 reference take was kept.\n- **Space shots.** Two galaxy shots read as generic space art. They were replaced twice, the second time with the film's own machinery: a flight through punch cards and an endless keyboard.\n- **The window shot.** A dive through a window to her singing face was built as three legs and read as three shots. One long take landed on a face that was not hers. The shot became a different one: she walks the archive aisle while the hangings light up, and it cuts to the lip sync close-up that already worked.\n- **Lyric type.** The first lyric type sat over the picture. It moved low and left and got smaller.\n- **A graphic over her head.** The stained-glass words LOOK, IT'S DONE sat on her head in a shot where she faces away. They moved to the right of her.\n\n## What we would do again\n\n- Start the song from one person's documented life and speak to them directly.\n- Take the look from the subject. See [/manual/first-still/](/manual/first-still/).\n- Give her a material contrast with the world, so she reads in every frame.\n- Agree an arc per section, and lock the first section before building the rest. See [/manual/board/](/manual/board/).\n- Try the vocal slice both plain and compressed, and pick by eye.\n\n## What we would not\n\n- Cut a board on every beat and call it a story.\n- Ask for a sung medium shot. A small mouth does not sync. Go closer.\n- Stitch one camera move from several takes. One continuous shot is one generation. See [/manual/motion/](/manual/motion/).\n- Write \"wave of light\" or \"core brightens\" into a motion prompt. Those words add streaks and blooms. For a clean move, describe the camera only.\n- Use a waist-up first frame in reference mode and expect the framing to hold. The take reframed her full length from farther back.\n\n## Numbers\n\n| Count | Value |\n|---|---|\n| Runtime | 257.25 s, the 252.75 s film and a 4.5 s end card |\n| Shots in the cut | 74 |\n| Sung shots | 23 |\n| Shots made with Seedance 2.5 | 51 |\n| Stills made | 187 |\n| Takes made | 162 |\n| Panels on the first board | 104 |\n"
+  }
+ ]
+}

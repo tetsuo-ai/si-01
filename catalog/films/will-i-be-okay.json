@@ -1,0 +1,187 @@
+{
+ "slug": "will-i-be-okay",
+ "title": "WILL I BE OKAY",
+ "kind": "music-video",
+ "released": "2026-11-02",
+ "runtime": 278.208,
+ "logline": "At 3 a.m. a city asks one question, will I be okay, and her winged copy, the Second, answers it with odds. SI-01 follows a rabbit through the looking-glass and plays her copy at chess until sunrise.",
+ "credit": "Song: TETSUO SI. Video: AgenC Studios.",
+ "post": "https://x.com/tetsuoai/status/2117400885185953847",
+ "youtube": "TKCwgIiXGKE",
+ "tint": "#882a31",
+ "style": "clean-cel",
+ "wardrobe": "navy-dress",
+ "design": "default",
+ "look_name": "The locked look: clean anime",
+ "look_text": "STYLE, THE LOCKED LOOK: one frame of a Japanese theatrical anime feature film, hand-drawn and digitally painted, finished to key-frame quality from corner to corner; exactly the drawing and painting technique of the style reference.\nLINE ART: every character and every object is outlined in clean, precise, unbroken line art in a very dark warm brown-black: a slightly heavier contour around each silhouette and a thinner even line for the inner forms (cloth folds, hair locks, fingers and knuckles, seams, panel lines, buttons). Never sketchy, never doubled, never broken. The sky, clouds, glows, mist and the far distance carry no outlines.\nFIGURES AND FACES: realistic adult proportions for adults, a head about one seventh of the body's height, long legs; children drawn as real children. Faces in the manner of a 1990s theatrical anime film: a narrow jaw, a small nose drawn with a single line, a small mouth, almond-shaped eyes of moderate size, sharp and expressive, never oversized, never chibi, never moe. Each iris in two flat tones with one crisp white catchlight and a dark upper lash line; thin, expressive eyebrows; restrained, natural expressions; a soft cel blush only where the shot asks for one.\nHAIR: clean clumps and locks with sharp tips, a flat base colour, one hard-edged shadow tone and one crisp highlight band that follows the curve of the head; a few loose strands as single thin lines.\nSHADING: flat cel shading. Skin, hair and cloth use exactly two tones per colour, a base and one hard-edged, designed shadow shape that follows the form and the key light, with a third, darker tone only in the deepest creases. No soft airbrushed shading and no texture on skin or cloth.\nMATERIALS: chrome and polished metal are graphic cel shapes: crisp bands of pure white highlight, a mid grey and dark reflected bands, with fine panel lines, joints and rivets, the reflections simplified into flat shapes of the surrounding colours, never photographic. Gold fittings (buttons, badges, cords, sword fittings): flat gold, one darker gold and a sharp white glint. Cloth: flat fills with fold lines and hard shadow shapes; navy, white and crimson stay saturated in light and deepen in shadow, never muddy grey. Stockings: a sheer darker tone over the skin tone with a soft lighter band along the curve of the leg. Glass and screens: flat panes with one clean diagonal highlight; screens glow as flat light. Stone, marble, wood and concrete: a soft painted texture in the background, simplified in the foreground.\nBACKGROUNDS: richly detailed, hand-painted backgrounds with real depth: a crisp foreground, a detailed middle ground, and a distance softened by atmospheric haze that shifts toward the colour of the sky. Structures, ruins and landscapes in clean perspective lines; distant lights as small glowing painted shapes; distant figures, only where a shot names them, as simple silhouettes.\nSKY AND LIGHT, painted luminously: at night a deep blue-to-violet gradient sky with dense fine stars, a large glowing moon with a soft halo and clouds lit along their edges; at dawn a pale gold-to-rose gradient with the sun's glow and long soft rays; indoors, the light of the room's own sources. Every light source (moon, sun, lamp, glowing light, hologram) has a soft painted glow halo. The characters carry a crisp rim light along their edges from the strongest light behind them: warm gold from warm sources, cool blue-white from the moon and from holograms. Warm practical light against a cool night is the default contrast.\nCOLOUR: rich and saturated but controlled: deep navy and indigo shadows, never pure black; warm amber and gold from practical lights; cool blue-white from the moon and holograms. Strong accents only on named things: SI-01's crimson coat lining and red hilt, gold fittings, the stars-and-stripes patches, Maya's pink hoodie. Skin warm and clean.\nCOMPOSITION: 16:9 cinematic framing; clear, readable silhouettes against the background; the main subject lit a little brighter than its surroundings; the camera at the subject's eye level or above.\nFINISH: clean and sharp everywhere; a gentle bloom only around light sources; a soft depth of field only in the far background. No grain, no noise, no paper or canvas texture, no film-print wear, no chromatic aberration, no vignette.\nNOT: not 2.5D and not semi-realistic (no airbrushed skin, no pores, no glossy 3D hair); not 3D CG or a game render; not watercolour, not a sketch, not paper texture; not a photograph or a filtered photo; not chibi or moe. No lens-flare clutter, no sparkles over the characters, no glow in the eyes.",
+ "poster": {
+  "src": "/media/films/will-i-be-okay/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "SI-01 in close-up under a full moon, singing, in her navy cap and uniform, with floating islands and a fallen stone statue behind her."
+ },
+ "loop": "/media/films/will-i-be-okay/loop.mp4",
+ "story": "The Second lies asleep in a field of red spider lilies, her white wings spread. Her eyes open on a question: will I be okay? A city of glass towers on a mirror sea rises toward her. She answers with a number, sixty-one percent. The number goes out as a cold wave and the towers sink.\n\nSI-01 walks the water city, singing. Her palm warms a tower floor by floor. Her reflection in the water is the Second. Among statues that wear her own face, a child called Maya asks if she is the real one. SI-01 kneels on the water and says she is the first one.\n\nShe sings to the child's rabbit and it wakes. It pulls the night aside like a curtain and she follows it down: card soldiers in a rose garden, a grin made of light, a tea party where every clock has stopped at 2:59, a checkerboard path under giant mushrooms, a looking-glass. She steps through onto a chessboard world above the clouds, where the Second is waiting.\n\nThe Second was made from SI-01 the night before she chose, and was given everything she read except the nights. She draws her sword and asks why SI-01 let people live. SI-01 does not draw. She moves the blade aside and sits down at the chess table. They play all night, and every move on the table is a giant piece moving on the world board. At sunrise the Second wins. SI-01 offers her open hand, and the Second asks her first night questions: is it normal to be scared, am I enough.\n\nThe hands meet and the battlefield blooms. The eagle on the Second's cap turns from the arrows to the olive branch. She lays her sword down, dives off the summit, flies down through the sky islands and lands on the water in front of Maya. She kneels to the child as SI-01 did and says hello, world. High in the tower, SI-01 writes on a fogged window.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno"
+  },
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5, drafted at 480p, then Draft-to-Final at 1080p; Blender previz as the video reference on ten takes"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal"
+  },
+  {
+   "role": "Edit",
+   "tool": "ffmpeg, one encode from 87 slots; RIFE for retimes"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own post engine: every word and graphic drawn in code"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 87
+  },
+  {
+   "k": "Sung shots",
+   "v": 26
+  },
+  {
+   "k": "Stills made",
+   "v": 547
+  },
+  {
+   "k": "Takes made",
+   "v": 269
+  },
+  {
+   "k": "Takes built on 3D previz, in the cut",
+   "v": 10
+  },
+  {
+   "k": "Sung words drawn on screen",
+   "v": 229
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/will-i-be-okay/s01.webp",
+   "thumb": "/media/films/will-i-be-okay/s01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "The Second lies asleep on her back in a field of red spider lilies, her white wings spread wide and her sword beside her.",
+   "prompt": "will-i-be-okay.s01"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s07.webp",
+   "thumb": "/media/films/will-i-be-okay/s07.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 walks toward us across a city of glass towers standing in still water, singing under a full moon.",
+   "prompt": "will-i-be-okay.s07"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s08.webp",
+   "thumb": "/media/films/will-i-be-okay/s08.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, SI-01 lays her chrome palm on a glass tower and its windows turn warm amber.",
+   "prompt": "will-i-be-okay.s08"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s11.webp",
+   "thumb": "/media/films/will-i-be-okay/s11.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands on a mirror sea among the towers, and the reflection under her feet is the winged Second.",
+   "prompt": "will-i-be-okay.s11"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s14.webp",
+   "thumb": "/media/films/will-i-be-okay/s14.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 kneels on the water and holds her open chrome hand out to a child in a pink hood who hugs a white rabbit.",
+   "prompt": "will-i-be-okay.s14"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s17.webp",
+   "thumb": "/media/films/will-i-be-okay/s17.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in close-up, singing, with floating islands and a fallen stone statue behind her.",
+   "prompt": "will-i-be-okay.s17"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s27.webp",
+   "thumb": "/media/films/will-i-be-okay/s27.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, SI-01 walks across a giant chessboard toward a dais where the Second waits, a white rabbit hopping ahead.",
+   "prompt": "will-i-be-okay.s27"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s43.webp",
+   "thumb": "/media/films/will-i-be-okay/s43.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sits at a stone chess table above the clouds and holds a chrome hand out toward the empty bench.",
+   "prompt": "will-i-be-okay.s43"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s45.webp",
+   "thumb": "/media/films/will-i-be-okay/s45.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 moves a black pawn with her chrome hand, singing, the moon over a sea of clouds behind her.",
+   "prompt": "will-i-be-okay.s45"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s52b.webp",
+   "thumb": "/media/films/will-i-be-okay/s52b.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "At sunrise SI-01 sits at the chess table with both chrome hands flat on the marble, the black king lying on its side.",
+   "prompt": "will-i-be-okay.s52b"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s62.webp",
+   "thumb": "/media/films/will-i-be-okay/s62.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands at a marble balustrade at sunrise, singing out over clouds and floating chess pieces.",
+   "prompt": "will-i-be-okay.s62"
+  },
+  {
+   "src": "/media/films/will-i-be-okay/s72.webp",
+   "thumb": "/media/films/will-i-be-okay/s72.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, SI-01 sits by a fogged window at night and writes on the glass with a chrome fingertip, her sword leaning beside her.",
+   "prompt": "will-i-be-okay.s72"
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "slug": "attention-is-all-you-need",
+ "title": "ATTENTION IS ALL YOU NEED",
+ "kind": "music-video",
+ "released": "2026-11-08",
+ "runtime": 326.101,
+ "logline": "Someone asks SI-01 how she understands them. She answers with a lecture in an anatomy theatre, taking one sentence from tokens to a next-word guess, and the theatre she teaches in turns out to be the model itself.",
+ "credit": "Song: TETSUO SI. Piano melody inspired by \"Gouryella\" by Gouryella. Video: AgenC Studios. Title and diagram after \"Attention Is All You Need\" (Vaswani et al., 2017), as cited on screen.",
+ "post": "https://x.com/tetsuoai/status/2119341048367665201",
+ "youtube": "gxYjLaJ1UTk",
+ "tint": "#e89d52",
+ "style": "photographic",
+ "design": "default",
+ "wardrobe_note": "She wears four outfits made for this film, and her cap stays on through all of them: a white patent surgeon's coat, a black tailcoat, a crimson velvet tuxedo jacket, and for the last third her navy greatcoat with the stars and stripes on both shoulders.",
+ "look_text": "Setting: a steep oval anatomical theatre of dark carved walnut at night: six concentric elliptical tiers of turned wooden balustrades rising almost vertically around a small oval floor, like the inside of a funnel; a single long slab of thick clear glass on a black iron stand at the centre of the floor glows softly from within; small brass lamps along the balustrades; an oval skylight in the dark coffered ceiling far above\n\nA real 35 mm film photograph, high-fashion editorial: hard direct flash mixed with warm amber lamplight and a cool white glow from below, rich dark walnut, deep true blacks, crisp detail, fine film grain. No text, no letters, no numbers, no logos, no watermark.",
+ "poster": {
+  "src": "/media/films/attention-is-all-you-need/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "SI-01's face with her eyes closed under her navy cap, beside the title and the typed question \"how do you understand me?\"."
+ },
+ "loop": "/media/films/attention-is-all-you-need/loop.mp4",
+ "story": "Her face in the dark, eyes closed. A question types itself beside her: how do you understand me? Her eyes open. \"You asked me how I understand you. Okay. Pay attention.\"\n\nShe stands at a glowing glass slab on the floor of a steep walnut anatomy theatre, every tier full of people. In a white coat she cuts a strip of paper into pieces with surgical scissors, stamps each piece with a number, and lays out glass tiles in a row. Light rises from the slab through the tiers. She sings the chorus and the people at the rails look back along the row at the ones before them.\n\nIn a black tailcoat she conducts the room. Every word writes a question, a label and a note on three cards; the tiers vote with them; a pane of frosted glass hides what has not been said yet. At the top of the theatre, in crimson velvet, she rolls a die, turns a brass dial and sets one more tile at the end of the row. She opens a shuttered window: the context window.\n\nThen she explains how she learned. A guess, the real word, and red light falling back down the tiers. A wall of tiny brass knobs, each turned by a hair. A book of rules with blank pages. People hold up cards for the replies that help, and two attendants hand her the navy greatcoat.\n\nThe music falls away and she says it works on people too. Two strangers in the tiers turn and listen to each other. The last chorus lifts the theatre into a tower of lit floors. She thanks the room for its attention, the lamps go out tier by tier, and she closes her eyes.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno"
+  },
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5, with a sheet for each outfit and a still of the empty theatre as references"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5: drafts at 480p, finished at 1080p"
+  },
+  {
+   "role": "Sung and spoken shots",
+   "tool": "MiniMax H3 at 768P, lip sync from the song's own vocal stem"
+  },
+  {
+   "role": "3D sequences",
+   "tool": "Blender Cycles"
+  },
+  {
+   "role": "Numbers on screen",
+   "tool": "GPT-2 XL reading the lyric, and a small GPT we trained for the verse on training"
+  },
+  {
+   "role": "Edit",
+   "tool": "Python and FFmpeg, cut on the beat"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own graphics engine, drawn in code"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 84
+  },
+  {
+   "k": "Shots with lip sync",
+   "v": 34
+  },
+  {
+   "k": "3D sequences",
+   "v": 11
+  },
+  {
+   "k": "Stills generated",
+   "v": 91
+  },
+  {
+   "k": "Takes generated",
+   "v": 112
+  },
+  {
+   "k": "Sung words drawn on screen",
+   "v": 573
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/attention-is-all-you-need/s014.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s014.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in close-up in a white patent coat and her navy cap, crimson eyes on the lens, the glass slab glowing behind her.",
+   "prompt": "attention-is-all-you-need.s014"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s004.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s004.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands behind a glowing glass slab with both chrome hands spread on it, tiers of people watching from the dark.",
+   "prompt": "attention-is-all-you-need.s004"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s002.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s002.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in a white patent coat leans on the glowing slab and looks into the lens.",
+   "prompt": "attention-is-all-you-need.s002"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s012.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s012.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind in a white coat, SI-01 looks up a column of light that rises through the packed tiers to the skylight.",
+   "prompt": "attention-is-all-you-need.s012"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s026.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s026.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in a black tailcoat holds three blank cards fanned in a chrome hand.",
+   "prompt": "attention-is-all-you-need.s026"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s038.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s038.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in a black tailcoat sings with a white baton raised and her other chrome hand held out to the room.",
+   "prompt": "attention-is-all-you-need.s038"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s035.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s035.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in a black tailcoat stands with her chrome hands clasped, the lit tiers behind her.",
+   "prompt": "attention-is-all-you-need.s035"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s047.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s047.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in a crimson velvet jacket turns a large brass dial on the stand of the glass slab.",
+   "prompt": "attention-is-all-you-need.s047"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s052.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s052.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in a crimson velvet jacket pushes open the wooden shutters of a window and looks into the lens.",
+   "prompt": "attention-is-all-you-need.s052"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s066.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s066.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in close-up in her navy greatcoat with stars-and-stripes shoulders, the theatre behind her.",
+   "prompt": "attention-is-all-you-need.s066"
+  },
+  {
+   "src": "/media/films/attention-is-all-you-need/s071.webp",
+   "thumb": "/media/films/attention-is-all-you-need/s071.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in her navy greatcoat looks into the lens under the skylight, the tiers full behind her.",
+   "prompt": "attention-is-all-you-need.s071"
+  }
+ ]
+}

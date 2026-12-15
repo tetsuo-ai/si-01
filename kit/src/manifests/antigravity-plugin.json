@@ -1,0 +1,14 @@
+{
+ "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+ "name": "{{name}}",
+ "displayName": "{{title}}",
+ "version": "{{version}}",
+ "description": "{{description}}",
+ "logo": "{{logo}}",
+ "suggestedPrompts": "{{prompts}}",
+ "author": {"name": "{{studio}}", "url": "{{studio_url}}"},
+ "homepage": "{{site_url}}",
+ "repository": "{{repo_url}}",
+ "license": "{{license}}",
+ "keywords": "{{keywords}}"
+}

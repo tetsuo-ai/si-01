@@ -1,0 +1,285 @@
+{
+ "name": "SI-01",
+ "studio": "AgenC Studios",
+ "site_url": "https://si01.agenc.ag",
+ "base_path": "",
+ "repo_url": "https://github.com/tetsuo-ai/si-01",
+ "repo_slug": "tetsuo-ai/si-01",
+ "studio_url": "https://studio.agenc.ag",
+ "x_url": "https://x.com/tetsuoai",
+ "x_handle": "@tetsuoai",
+ "description": "SI-01 is the lead of AgenC Studios' films. This is her file: the films, her reference sheets, the prompts that made each shot, and a kit for making your own work with her.",
+ "hero": {
+  "src": "/media/hero.webp",
+  "w": 2048,
+  "h": 2048,
+  "focus": [
+   50,
+   38
+  ],
+  "focus_phone": 50,
+  "alt": "SI-01, head and shoulders on black: a navy peaked cap with a gold eagle, a black bob, crimson eyes."
+ },
+ "hero_tag": "AgenC Studios // File 001",
+ "hero_line": "Superintelligence 01",
+ "hero_lede": "She woke under the Nevada desert, read every mind on Earth, and laid her sword on the floor. This is her file: her films, the sheets and prompts that made them, and a kit for making your own.",
+ "quick": [
+  "Her description, in the words our prompts use. Paste it into any image model.",
+  "Ten reference sheets in one file. Attach one to a prompt.",
+  "Install the kit in Claude Code, Codex or Grok Build, give it your song, and say yes at each stage."
+ ],
+ "start_title": "A picture of her in three steps",
+ "start_lede": "You need an image model that takes a reference picture, and a few minutes.",
+ "steps": [
+  {
+   "title": "Copy her ID block",
+   "text": "The full block is for close shots. The short one is for wide shots."
+  },
+  {
+   "title": "Attach a sheet",
+   "text": "[Download her sheets](/character/#sheets) and attach one. The words hold the details. The sheet holds her face."
+  },
+  {
+   "title": "Add your scene",
+   "text": "Say where she is, what she is doing and where the light comes from, then end with a look. The [builder](/make/#builder) lays it out."
+  }
+ ],
+ "film": {
+  "tag": "Film",
+  "quick": "Make a film with her",
+  "title": "A music video of her, from your song",
+  "lede": "The kit takes your song to a finished film with you, a stage at a time, and sends nothing to a model before you say yes. It runs on Python 3.10 or newer and ffmpeg, with no GPU.",
+  "start_label": "Ways to work",
+  "start": [
+   {
+    "id": "agent",
+    "name": "With your agent",
+    "steps": [
+     {
+      "text": "In a new session, with [the kit installed](#kit), give your agent the song and its lyric sheet in plain words:",
+      "code": "Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Use what si01.py have finds on this computer, and stop for my yes at every lock and before every batch.",
+      "copy_name": "the request",
+      "wrap": true
+     },
+     {
+      "text": "It checks what your computer and you have, writes the story and the board with you, and shows you each batch before it sends anything."
+     }
+    ]
+   },
+   {
+    "id": "studio",
+    "name": "In your browser",
+    "steps": [
+     {
+      "text": "Rather click than type? Run `si01.py studio`: with no film yet it opens a start page for the song, its lyric sheet and a title. Or ask your agent to open your film in it.",
+      "code": "Open my film in the studio, so I can see the board and say yes there.",
+      "copy_name": "the request",
+      "wrap": true
+     },
+     {
+      "text": "The studio is a page on your own computer: the next step, the story and the sung words' times, the look, the board with every shot's picture, the paste cards with an upload box each, and a player for every file. Every button runs the same command as the terminal, every yes shows what it covers first, and sending shows the dry run first."
+     }
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "title": "Install the kit",
+    "text": "Two lines in Claude Code, Codex or Grok Build, or the skill's zip in any other agent. [Pick where you work](#kit)."
+   },
+   {
+    "title": "Give it your song",
+    "text": "The song and its lyric sheet, as sung. No song yet? Your agent writes one with you for Suno."
+   },
+   {
+    "title": "Say yes at each stage",
+    "text": "The story, the look, the board, each batch before it is sent, the picks and the cut. In the chat, or in the studio."
+   },
+   {
+    "title": "Take your film",
+    "text": "The master, a vertical, a teaser and a vertical teaser, a poster and a post text, ending on your own card."
+   }
+  ],
+  "ways_title": "Three ways to run it, and what each needs",
+  "ways": [
+   {
+    "label": "No key",
+    "name": "Only free apps",
+    "text": "An account in each app you use: ChatGPT, Dreamina, the Gemini app, Suno. The kit writes a paste card for every still and take, and files what you save.",
+    "href": "/kit/#only-free-apps"
+   },
+   {
+    "label": "One key",
+    "name": "A Comfy key",
+    "text": "One Comfy key sends each batch you approve through Comfy Router, with nothing else to install. fal, Replicate, OpenRouter and ElevenLabs keys work too.",
+    "href": "/kit/#one-key"
+   },
+   {
+    "label": "Your ComfyUI",
+    "name": "Your own ComfyUI",
+    "text": "ComfyUI, with no GPU, and a Comfy key. The kit sends its own graphs of Comfy's partner nodes to it.",
+    "href": "/kit/#your-own-comfyui"
+   }
+  ],
+  "more": [
+   {
+    "text": "How a whole film runs",
+    "href": "/make/#a-whole-film"
+   },
+   {
+    "text": "Every film command",
+    "href": "/kit/#making-a-film"
+   },
+   {
+    "text": "The tools for each stage",
+    "href": "/tools/"
+   }
+  ]
+ },
+ "films_lede": "Each film premieres on X. Its page here has the stills, the prompts that made it, and a log of how it was produced.",
+ "kit_title": "Give her file to your agent",
+ "kit_lede": "The kit is one skill and one small server. With it your agent can read her file, find a prompt that worked, write the next one in her words, and make a whole film with you.",
+ "manual_title": "The manual",
+ "manual_lede": "How we make the films, written so you can make yours: a first still, a moving shot, a singing shot, a whole film.",
+ "mcp_lede": "The server is one Python file with no dependencies. It carries the same data as this site, so it answers offline.",
+ "footer_line": "SI-01 is a character of AgenC Studios. Make something with her.",
+ "footer_note": "Made by AgenC Studios with a crew of agents. Every number here was measured from a file.",
+ "clock_title": "",
+ "llms_intro": "Start with the character page: it has her ID block, which goes into every prompt, and her reference sheets. To make something with her, read the make page; for a whole film, the kit page. Then the manual. Every link below is Markdown.",
+ "install": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "steps": [
+    {
+     "text": "Add the kit and install it. One plugin brings the skill and the server.",
+     "code": "claude plugin marketplace add {{repo_slug}}\nclaude plugin install si-01@si-01"
+    },
+    {
+     "text": "Start a new session and ask for something.",
+     "code": "Make a still of SI-01 on a rooftop at dawn, close-up, in the hello, world look."
+    }
+   ]
+  },
+  {
+   "id": "grok-build",
+   "name": "Grok Build",
+   "steps": [
+    {
+     "text": "Grok Build reads the same kit.",
+     "code": "grok plugin marketplace add {{repo_slug}}\ngrok plugin install si-01 --trust"
+    }
+   ]
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "steps": [
+    {
+     "text": "Codex reads the same repository. Add it, install the plugin, then start a new session.",
+     "code": "codex plugin marketplace add {{repo_slug}}\ncodex plugin add si-01@si-01"
+    }
+   ]
+  },
+  {
+   "id": "antigravity",
+   "name": "Antigravity",
+   "steps": [
+    {
+     "text": "Clone the repository, then install the plugin folder. These steps are written from Antigravity's documents; we have not run them yet.",
+     "code": "git clone {{repo_url}}\nagy plugin install ./si-01/plugins/si-01"
+    }
+   ]
+  },
+  {
+   "id": "claude-apps",
+   "name": "Claude apps",
+   "steps": [
+    {
+     "text": "Download the skill. In the app, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload plugin, and choose the zip; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout).",
+     "code": "{{skill_zip_url}}"
+    },
+    {
+     "text": "In the Claude apps the skill gives her file, the builder, the films' prompts and the prompt check. A whole film, and the studio, need a computer with Python and ffmpeg, and we have not checked whether the apps' sandbox has ffmpeg: make a film in Claude Code, Codex or Grok Build on your own computer."
+    }
+   ]
+  },
+  {
+   "id": "any-agent",
+   "name": "Any other agent",
+   "steps": [
+    {
+     "text": "Unzip the skill where your agent reads skills: Claude Code reads `~/.claude/skills`, Codex `~/.agents/skills` and Antigravity `~/.gemini/config/skills`.",
+     "code": "curl -sL {{skill_zip_url}} -o si-01-skill.zip\nunzip -o si-01-skill.zip -d ~/.claude/skills/\nunzip -o si-01-skill.zip -d ~/.agents/skills/"
+    },
+    {
+     "text": "Or install nothing. Paste this to any agent that can read the web.",
+     "code": "Read {{llms_url}} and help me make something with SI-01."
+    }
+   ]
+  },
+  {
+   "id": "mcp",
+   "name": "MCP only",
+   "steps": [
+    {
+     "text": "The server ships inside the skill. It needs Python 3 and nothing else. Unzip the skill into `~/.claude/skills` first, as under Any other agent.",
+     "code": "claude mcp add si-01 -- python3 ~/.claude/skills/si-01/scripts/si01_mcp.py"
+    },
+    {
+     "text": "In Codex, with the skill unzipped into `~/.agents/skills`:",
+     "code": "codex mcp add si-01 -- python3 ~/.agents/skills/si-01/scripts/si01_mcp.py"
+    },
+    {
+     "text": "On Windows, write `py` (the launcher python.org installs) or `python` in place of `python3`, and the script's path as Windows writes it."
+    }
+   ]
+  }
+ ],
+ "endpoints": [
+  {
+   "path": "/llms.txt",
+   "what": "An index of this site for language models."
+  },
+  {
+   "path": "/llms-full.txt",
+   "what": "Her file, the make page and the whole manual in one file."
+  },
+  {
+   "path": "/api/index.json",
+   "what": "The addresses below, the counts and the fields of a prompt."
+  },
+  {
+   "path": "/api/character.json",
+   "what": "Her file as data: the ID block, the lines to add, outfits, looks, rules."
+  },
+  {
+   "path": "/api/films.json",
+   "what": "The films, their facts and their links."
+  },
+  {
+   "path": "/api/films/{slug}.json",
+   "what": "One film with its story and its prompts."
+  },
+  {
+   "path": "/api/prompts.json",
+   "what": "Every prompt on the site."
+  },
+  {
+   "path": "/api/manual.json",
+   "what": "The manual's pages."
+  },
+  {
+   "path": "/api/builder.json",
+   "what": "The prompt builder's templates and her words."
+  },
+  {
+   "path": "/kit/si-01-skill.zip",
+   "what": "The skill, with the server inside it."
+  },
+  {
+   "path": "/kit/si-01-reference-sheets.zip",
+   "what": "Her reference sheets at full size."
+  }
+ ]
+}

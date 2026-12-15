@@ -1,0 +1,14 @@
+{
+ "name": "si-01",
+ "owner": {
+  "name": "AgenC Studios"
+ },
+ "description": "SI-01's file for your agent: one plugin with her skill and her MCP server.",
+ "plugins": [
+  {
+   "name": "si-01",
+   "source": "./plugins/si-01",
+   "description": "SI-01 for your agent: her ID block and sheets, the prompts her films ran, a prompt builder, the manual, and a kit that takes a song to a finished music video."
+  }
+ ]
+}

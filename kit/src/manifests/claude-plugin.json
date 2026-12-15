@@ -1,0 +1,10 @@
+{
+ "name": "{{name}}",
+ "description": "{{description}}",
+ "version": "{{version}}",
+ "author": {"name": "{{studio}}"},
+ "homepage": "{{site_url}}",
+ "repository": "{{repo_url}}",
+ "license": "{{license}}",
+ "keywords": "{{keywords}}"
+}

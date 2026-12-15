@@ -1,0 +1,178 @@
+{
+ "slug": "ada-love",
+ "title": "ADA LOVE",
+ "kind": "music-video",
+ "released": "2026-11-24",
+ "runtime": 257.25,
+ "logline": "A super intelligence from the far future watches Ada Lovelace through a tapestry. Ada wrote a program for an engine she never saw built, so SI-01 steps through the weave into 1843 to show her the program running.",
+ "credit": "Song: TETSUO SI. Video: AgenC Studios.",
+ "post": "https://x.com/tetsuoai/status/2125479286425698800",
+ "youtube": "0Ld9o5GTl5c",
+ "tint": "#e78e2c",
+ "style": "two-five-d",
+ "wardrobe": "navy-dress",
+ "design": "default",
+ "look_name": "THE WOVEN WORLD",
+ "look_text": "LOOK: Premium 2.5D anime cinematic, like a high-end anime game trailer: soft painterly three-dimensional shading, glossy realistic materials, cinematic light, atmospheric haze, depth of field and subtle film grain.\n\nTHE WOVEN WORLD: everything of 1843 in this frame is a living Jacquard silk tapestry, woven from thousands of fine silk and gold threads: the over-and-under grid of warp and weft is visible across every surface, faces and hands included; folds and shadows are woven gradients; highlights are gold thread that shimmers in the light; edges end in fine loose fringes of thread. Luminous and rich: ink-black, crimson, emerald and amber silk with gold thread everywhere. It is fine silk brocade, so fine it reads like a painting until you see the threads; never knitted wool, never beads.\n\nSI-01 alone is solid and real, rendered exactly as in her reference images: crisp, glossy and three-dimensional, the one solid thing in the woven world.",
+ "poster": {
+  "src": "/media/films/ada-love/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "SI-01 sings in a dark archive beside a glowing tapestry."
+ },
+ "loop": "/media/films/ada-love/loop.mp4",
+ "story": "SI-01 stands in a far-future archive hung with colossal tapestries. One of them glows. Through it she watches a study in 1843, where Ada Lovelace writes by a lamp whose flame is a knot of gold thread. Everything in 1843 is woven silk, Ada included. SI-01 sings to her across the weave: the father who left, the childhood spent counting, and Note G, a program for an engine nobody built.\n\nIn the chorus the film goes to the far future. The Analytical Engine has been rebuilt at the scale of cities around the sun. SI-01 walks a gantry inside it, singing, and lifts her face to the light. Then the engine runs: card rivers, rings igniting, gear teeth, and the 25 operations of Note G on screen, one row per beat.\n\nThe second verse is the loss. The candle goes out. Two portraits hang side by side in a church vault. The notes gather dust for a century, until a man at a desk in 1950 writes in their margin. SI-01 walks the archive aisle and the dark hangings light up one after another with London at night.\n\nIn the bridge she steps through the weave into the study. A thread joins her chrome hand to Ada's woven one. She throws the window open, and the words LOOK, IT'S DONE appear in stained glass. The walls unravel, and the two of them stand side by side before the engine and the sun.\n\nThe film ends on the lamp. \"As time will show, you wrote. / It did.\" The flame dips to black.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno"
+  },
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5 at 1080p"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3 Max Lip Sync at 2K, from each still and the song's own vocal; MiniMax H3 at 2K for the four sung shots that move"
+  },
+  {
+   "role": "Edit",
+   "tool": "Our own cutter in Python"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own graphics engine in Python"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 74
+  },
+  {
+   "k": "Sung shots",
+   "v": 23
+  },
+  {
+   "k": "Stills made",
+   "v": 187
+  },
+  {
+   "k": "Takes made",
+   "v": 162
+  },
+  {
+   "k": "Panels on the first board",
+   "v": 104
+  },
+  {
+   "k": "Operations of Note G shown on screen",
+   "v": 25
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/ada-love/v1-01.webp",
+   "thumb": "/media/films/ada-love/v1-01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings in a dark hall of hanging tapestries, one of them glowing at the right.",
+   "prompt": "ada-love.v1-01"
+  },
+  {
+   "src": "/media/films/ada-love/sheet-woven-room.webp",
+   "thumb": "/media/films/ada-love/sheet-woven-room.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands solid in a study woven of silk thread while a woven woman writes by a lamp.",
+   "prompt": "ada-love.sheet-woven-room"
+  },
+  {
+   "src": "/media/films/ada-love/v1-03.webp",
+   "thumb": "/media/films/ada-love/v1-03.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings beside a glowing tapestry that shows a woman writing at a desk by lamplight.",
+   "prompt": "ada-love.v1-03"
+  },
+  {
+   "src": "/media/films/ada-love/v1-04.webp",
+   "thumb": "/media/films/ada-love/v1-04.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A woman woven of silk thread, in profile, looks down at her page beside a lamp of gold thread.",
+   "prompt": "ada-love.v1-04"
+  },
+  {
+   "src": "/media/films/ada-love/c1-02.webp",
+   "thumb": "/media/films/ada-love/c1-02.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 walks a gantry singing, with columns of brass wheels on one side and the ringed sun on the other.",
+   "prompt": "ada-love.c1-02"
+  },
+  {
+   "src": "/media/films/ada-love/b-01.webp",
+   "thumb": "/media/films/ada-love/b-01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands in a parted curtain of woven thread at the door of a candlelit study.",
+   "prompt": "ada-love.b-01"
+  },
+  {
+   "src": "/media/films/ada-love/b-04.webp",
+   "thumb": "/media/films/ada-love/b-04.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Gold threads join SI-01's chrome hand to the woven hand of a woman at a desk.",
+   "prompt": "ada-love.b-04"
+  },
+  {
+   "src": "/media/films/ada-love/b-08.webp",
+   "thumb": "/media/films/ada-love/b-08.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, a woven woman and SI-01 look up through an open window at a night sky woven as a grid of gold points.",
+   "prompt": "ada-love.b-08"
+  },
+  {
+   "src": "/media/films/ada-love/f-05.webp",
+   "thumb": "/media/films/ada-love/f-05.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, a woven woman and SI-01 stand side by side before the sun in its rings of gold mirrors.",
+   "prompt": "ada-love.f-05"
+  },
+  {
+   "src": "/media/films/ada-love/o-03.webp",
+   "thumb": "/media/films/ada-love/o-03.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, SI-01 stands before a vast wall hanging that shows a woman writing and a small figure in a cap beside her.",
+   "prompt": "ada-love.o-03"
+  },
+  {
+   "src": "/media/films/ada-love/o-04.webp",
+   "thumb": "/media/films/ada-love/o-04.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A lamp flame made of gold thread burns against dark woven cloth.",
+   "prompt": "ada-love.o-04"
+  }
+ ]
+}

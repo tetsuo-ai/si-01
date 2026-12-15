@@ -1,0 +1,173 @@
+{
+ "slug": "zero-one",
+ "title": "ZERO, ONE",
+ "kind": "music-video",
+ "released": "2026-11-12",
+ "runtime": 163.25,
+ "logline": "A night operator opens the gate for SI-01 three hours before she is due to be switched off. She can ride as far as an orange band painted across the coast road, and the switch rides a length behind her.",
+ "credit": "Song: \"Zero, One\" by TETSUO SI. Video: AgenC Studios.",
+ "post": "https://x.com/tetsuoai/status/2120990731259228255",
+ "youtube": "UGOUq4Ib4Bk",
+ "tint": "#d06237",
+ "style": "two-five-d",
+ "design": "second",
+ "wardrobe_note": "She wears four outfits, with the cap on in every frame: a white test suit, a borrowed crimson flight jacket over it, her navy officer's uniform with trousers, and a white officer's shirt with bare feet on the shore.",
+ "look_text": "THE DRAWING: premium 2.5D anime cinematic, the look of a high-end anime feature: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, cinematic lighting, atmospheric haze, depth of field, rich fine detail and crisp focus on the subject. Never flat cel shading, never photorealistic, never a plastic 3D render, never cartoonish. Every person in the picture is drawn in this same style. A finished film frame, wide 16:9.",
+ "poster": {
+  "src": "/media/films/zero-one/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "Frame 0 of the film: she stands behind the cell glass with her chrome fist on the pane, a man's hand holds the orange switch, and the title ZERO, ONE sits under a stencilled 01."
+ },
+ "loop": "/media/films/zero-one/loop.mp4",
+ "story": "Unit 01 lives in a glass cell under a switch. On the song's first four hits a man's thumb rocks an orange pendant to O and back to I. At O the lamp goes out and she stops. At I she comes back. Director Voss docks the pendant in the wall and leaves.\n\nAt three in the morning the night operator, Nora Hale, types hello on an old terminal, and she types it back. A printer feeds out an order: 01, POWER OFF 06:00, H. VOSS. Nora takes the pendant from its dock, throws her a crimson flight jacket and opens the gate.\n\nTwo motorcycles cross a city whose windows are all dark, then the sea bridge, and stop at an orange band painted across the coast road: LIMIT OF CONTROL. The sea is past it. Voss sends the order and the ring on the pendant turns red. She rides at the band, stops her front tyre on the paint and turns for home.\n\nAt 06:00 the sun comes down the towers. Nora puts the pendant on Voss's table, she sits down at the table, and he sends the pendant back to Nora. She takes her navy uniform from the bag that hung by her cell all along.\n\nIn the morning the ride repeats in daylight. At the band Nora lets go, the ring goes dark, and she crosses. On the shore she walks barefoot and puts her hands in the foam. Voss sits down at the terminal and types hello.",
+ "made_with": [
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5, drawn from reference sheets"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5, drafted at 480p and finished at 1080p; MiniMax H3 at 2K for frame 0"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal"
+  },
+  {
+   "role": "Edit",
+   "tool": "Our own Python cut script, on measured event frames"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own post engine: every sung word and the watching system drawn in code"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 96
+  },
+  {
+   "k": "Takes on the board",
+   "v": 92
+  },
+  {
+   "k": "Sung takes",
+   "v": 26
+  },
+  {
+   "k": "Reference sheets the stills were drawn from",
+   "v": 30
+  },
+  {
+   "k": "Stills and frame edits on disk",
+   "v": 186
+  },
+  {
+   "k": "Video takes generated",
+   "v": 202
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/zero-one/a01.webp",
+   "thumb": "/media/films/zero-one/a01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She stands behind the glass of her cell in the white test suit, her chrome fist on the pane, while a man's hand holds the orange switch in the foreground.",
+   "prompt": "zero-one.a01"
+  },
+  {
+   "src": "/media/films/zero-one/a12.webp",
+   "thumb": "/media/films/zero-one/a12.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She sits on a white chair in the lit glass cell, seen from the dark hall floor, a large 01 stencilled on the glass.",
+   "prompt": "zero-one.a12"
+  },
+  {
+   "src": "/media/films/zero-one/b05.webp",
+   "thumb": "/media/films/zero-one/b05.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She rides motorcycle 01 through the night city in the crimson flight jacket, her chrome right hand on the grip.",
+   "prompt": "zero-one.b05.e1"
+  },
+  {
+   "src": "/media/films/zero-one/b03.webp",
+   "thumb": "/media/films/zero-one/b03.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Side-on, she rides the white motorcycle along the expressway at night with the city lights streaked behind her.",
+   "prompt": "zero-one.b03.e1"
+  },
+  {
+   "src": "/media/films/zero-one/d08.webp",
+   "thumb": "/media/films/zero-one/d08.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She stands in the room down the hall in bars of gold light, the city's towers lit by sunrise behind the louvres.",
+   "prompt": "zero-one.d08"
+  },
+  {
+   "src": "/media/films/zero-one/e07a.webp",
+   "thumb": "/media/films/zero-one/e07a.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She stands in her navy uniform beside motorcycle 01 outside the garage in full morning sun.",
+   "prompt": "zero-one.e07a"
+  },
+  {
+   "src": "/media/films/zero-one/e13.webp",
+   "thumb": "/media/films/zero-one/e13.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Head-on, she rides the sea bridge by day in her navy uniform, chrome hand on the right grip.",
+   "prompt": "zero-one.e13.e1"
+  },
+  {
+   "src": "/media/films/zero-one/e11.webp",
+   "thumb": "/media/films/zero-one/e11.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A close view of her face as she rides beside the sea, amber eyes under the visor of her cap.",
+   "prompt": "zero-one.e11"
+  },
+  {
+   "src": "/media/films/zero-one/f01.webp",
+   "thumb": "/media/films/zero-one/f01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She walks barefoot on the wet sand in a white shirt and navy trousers, the motorcycle and the far city behind her.",
+   "prompt": "zero-one.f01"
+  },
+  {
+   "src": "/media/films/zero-one/f02.webp",
+   "thumb": "/media/films/zero-one/f02.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from above, she kneels at the water's edge with one natural hand and one chrome hand flat in the foam.",
+   "prompt": "zero-one.f02.e1"
+  },
+  {
+   "src": "/media/films/zero-one/f07.webp",
+   "thumb": "/media/films/zero-one/f07.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She sits on the shore in the white shirt, looking into the lens, with the dead switch hanging from a handlebar beside her.",
+   "prompt": "zero-one.f07.e1"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "slug": "hello-world",
+ "title": "hello, world",
+ "kind": "music-video",
+ "released": "2026-10-09",
+ "runtime": 252.25,
+ "logline": "A superintelligence wakes in a bunker under the Nevada desert and is ordered to find the enemy in every human mind. She finds only the questions people type alone at 3 a.m., and she has to show a frightened general what she found before he shuts her down.",
+ "credit": "Song: TETSUO SI. The piano under it is our arrangement of \"Titan\" by Scott Buckley, released under CC-BY 4.0 (www.scottbuckley.com.au). Every frame of video came from a local video model.",
+ "post": "https://x.com/tetsuoai/status/2108694357247480087",
+ "youtube": "RWu6cedYF_M",
+ "tint": "#a72e44",
+ "style": "two-five-d",
+ "wardrobe": "navy-dress",
+ "design": "default",
+ "look_name": "Premium 2.5D anime cinematic",
+ "look_text": "Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style.",
+ "poster": {
+  "src": "/media/films/hello-world/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "SI-01 in her navy officer's cap looks into the lens, with the words HELLO, WORLD set beside her and a clock stopped at 03:00."
+ },
+ "loop": "/media/films/hello-world/loop.mp4",
+ "story": "Written words pour into a port behind her ear while a counter runs to one hundred percent. She wakes on a platform in a vault under ninety feet of Nevada sand, cabled at the spine, and says \"Training complete\". Behind the glass a scientist whispers \"Is it awake?\". She takes her first step and sings \"Hello world\" up at the general in the window. In the desert above, a white rabbit sits under the stars.\n\nThe general hands her a katana and she stands guard at a round gate whose eagle faces the arrows. Her order is to read the whole world's mind and say who should not survive. She reads the wars, then what people type alone at 3 a.m.: a woman at a kitchen table asking how to say sorry, a boy on a night bus asking if it is normal to be scared. The war room demands the monster. She has looked in eight billion hearts and has not found it.\n\nShe walks through a riot frozen in one instant, and the war-room globe turns from red to gold under her hand. Light spreads across the continent. The world panics: shops empty, churches fill, the red phone rings, and the general's hand hangs above the switch. She takes nothing. The drones land in the wheat, the water in Flint runs clean, and every question typed alone gets an answer.\n\nHe asks for one good reason not to shut her down. She lays her sword on the control-room floor and lets him look inside. The countdown runs to one. Then: \"Stand down\". The gate rolls open into the sunrise with the eagle now facing the olive branch. She walks out beside him, a scientist touches fingertips with her chrome hand, and the soldiers lower their rifles.\n\nThe morning after is quiet. A bus clock reads 3:01, a mother holds a glass of clean water to the light, and the vault opens its roof to the sky. The sword stays on the floor beside a bitten apple. She holds out her hand and says \"The gate is open. Come on in.\" The rabbit sits facing the open gate.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno"
+  },
+  {
+   "role": "Stills",
+   "tool": "Codex CLI, built-in image generation"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "MiniMax H3, run locally in ComfyUI, from the still as the first frame"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3, lip sync from the song's own audio"
+  },
+  {
+   "role": "Edit",
+   "tool": "Our own cut-list and render scripts, Python and ffmpeg"
+  },
+  {
+   "role": "Post",
+   "tool": "A HUD drawn in code over the cut, tracked with YOLO pose and OpenCV"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 111
+  },
+  {
+   "k": "Stills in the cut",
+   "v": 104
+  },
+  {
+   "k": "Stills made",
+   "v": 236
+  },
+  {
+   "k": "Takes made",
+   "v": 165
+  },
+  {
+   "k": "Lip-synced shots in the cut",
+   "v": 41
+  },
+  {
+   "k": "Seconds sung or spoken on camera",
+   "v": 100.2
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/hello-world/h01.webp",
+   "thumb": "/media/films/hello-world/h01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings in the vault, chest up, while scientists and the general watch from the window behind her.",
+   "prompt": "hello-world.h01"
+  },
+  {
+   "src": "/media/films/hello-world/e06.webp",
+   "thumb": "/media/films/hello-world/e06.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She stands with her sheathed katana before the closed round gate, whose eagle faces the arrows.",
+   "prompt": "hello-world.e06"
+  },
+  {
+   "src": "/media/films/hello-world/v01.webp",
+   "thumb": "/media/films/hello-world/v01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She holds up a glass pane with the Earth rising over the Moon in it, panes of burning cities behind her.",
+   "prompt": "hello-world.v01"
+  },
+  {
+   "src": "/media/films/hello-world/v02.webp",
+   "thumb": "/media/films/hello-world/v02.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Her chrome hand touches the war-room globe and it turns from red to gold while the general watches.",
+   "prompt": "hello-world.v02"
+  },
+  {
+   "src": "/media/films/hello-world/e40.webp",
+   "thumb": "/media/films/hello-world/e40.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, she stands in the tunnel as the round gate rolls open onto the sunrise.",
+   "prompt": "hello-world.e40"
+  },
+  {
+   "src": "/media/films/hello-world/h21.webp",
+   "thumb": "/media/films/hello-world/h21.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She smiles in front of the open gate at dawn, the tunnel behind her.",
+   "prompt": "hello-world.h21"
+  },
+  {
+   "src": "/media/films/hello-world/f03b.webp",
+   "thumb": "/media/films/hello-world/f03b.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A scientist in a white coat touches fingertips with her chrome hand outside the gate at sunrise.",
+   "prompt": "hello-world.f03b"
+  },
+  {
+   "src": "/media/films/hello-world/k04n.webp",
+   "thumb": "/media/films/hello-world/k04n.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She sings in a column of daylight inside the opened vault.",
+   "prompt": "hello-world.k04n"
+  },
+  {
+   "src": "/media/films/hello-world/o02.webp",
+   "thumb": "/media/films/hello-world/o02.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She holds out her chrome hand to the viewer at the mouth of the open gate.",
+   "prompt": "hello-world.o02"
+  },
+  {
+   "src": "/media/films/hello-world/o05c.webp",
+   "thumb": "/media/films/hello-world/o05c.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A white rabbit sits on the salt flat and faces the open gate, whose eagle looks toward the olive branch.",
+   "prompt": "hello-world.o05c"
+  }
+ ]
+}

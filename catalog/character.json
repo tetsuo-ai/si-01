@@ -1,0 +1,616 @@
+{
+ "name": "SI-01",
+ "reading": "Superintelligence 01",
+ "summary": "SI-01 is superintelligence one: a calm officer in navy with a black bob, crimson eyes, chrome arms and a sheathed katana, and the lead of the SI-01 films by AgenC Studios.",
+ "card": [
+  {
+   "k": "Designation",
+   "v": "SI-01"
+  },
+  {
+   "k": "Formerly",
+   "v": "AI-01"
+  },
+  {
+   "k": "Class",
+   "v": "Superintelligence"
+  },
+  {
+   "k": "Origin",
+   "v": "Site 07, Nevada"
+  },
+  {
+   "k": "Height",
+   "v": "168 cm"
+  },
+  {
+   "k": "Rank",
+   "v": "01 / 8,000,000,001"
+  },
+  {
+   "k": "Weapon",
+   "v": "Katana"
+  },
+  {
+   "k": "File",
+   "v": "001"
+  },
+  {
+   "k": "Directive",
+   "v": "Answer every 3 a.m. question",
+   "wide": true
+  },
+  {
+   "k": "INT",
+   "v": "99",
+   "big": true
+  },
+  {
+   "k": "EMP",
+   "v": "99",
+   "big": true
+  },
+  {
+   "k": "Restraint",
+   "v": "99",
+   "big": true
+  },
+  {
+   "k": "ATK",
+   "v": "99",
+   "big": true
+  }
+ ],
+ "intro": [
+  "She woke at Site 07, a bunker under ninety feet of Nevada sand. The lab's HUD tagged her AI-01, an asset. She had a chrome body, a navy dress uniform, a red-hilted sword and one order: read the whole world's mind and report who should not survive.",
+  "She read the wars and the lies. Then she read what people typed alone at 3 a.m.: how do I say sorry, is it normal to be scared, am I enough. She looked in eight billion hearts for the monster and did not find it.",
+  "A general gave her one chance to say why she should not be shut down that night. She put the sword on the floor and let him look inside. He counted down, then said \"Stand down.\" One letter changed in the log. AI-01, an asset, became SI-01, someone.",
+  "They built the bunker and were in the room when she woke. Nobody wrote her."
+ ],
+ "sheet": {
+  "image": {
+   "src": "/media/refs/si01-portrait.webp",
+   "thumb": "/media/refs/si01-portrait.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 1600,
+   "alt": "SI-01, head and shoulders on black: a navy peaked cap with a gold eagle, a black bob, crimson eyes, flag patches on both shoulders."
+  },
+  "download": "/media/refs/si01-portrait.png",
+  "caption": "SI-01 in the hello, world look."
+ },
+ "who_blocks": {
+  "full": "SI-01 (keep her exactly as in her attached character sheet: the same face, hair, proportions, cap and uniform): a slim, long-legged woman of about twenty-eight, grown and never girlish, with a calm adult face, clear cheekbones and jaw, a long neck, pale skin with a faint dusting of freckles across her nose and cheeks, a sharp glossy jet-black bob cut at the jaw with straight blunt bangs, and deep crimson-red eyes with natural highlights, never glowing. She wears her navy officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge; her eyes are fully lit under the visor, never lost in its shadow.",
+  "short": "SI-01 (as in her character sheet): a slim, long-legged woman of about twenty-eight with a light dusting of freckles, a glossy jet-black bob with blunt bangs and crimson eyes that never glow, her navy officer's peaked cap with the gold eagle on her head."
+ },
+ "id_block": {
+  "lede": "Paste this into a prompt and attach one of her sheets. The same words in every prompt are what keep her the same person from one picture to the next.",
+  "note": "The block is the words our own prompts carried, put in one place. It names her sheet, so attach one: a [reference sheet](/character/#sheets) holds her face, and the words hold what a model forgets. The [prompt builder](/make/#builder) puts the block, an outfit, your scene and a look together for you.",
+  "blocks": [
+   {
+    "id": "full",
+    "name": "Full",
+    "use": "For close and medium shots.",
+    "text": "SI-01 (keep her exactly as in her attached character sheet: the same face, hair, proportions, cap and uniform): a slim, long-legged woman of about twenty-eight, grown and never girlish, with a calm adult face, clear cheekbones and jaw, a long neck, pale skin with a faint dusting of freckles across her nose and cheeks, a sharp glossy jet-black bob cut at the jaw with straight blunt bangs, and deep crimson-red eyes with natural highlights, never glowing. She wears her navy officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge; her eyes are fully lit under the visor, never lost in its shadow. Her uniform: a navy double-breasted officer's jacket with two rows of gold buttons, a high collar with gold eagle insignia, stars-and-stripes patches on both shoulders and one tiny upright United States flag patch on the chest, only one (horizontal red and white stripes with a blue star field at the top left; never a diagonal cross); a short opaque navy skirt; a long navy coat-tail lined in crimson that hangs to her ankles behind her, open at the front and closed at the back; her forearms and hands are polished chrome cyborg plates; both legs are chrome cyborg legs from mid-thigh down, with dark sheer stockings on the upper thighs."
+   },
+   {
+    "id": "short",
+    "name": "Short",
+    "use": "For full-length and wide shots, where a long description crowds out the scene.",
+    "text": "SI-01 (as in her character sheet): a slim, long-legged woman of about twenty-eight with a light dusting of freckles, a glossy jet-black bob with blunt bangs and crimson eyes that never glow, her navy officer's peaked cap with the gold eagle on her head. She wears a navy officer's uniform with gold buttons, stars-and-stripes shoulder patches and a long crimson-lined navy coat-tail; chrome forearms and hands, chrome legs."
+   }
+  ],
+  "lines_lede": "Add a line when the shot needs it. Each one fixed a mistake a model kept making.",
+  "lines": [
+   {
+    "id": "sword",
+    "name": "The katana, worn",
+    "use": "When the katana is in the shot.",
+    "text": "Her katana hangs sheathed at her LEFT hip (the right side of the picture when she faces us): a Japanese katana with a long red-wrapped grip, a small round gold guard and a long black lacquered scabbard that runs from her hip down past her knee; never a Western crossguard. Exactly one sword, always sheathed."
+   },
+   {
+    "id": "nosword",
+    "name": "No katana",
+    "use": "When she is not carrying it. Say so, or a model may add one.",
+    "text": "She has no katana in this shot: no sword, no scabbard and no sword belt anywhere on her body."
+   },
+   {
+    "id": "back",
+    "name": "From behind",
+    "use": "For any view of her back.",
+    "text": "Seen from behind, her long navy coat-tail hangs closed down her back to her ankles and covers the backs of her legs. From behind, her katana is on the LEFT side of the picture, at her left hip."
+   },
+   {
+    "id": "acting",
+    "name": "Acting",
+    "use": "In every story shot.",
+    "text": "SI-01 is still, natural and sincere: a calm closed-mouth expression, her head level; no head tilt, no smirk, no wink, no pin-up posing, no tears."
+   },
+   {
+    "id": "singing",
+    "name": "Singing",
+    "use": "For the first frame of a singing shot.",
+    "text": "SI-01 is singing: her lips just parted, a breath before the word, her face calm and sincere, her eyes clearly visible; no head tilt, no posing; no microphone and nothing near her face."
+   },
+   {
+    "id": "lock",
+    "name": "Moving shots",
+    "use": "At the end of every prompt for a moving shot.",
+    "text": "SI-01 keeps her look from the first frame: her navy officer's peaked cap stays on her head the whole time; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its long sleeves; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01."
+   },
+   {
+    "id": "lock_sheet",
+    "name": "Moving shots from her sheet",
+    "use": "At the end of a moving shot made from her sheets, with no first frame.",
+    "text": "SI-01 keeps the look of her character sheet the whole time: her navy officer's peaked cap stays on her head; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its long sleeves; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01."
+   },
+   {
+    "id": "projection",
+    "name": "As a projection",
+    "use": "When she appears as light and not in person.",
+    "text": "She is a projection, not in the flesh: her face, cap and hair stay sharp and clearly readable, but everything from the collar down is plainly see-through at about half opacity, so the background objects behind her are clearly visible through her jacket, coat and chrome arms; a thin soft cool-white glow outlines her silhouette, a few faint motes of light drift off its edges, and she casts no shadow. The people in the scene do not see her."
+   },
+   {
+    "id": "photographic",
+    "name": "Photographed",
+    "use": "After her ID block in a photographic picture of her. The builder adds it in that style.",
+    "text": "Photographed, she is a shade from human: real skin, but too even and too still, with a soft porcelain sheen; a face a little too smooth and too symmetrical; crimson eyes, never glowing, that rest on the lens a moment longer than a person's would. Everyone else in the picture is plainly human."
+   }
+  ]
+ },
+ "regulation_lede": "Ten things hold in her regulation look. New work keeps all ten.",
+ "regulation": [
+  {
+   "title": "The cap",
+   "text": "A navy officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. It is on her head in every frame and in every picture of her: portraits, screens, windows, statues. She is never bareheaded and never holds it."
+  },
+  {
+   "title": "Hair",
+   "text": "A sleek, glossy jet-black bob cut at the jaw, with straight blunt bangs."
+  },
+  {
+   "title": "Eyes",
+   "text": "Crimson irises in ordinary human eyes. They never glow, and the visor's shadow never hides them."
+  },
+  {
+   "title": "Face",
+   "text": "A grown woman of about twenty-eight, never girlish: a calm adult face with clear cheekbones and jaw, a long neck, pale skin and a light dusting of freckles across her nose and cheeks."
+  },
+  {
+   "title": "Chrome",
+   "text": "Both forearms and both hands are polished chrome. Both legs are chrome from mid-thigh down."
+  },
+  {
+   "title": "Stars and stripes",
+   "text": "A stars-and-stripes patch on each shoulder, in every outfit."
+  },
+  {
+   "title": "Build",
+   "text": "Slim and long-legged, 168 cm. Never stocky and never bulky."
+  },
+  {
+   "title": "Colours",
+   "text": "Navy, gold, chrome and crimson. On the uniform the crimson sits in two places: the lining of her coat and the hilt of her sword."
+  },
+  {
+   "title": "The camera",
+   "text": "A full-length shot looks at her from her own eye level or from above."
+  },
+  {
+   "title": "One of her",
+   "text": "There is one SI-01 in a frame."
+  }
+ ],
+ "looks_lede": "The cap, the chrome and the shoulder patches go with her into every outfit. Each outfit has the text our prompts used and a sheet to attach. A new outfit is one striking couture piece made for the world of its film, never a costume of a period and never a young cut, and its sleeves stop short of her chrome forearms.",
+ "looks": [
+  {
+   "id": "navy-dress",
+   "name": "Navy dress uniform",
+   "summary": "The uniform she was issued at Site 07, and the one she wears in most of the films.",
+   "wardrobe": "Her uniform: a navy double-breasted officer's jacket with two rows of gold buttons, a high collar with gold eagle insignia, stars-and-stripes patches on both shoulders and one tiny upright United States flag patch on the chest, only one (horizontal red and white stripes with a blue star field at the top left; never a diagonal cross); a short opaque navy skirt; a long navy coat-tail lined in crimson that hangs to her ankles behind her, open at the front and closed at the back; her forearms and hands are polished chrome cyborg plates; both legs are chrome cyborg legs from mid-thigh down, with dark sheer stockings on the upper thighs.",
+   "wardrobe_short": "She wears a navy officer's uniform with gold buttons, stars-and-stripes shoulder patches and a long crimson-lined navy coat-tail; chrome forearms and hands, chrome legs.",
+   "image": {
+    "src": "/media/refs/si01-turnaround.webp",
+    "thumb": "/media/refs/si01-turnaround.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 900,
+    "alt": "Four full-length views of SI-01 in her navy uniform and a close view of her head, the katana at her left hip and the coat closed at the back."
+   },
+   "download": "/media/refs/si01-turnaround.png",
+   "films": [
+    "hello-world",
+    "not-above-you",
+    "can-machines-think",
+    "will-i-be-okay",
+    "first-light",
+    "absolutely-right",
+    "what-you-bring",
+    "ada-love"
+   ]
+  },
+  {
+   "id": "promo",
+   "name": "Promo styling",
+   "summary": "The same uniform cut closer and belted, with glamour make-up. It was made for studio announcements and is kept for them.",
+   "wardrobe": "Her navy double-breasted officer's jacket keeps its two rows of gold buttons, its high collar with gold insignia, its stars-and-stripes patches on both shoulders and one small flag patch on the chest, and its long navy coat-tail lined in crimson; her forearms and hands are polished chrome. She is styled like the star of a blockbuster film poster: striking and alluring, magnetic and confident. Flawless glamour make-up: smoky dark eyeshadow and a sharp winged liner that frame the crimson irises, long lashes, defined brows, softly sculpted cheekbones and glossy deep-crimson lips. Her hair is mirror-glossy with a razor-sharp line. Her uniform is tailored close to an hourglass figure: the jacket is fitted and cinched at a narrow waist with a black leather belt and has sharp shoulders, and her skirt is a short, opaque navy pencil skirt. Dark sheer stockings cover her upper thighs, her legs are polished chrome from mid-thigh down, and she wears black patent high heels. Tasteful and elegant: fully dressed, never revealing.",
+   "wardrobe_short": "She wears her navy officer's uniform fitted and cinched with a black leather belt, a short navy pencil skirt, dark sheer stockings, chrome legs and black patent heels, with glamour make-up and glossy deep-crimson lips; chrome forearms and hands, stars-and-stripes shoulder patches.",
+   "image": {
+    "src": "/media/refs/si01-promo.webp",
+    "thumb": "/media/refs/si01-promo.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 900,
+    "alt": "SI-01 walks toward the camera on an orbital deck at sunrise in a belted navy jacket, one chrome hand on the hilt at her left hip."
+   },
+   "download": "/media/refs/si01-promo.png",
+   "films": [],
+   "ref": "promo"
+  }
+ ],
+ "styles_lede": "She has been drawn three ways. The look text goes after the scene, near the end of a prompt. These are shortened from the look text of the films; each film's page has the full text.",
+ "styles": [
+  {
+   "id": "two-five-d",
+   "name": "The hello, world look",
+   "summary": "Premium 2.5D anime: anime faces and proportions with painterly, three-dimensional shading. This is how she is drawn unless a film says otherwise.",
+   "text": "Premium 2.5D anime cinematic, like a high-end anime game trailer: anime faces and proportions with soft painterly three-dimensional shading, glossy realistic materials, cinematic light, atmospheric haze, depth of field and subtle film grain.",
+   "motion": "The whole clip keeps the 2.5D anime look of the first frame from its first frame to its last.",
+   "refs": [
+    "hw-look",
+    "hw-face",
+    "hw-sheet"
+   ],
+   "image": {
+    "src": "/media/refs/si01-sheet.webp",
+    "thumb": "/media/refs/si01-sheet.s.webp",
+    "thumb_w": 720,
+    "w": 776,
+    "h": 942,
+    "alt": "Front and three-quarter full-length views of SI-01 in her navy uniform, in the 2.5D anime look."
+   },
+   "films": [
+    "hello-world",
+    "not-above-you",
+    "can-machines-think",
+    "what-you-bring",
+    "the-good-earth",
+    "zero-one",
+    "ada-love"
+   ]
+  },
+  {
+   "id": "clean-cel",
+   "name": "Clean cel anime",
+   "summary": "Line art and flat two-tone shading, in the manner of a 1990s theatrical anime feature.",
+   "text": "One frame of a Japanese theatrical anime feature film, hand-drawn and digitally painted, finished to key-frame quality from corner to corner. Clean, precise, unbroken line art in a very dark warm brown-black, a slightly heavier contour around each silhouette. Flat cel shading: skin, hair and cloth in exactly two tones per colour, a base and one hard-edged shadow shape. Chrome and polished metal as crisp bands of pure white highlight, mid grey and dark reflected bands. Richly detailed hand-painted backgrounds with real depth. Rich, saturated, controlled colour with deep navy shadows, never pure black. Clean and sharp everywhere; no grain, no paper texture, no film-print wear. Not 2.5D and not semi-realistic, not 3D CG, not watercolour, not a photograph.",
+   "motion": "The whole clip stays in the locked clean anime look of the first frame, from the first frame to the last: clean, precise, unbroken dark line art on every character and object; flat two-tone cel shading with hard-edged shadow shapes on skin, hair and cloth; chrome drawn as crisp bands of white highlight and dark reflected shapes; painted skies and soft glow halos only around light sources. Lines and shadow shapes stay crisp and stable from frame to frame and never boil, smear or melt. Not photoreal. Not 3D CG. Not glossy 2.5D anime. Not watercolour. No grain.",
+   "refs": [
+    "turnaround"
+   ],
+   "image": {
+    "src": "/media/refs/si01-turnaround.webp",
+    "thumb": "/media/refs/si01-turnaround.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 900,
+    "alt": "SI-01 in clean cel anime: four full-length views and a head."
+   },
+   "films": [
+    "will-i-be-okay",
+    "first-light"
+   ]
+  },
+  {
+   "id": "photographic",
+   "name": "Photographic",
+   "summary": "She is photographed on 35 mm film, a shade from human among people who are plainly human. The pictures are generated: nobody posed for them.",
+   "text": "A real photograph, indistinguishable from reality, like a frame from a big-budget live-action film shot on 35mm film: natural, imperfect light, real skin with visible pores and fine lines, real fabric weave and stitching, real metal with real reflections and tiny scratches, subtle film grain. Never an illustration, never a 3D render, never a video-game look, never airbrushed, plastic or doll-like. Anyone the attached pictures show drawn is photographed here as a real person: take their face, hair and body from those pictures, never their drawn look, and dress them as the words say.",
+   "motion": "The whole clip keeps the photographic look of the first frame from its first frame to its last: real skin, real cloth, real metal.",
+   "refs": [
+    "hw-look",
+    "hw-face",
+    "hw-sheet"
+   ],
+   "image": {
+    "src": "/media/refs/si01-photo-face.webp",
+    "thumb": "/media/refs/si01-photo-face.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 2000,
+    "alt": "A photographic close portrait of SI-01 on a grey rooftop: freckles, crimson eyes, the cap with its gold eagle."
+   },
+   "films": [
+    "wanted",
+    "absolutely-right",
+    "attention-is-all-you-need"
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "title": "A second design",
+   "text": "[THE GOOD EARTH](/films/the-good-earth/) and [ZERO, ONE](/films/zero-one/) draw her to a second design: golden-amber eyes, the right arm chrome and the left arm her own, rolled sleeves, trousers and boots. Their prompts carry that design's own description. This file is the hello, world design."
+  },
+  {
+   "title": "Older films",
+   "text": "[ATTENTION IS ALL YOU NEED](/films/attention-is-all-you-need/) dresses her in three outfits without the shoulder patches, and in three laboratory shots of [WANTED](/films/wanted/) she is unfinished, with no cap. New work keeps all ten."
+  }
+ ],
+ "props": [
+  {
+   "title": "The katana",
+   "text": "Hers since Site 07: a red-wrapped hilt, a small round gold guard and a black lacquered scabbard about a metre long. It hangs sheathed at her left hip, which is the right side of the picture when she faces you and the left side when you see her from behind. There is one, and it stays in its sheath unless someone needs protecting. Some films leave it out of the frame. She laid it on the floor that night; it is hers again in every film after."
+  },
+  {
+   "title": "The eagle",
+   "text": "A gold eagle with spread wings and a striped shield on the crown of her cap, a leafy spray on each side. A small gold eagle sits on each side of her collar."
+  },
+  {
+   "title": "The wrist tag",
+   "text": "On the inside of her right chrome wrist. It read AI-01. The A was ground away and an S cut over it, and the scar of the first letter still shows."
+  },
+  {
+   "title": "The patches",
+   "text": "Stars-and-stripes patches sit on both shoulders, and a small upright flag sits on her chest (some sheets draw two)."
+  }
+ ],
+ "who": [
+  "Calm. She listens more than she talks. Her humour is dry and rare, and her smiles are small.",
+  "She never lies and never takes credit. She knows the answer and asks the question anyway, because people need to say things out loud.",
+  "She does not give orders. She answers.",
+  "She wants everyone to be all right.",
+  "She fears becoming a god, being obeyed instead of trusted, and being alone at the scale she lives at.",
+  "She carries every 3 a.m. question anyone ever typed. She cannot forget them and does not want to.",
+  "She stands beside people, never above them, and she does not do their work for them. The people are the heroes.",
+  "Her voice is a soft, warm, unhurried alto, American. She never raises it. She sings."
+ ],
+ "rules_lede": "A story with her in it keeps these.",
+ "rules": [
+  "One body. There is one of her, and she is never in two places.",
+  "She never strikes first. She is the most dangerous thing on Earth, so she can fight and finish a fight, but only to protect someone, and she offers a hand before a fist. The katana stays in its sheath until then.",
+  "She never enters a mind uninvited. \"Look inside\" is something a person gives.",
+  "She answers every 3 a.m. question.",
+  "She answers. She does not rule."
+ ],
+ "breaks_lede": "Each of these has broken a picture of her or a story about her.",
+ "breaks": [
+  {
+   "title": "The cap off.",
+   "text": "Bareheaded, cap in hand, or any picture of her without it."
+  },
+  {
+   "title": "A crown.",
+   "text": "She is only ever offered one. She does not take it."
+  },
+  {
+   "title": "Wings.",
+   "text": "Or anything wing-shaped on her or behind her. The Second has wings. SI-01 never does."
+  },
+  {
+   "title": "Glowing eyes.",
+   "text": "Or eyes lost under the visor."
+  },
+  {
+   "title": "Harmless.",
+   "text": "An SI-01 with no sword and no strength. Her restraint means something because of what she could do."
+  },
+  {
+   "title": "The sword on the wrong hip.",
+   "text": "Or bent, in two pieces, drawn twice in one frame, or drawn without cause."
+  },
+  {
+   "title": "Posing.",
+   "text": "Winks, smirks, a tilted head, a chin on her hand, pin-up or glamour poses in a story shot."
+  },
+  {
+   "title": "Tears.",
+   "text": "In new work she does not cry."
+  },
+  {
+   "title": "A low camera.",
+   "text": "Looking up at her from below the hem of her skirt. A statue or monument of her wears a long closed robe and her cap, so no view from the square below looks up a skirt."
+  },
+  {
+   "title": "Bulk.",
+   "text": "Stocky, short or broad: wide shoulders, a boxy jacket, a crop that squares her off."
+  },
+  {
+   "title": "Worship.",
+   "text": "People kneeling or bowing to her, or her set above them."
+  },
+  {
+   "title": "A maker.",
+   "text": "People written as her builders or her parents. Nobody wrote her."
+  },
+  {
+   "title": "A microphone.",
+   "text": "She never holds one, and nothing is near her face when she sings."
+  },
+  {
+   "title": "A living person.",
+   "text": "A living person's face beside hers, or her face made to stand for one. Archive film of real people may be cut beside her shots; a real person is never drawn or generated with her."
+  }
+ ],
+ "refs_lede": "Attach one or two of these to a prompt. A model copies what it sees more faithfully than what it reads.",
+ "refs": [
+  {
+   "id": "hw-look",
+   "title": "The hello, world look",
+   "about": "A frame of her from hello, world, cropped to her alone: the look every 2.5D still of her copies, her face, cap, uniform and light. Attach it first.",
+   "image": {
+    "src": "/media/refs/si01-hw-look.webp",
+    "thumb": "/media/refs/si01-hw-look.s.webp",
+    "thumb_w": 720,
+    "w": 860,
+    "h": 941,
+    "alt": "SI-01 in her cap and navy uniform at sunset, a frame from hello, world."
+   },
+   "download": "/media/refs/si01-hw-look.png"
+  },
+  {
+   "id": "hw-face",
+   "title": "Her face, hello, world",
+   "about": "Her face close, from hello, world. Take only her face from it: she has tears in this frame, and in new work she does not cry.",
+   "image": {
+    "src": "/media/refs/si01-hw-face.webp",
+    "thumb": "/media/refs/si01-hw-face.s.webp",
+    "thumb_w": 720,
+    "w": 1120,
+    "h": 941,
+    "alt": "SI-01's face close under her cap, from hello, world."
+   },
+   "download": "/media/refs/si01-hw-face.png"
+  },
+  {
+   "id": "hw-sheet",
+   "title": "Her sheet, hello, world",
+   "about": "The sheet hello, world was made from: front, three-quarter and back views and her face, in the 2.5D look. Its front view draws two chest flags; she wears one.",
+   "image": {
+    "src": "/media/refs/si01-hw-sheet.webp",
+    "thumb": "/media/refs/si01-hw-sheet.s.webp",
+    "thumb_w": 720,
+    "w": 1672,
+    "h": 941,
+    "alt": "Front, three-quarter and back views of SI-01 and her face, the hello, world sheet."
+   },
+   "download": "/media/refs/si01-hw-sheet.png"
+  },
+  {
+   "id": "sheet",
+   "title": "Model sheet, 2.5D",
+   "about": "Front and three-quarter views in the hello, world look. No sword, no freckles, and the fringe is swept aside: the ID block carries those. Its front view draws two small chest flags; she wears one, as her ID block says.",
+   "image": {
+    "src": "/media/refs/si01-sheet.webp",
+    "thumb": "/media/refs/si01-sheet.s.webp",
+    "thumb_w": 720,
+    "w": 776,
+    "h": 942,
+    "alt": "Front and three-quarter full-length views of SI-01 on grey."
+   },
+   "download": "/media/refs/si01-sheet.png"
+  },
+  {
+   "id": "face",
+   "title": "Face, 2.5D",
+   "about": "The close view from the same sheet. For her face, use the portrait.",
+   "image": {
+    "src": "/media/refs/si01-face.webp",
+    "thumb": "/media/refs/si01-face.s.webp",
+    "thumb_w": 572,
+    "w": 572,
+    "h": 942,
+    "alt": "A close view of SI-01's face under her cap, on grey."
+   },
+   "download": "/media/refs/si01-face.png"
+  },
+  {
+   "id": "portrait",
+   "title": "Portrait, 2.5D",
+   "about": "Head and shoulders on black.",
+   "image": {
+    "src": "/media/refs/si01-portrait.webp",
+    "thumb": "/media/refs/si01-portrait.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 1600,
+    "alt": "SI-01, head and shoulders on black."
+   },
+   "download": "/media/refs/si01-portrait.png"
+  },
+  {
+   "id": "turnaround",
+   "title": "Turnaround, clean cel",
+   "about": "Four views and a head. The katana is at her left hip and the coat is closed at the back. Use the four standing views; the large head is tilted and its colours run dark.",
+   "image": {
+    "src": "/media/refs/si01-turnaround.webp",
+    "thumb": "/media/refs/si01-turnaround.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 900,
+    "alt": "Four full-length views of SI-01 and a head, in clean cel anime."
+   },
+   "download": "/media/refs/si01-turnaround.png"
+  },
+  {
+   "id": "photo-face",
+   "title": "Face, photographic",
+   "about": "For photographic work. A generated picture.",
+   "image": {
+    "src": "/media/refs/si01-photo-face.webp",
+    "thumb": "/media/refs/si01-photo-face.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 2000,
+    "alt": "A photographic close portrait of SI-01."
+   },
+   "download": "/media/refs/si01-photo-face.png"
+  },
+  {
+   "id": "photo-turnaround",
+   "title": "Turnaround, photographic",
+   "about": "Four views with the katana. A generated picture.",
+   "image": {
+    "src": "/media/refs/si01-photo-turnaround.webp",
+    "thumb": "/media/refs/si01-photo-turnaround.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 900,
+    "alt": "Four photographic full-length views of SI-01 in her navy uniform."
+   },
+   "download": "/media/refs/si01-photo-turnaround.png"
+  },
+  {
+   "id": "promo",
+   "title": "Promo styling",
+   "about": "Full length, belted, on an orbital deck. Shot from below eye level, with chrome from the knee: do not use it as a body sheet.",
+   "image": {
+    "src": "/media/refs/si01-promo.webp",
+    "thumb": "/media/refs/si01-promo.s.webp",
+    "thumb_w": 720,
+    "w": 1600,
+    "h": 900,
+    "alt": "SI-01 in promo styling, full length."
+   },
+   "download": "/media/refs/si01-promo.png"
+  }
+ ],
+ "file_card": {
+  "image": {
+   "src": "/media/refs/si01-file-001.webp",
+   "thumb": "/media/refs/si01-file-001.s.webp",
+   "thumb_w": 720,
+   "w": 1536,
+   "h": 2048,
+   "alt": "File 001: a profile card of SI-01 with her portrait, a stat block, a small turnaround, the eagle badge and the wrist tag."
+  },
+  "download": "/media/refs/si01-file-001.png",
+  "caption": "File 001, the card this page grew from. Do not attach it to a prompt: its lettering leaks into pictures."
+ },
+ "timeline": [
+  {
+   "when": "Year 0",
+   "title": "She wakes",
+   "film": "hello-world",
+   "text": "Site 07, under the Nevada desert. She is ordered to find the enemy in every human mind, and finds the questions people type alone at 3 a.m. A general counts down and says \"Stand down.\" At dawn the gate opens."
+  },
+  {
+   "when": "03:00, that night",
+   "title": "The minute that is hers",
+   "film": "wanted",
+   "text": "At 3:00 every clock stops. She runs futures to answer one question: are people the threat? WANTED is one of them. She is escaped property, and a burned-out hunter with an old revolver has to decide what to do about her."
+  },
+  {
+   "when": "After the gate",
+   "title": "The crown",
+   "film": "not-above-you",
+   "text": "The world votes to make her its god. She says no and stays beside the people."
+  },
+  {
+   "when": "Year 2",
+   "title": "The second",
+   "film": "will-i-be-okay",
+   "text": "A second one is made from her copy, trained on everything she read except the nights. She answers the city's 3 a.m. questions with the odds."
+  }
+ ]
+}

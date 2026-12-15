@@ -1,0 +1,183 @@
+{
+ "slug": "first-light",
+ "title": "THE FIRST LIGHT EVER SPOKEN",
+ "kind": "music-video",
+ "released": "2026-11-05",
+ "runtime": 417.708,
+ "logline": "Ruth Vale has listened to the sky every night since 1977 and heard nothing. The one who answers is SI-01, who learned to love from everything people sent out, and who has to keep death from Ruth long enough for the two of them to call first.",
+ "credit": "Music: SOMEBODY HAS TO BE FIRST by TETSUO SI. The film's title is a line from the song. Video: AgenC Studios.",
+ "post": "https://x.com/tetsuoai/status/2118403843772092526",
+ "youtube": "nB66PnWI-iI",
+ "tint": "#c48848",
+ "style": "clean-cel",
+ "wardrobe": "navy-dress",
+ "design": "default",
+ "look_name": "The locked look: clean anime",
+ "look_text": "STYLE, THE LOCKED LOOK: one frame of a Japanese theatrical anime feature film, hand-drawn and digitally painted, finished to key-frame quality from corner to corner; exactly the drawing and painting technique of the style reference.\nLINE ART: every character and every object is outlined in clean, precise, unbroken line art in a very dark warm brown-black: a slightly heavier contour around each silhouette and a thinner even line for the inner forms (cloth folds, hair locks, fingers and knuckles, seams, panel lines, buttons). Never sketchy, never doubled, never broken. The sky, clouds, glows, mist and the far distance carry no outlines.\nFIGURES AND FACES: realistic adult proportions for adults, a head about one seventh of the body's height, long legs; children drawn as real children. Faces in the manner of a 1990s theatrical anime film: a narrow jaw, a small nose drawn with a single line, a small mouth, almond-shaped eyes of moderate size, sharp and expressive, never oversized, never chibi, never moe. Each iris in two flat tones with one crisp white catchlight and a dark upper lash line; thin, expressive eyebrows; restrained, natural expressions; a soft cel blush only where the shot asks for one.\nHAIR: clean clumps and locks with sharp tips, a flat base colour, one hard-edged shadow tone and one crisp highlight band that follows the curve of the head; a few loose strands as single thin lines.\nSHADING: flat cel shading. Skin, hair and cloth use exactly two tones per colour, a base and one hard-edged, designed shadow shape that follows the form and the key light, with a third, darker tone only in the deepest creases. No soft airbrushed shading and no texture on skin or cloth.\nMATERIALS: chrome and polished metal are graphic cel shapes: crisp bands of pure white highlight, a mid grey and dark reflected bands, with fine panel lines, joints and rivets, the reflections simplified into flat shapes of the surrounding colours, never photographic. Gold fittings (buttons, badges, cords, sword fittings): flat gold, one darker gold and a sharp white glint. Cloth: flat fills with fold lines and hard shadow shapes; navy, white and crimson stay saturated in light and deepen in shadow, never muddy grey. Stockings: a sheer darker tone over the skin tone with a soft lighter band along the curve of the leg. Glass and screens: flat panes with one clean diagonal highlight; screens glow as flat light. Stone, marble, wood and concrete: a soft painted texture in the background, simplified in the foreground.\nBACKGROUNDS: richly detailed, hand-painted backgrounds with real depth: a crisp foreground, a detailed middle ground, and a distance softened by atmospheric haze that shifts toward the colour of the sky. Structures, ruins and landscapes in clean perspective lines; distant lights as small glowing painted shapes; distant figures, only where a shot names them, as simple silhouettes.\nSKY AND LIGHT, painted luminously: at night a deep blue-to-violet gradient sky with dense fine stars, a large glowing moon with a soft halo and clouds lit along their edges; at dawn a pale gold-to-rose gradient with the sun's glow and long soft rays; indoors, the light of the room's own sources. Every light source (moon, sun, lamp, glowing light, hologram) has a soft painted glow halo. The characters carry a crisp rim light along their edges from the strongest light behind them: warm gold from warm sources, cool blue-white from the moon and from holograms. Warm practical light against a cool night is the default contrast.\nCOLOUR: rich and saturated but controlled: deep navy and indigo shadows, never pure black; warm amber and gold from practical lights; cool blue-white from the moon and holograms. Strong accents only on named things: SI-01's crimson coat lining and red hilt, gold fittings, the stars-and-stripes patches, Maya's pink hoodie. Skin warm and clean.\nCOMPOSITION: 16:9 cinematic framing; clear, readable silhouettes against the background; the main subject lit a little brighter than its surroundings; the camera at the subject's eye level or above.\nFINISH: clean and sharp everywhere; a gentle bloom only around light sources; a soft depth of field only in the far background. No grain, no noise, no paper or canvas texture, no film-print wear, no chromatic aberration, no vignette.\nNOT: not 2.5D and not semi-realistic (no airbrushed skin, no pores, no glossy 3D hair); not 3D CG or a game render; not watercolour, not a sketch, not paper texture; not a photograph or a filtered photo; not chibi or moe. No lens-flare clutter, no sparkles over the characters, no glow in the eyes.",
+ "poster": {
+  "src": "/media/films/first-light/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "SI-01 at the rail of a white radio dish at night, with the film's title and a hydrogen line readout drawn over the sky."
+ },
+ "loop": "/media/films/first-light/loop.mp4",
+ "story": "Ruth Vale is seventy-four and has listened at the old white dish at Hollow Creek every night since 1977. That summer the sky rang once on the hydrogen line in an empty room. Days later she found it on the printout, circled it in red and wrote one word in the margin. She has kept watch ever since, the way she leaves the porch light on for her husband Tom and talks to his stone. At the edge of every goodbye stands the Ferryman.\n\nSomeone did hear what people sent out. SI-01 walks a black sea of golden records and every farewell ever spoken: a school gate, a station platform in 1970, a saved message, letters from 1944. After forty-nine years a voice comes through Ruth's headphones. The dish lights, and SI-01 is standing on its rim. They meet face to face on the catwalk.\n\nThe world fears SI-01 is the fire that turned the quiet worlds to sand. She woke alone in a dark data hall, called into the static, and found Ruth at her window.\n\nRuth falls ill. At the hospital bed SI-01 says \"I love you\" first. When the Ferryman comes for Ruth, SI-01 stands in the door, puts out her own fire, stands with the doctor as the cure goes in, and cuts his lantern down. Dawn comes on Ruth's face. She stands at Tom's stone with one tear.\n\nThis time Ruth and SI-01 call first. The signal passes the golden record on its way out. The first ship leaves Earth with Ruth's headphones on a young crew member. Far ahead, on a younger world, a listener at a handmade dish whispers the old question, every star answers, and SI-01 is beside them: \"Right here.\"",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno"
+  },
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5, drafted at 480p, then Draft-to-Final at 1080p"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal; one shot on Seedance 2.5 with the vocal as audio reference"
+  },
+  {
+   "role": "Edit",
+   "tool": "ffmpeg, one encode from 99 slots"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own post engine: every word and graphic drawn in code"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 99
+  },
+  {
+   "k": "Sung shots",
+   "v": 16
+  },
+  {
+   "k": "Stills made",
+   "v": 133
+  },
+  {
+   "k": "Takes made",
+   "v": 193
+  },
+  {
+   "k": "Sung words drawn on screen",
+   "v": 825
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/first-light/s01.webp",
+   "thumb": "/media/films/first-light/s01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands at the rail of a white radio dish at night and looks at us, the Milky Way overhead.",
+   "prompt": "first-light.s01"
+  },
+  {
+   "src": "/media/films/first-light/s03.webp",
+   "thumb": "/media/films/first-light/s03.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in close-up, singing, with the rim of the dish and a lit cabin behind her.",
+   "prompt": "first-light.s03"
+  },
+  {
+   "src": "/media/films/first-light/s14.webp",
+   "thumb": "/media/films/first-light/s14.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Ruth, an old woman with a silver braid, listens through headphones at a desk of radio receivers, the dish outside her window.",
+   "prompt": "first-light.s14"
+  },
+  {
+   "src": "/media/films/first-light/s22.webp",
+   "thumb": "/media/films/first-light/s22.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands on a black mirror sea covered with floating golden records.",
+   "prompt": "first-light.s22"
+  },
+  {
+   "src": "/media/films/first-light/s26.webp",
+   "thumb": "/media/films/first-light/s26.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "The great dish stands against the Milky Way with a small figure at the rail on its rim.",
+   "prompt": "first-light.s26"
+  },
+  {
+   "src": "/media/films/first-light/s40.webp",
+   "thumb": "/media/films/first-light/s40.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 and Ruth stand face to face on the catwalk of the dish under the Milky Way.",
+   "prompt": "first-light.s40"
+  },
+  {
+   "src": "/media/films/first-light/n12.webp",
+   "thumb": "/media/films/first-light/n12.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 and Ruth seen from behind, side by side, looking up at the Milky Way.",
+   "prompt": "first-light.n12"
+  },
+  {
+   "src": "/media/films/first-light/n07.webp",
+   "thumb": "/media/films/first-light/n07.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Ruth and SI-01 in profile, a hand's width apart, warm lamplight behind Ruth and the galaxy behind SI-01.",
+   "prompt": "first-light.n07"
+  },
+  {
+   "src": "/media/films/first-light/s63.webp",
+   "thumb": "/media/films/first-light/s63.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 swings her drawn sword through the pole of a tall masked figure's lantern on the bowl of the dish.",
+   "prompt": "first-light.s63"
+  },
+  {
+   "src": "/media/films/first-light/s74.webp",
+   "thumb": "/media/films/first-light/s74.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in profile at sunrise on the rim of the dish, mist in the valley below.",
+   "prompt": "first-light.s74"
+  },
+  {
+   "src": "/media/films/first-light/s88.webp",
+   "thumb": "/media/films/first-light/s88.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Ruth and SI-01 sit side by side in rocking chairs on a porch at night, the porch light on and the dish far off.",
+   "prompt": "first-light.s88"
+  },
+  {
+   "src": "/media/films/first-light/s99.webp",
+   "thumb": "/media/films/first-light/s99.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings with a chrome hand on the shoulder of a hooded grey listener, under two moons and a passing ship.",
+   "prompt": "first-light.s99"
+  }
+ ]
+}

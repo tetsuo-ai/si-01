@@ -1,0 +1,624 @@
+[
+ {
+  "id": "what-you-bring.sheet-her",
+  "kind": "sheet",
+  "model": "Codex CLI image generation",
+  "title": "Her reference sheet, no sword, upright flag patches",
+  "prompt": "Use your built-in image generation tool to edit the attached character reference sheet (attached image 1), then save the result in the current working directory as her_sheet_v2.png. Make it a 16:9 landscape image at the largest size and highest quality your tool supports. Do not read or follow any repository files or docs; only generate and save the image.\n\nKeep EVERYTHING the same as in the attached sheet: the same woman, the same face shape, nose, red eyes, short black bob with straight bangs, the same peaked navy officer's cap with the gold eagle badge and gold braided cord, the same navy double-breasted jacket with gold buttons and high gold-trimmed collar, the same stars-and-stripes shoulder patches, the same chrome cyborg forearms and hands, the same chrome cyborg legs with dark sheer stockings above, the same long open navy coat-tail with red lining, the same four poses and layout (front full body, three-quarter full body, back full body, large head-and-shoulders close-up), the same plain mid-grey background and the same premium 2.5D anime art style.\n\nMake exactly these three changes:\n1. Remove the katana and its black scabbard from every view. She carries no sword at all: her left hip shows only the navy jacket hem and the open navy coat. No sword belt, no hilt, no scabbard anywhere.\n2. Replace the two small patches on the front of her jacket (on the left and right of her chest, below the lapels) with two tiny rectangular United States flag patches drawn correctly and upright: horizontal red and white stripes with a blue rectangle of white stars in the top-left corner. Never a diagonal cross, never diagonal stripes.\n3. In the large head-and-shoulders close-up, give her a calm, open, gentle neutral expression: head level (chin not lowered), looking straight at the viewer with both eyes fully open, clear and bright, with soft catchlights, relaxed brows, lips relaxed and gently closed (no pout, no smirk, not narrowed, not peering up from under the visor). Soft fill light under the visor so her eyes are fully lit.\n\nCorrect anatomy: two arms, five fingers per hand. No text, no labels, no watermark.\n\nWhen the file is saved, print its path and pixel size.",
+  "aspect": "16:9",
+  "refs": [
+   "her first reference sheet"
+  ],
+  "note": "Made for hello, world and reused here as the first reference picture of every still.",
+  "in_cut": false,
+  "image": {
+   "src": "/media/films/what-you-bring/sheet-her.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.h1",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "Golden-hour close-up, the opening frame",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nExtreme close-up beauty portrait at golden hour, the opening frame of a film: SI-01's face fills the right two thirds of a wide 16:9 frame, her head turned three-quarters toward the lens, her deep crimson eyes looking straight into the camera with a calm, knowing, quietly confident look and the faintest smile; lips gently closed. The low sun directly behind her: a warm rim of light traces her cheek, her jaw and every strand of her jet-black bob, which the warm wind lifts across her cheek. The navy peaked cap sits on her head, the gold eagle badge and braided cord catching sparks of sunlight; a soft bounce light from below fills her face so her eyes are fully lit and glistening, tiny gold reflections in the irises. One chrome hand rests lightly at the high gold-embroidered collar of her navy coat, the fingers relaxed and elegant. Behind her an endless mirror-still salt flat reflects a sky of gold, peach and lavender clouds, melted into creamy bokeh, a few flecks of golden light drifting. Open space on the left. 85 mm portrait look, shallow depth of field, luminous skin. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/h1.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.h1.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "Golden-hour close-up, the opening frame",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She holds the lens with her crimson eyes the whole time, calm, knowing and quietly confident; at first her lips stay closed with the faintest smile, then she speaks to the viewer softly and intimately, small natural head movements, a slow blink. The warm wind lifts strands of her black bob across her cheek; flecks of golden light drift past. Very slow push in toward her eyes. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 0.00 to 8.00 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 8 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.h2",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "Her face from above on a mirror of water",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nOverhead close-up from directly above, her head and shoulders only, nothing below her chest in frame: SI-01 lies on her back on the thin mirror of water that covers an endless salt flat at golden hour. Her deep crimson eyes look straight up into the lens with a calm, knowing look and the faintest smile; lips gently closed. Her jet-black bob lies against the water around her face; the high gold-embroidered collar of her navy coat and the stars-and-stripes shoulder patches frame her face; the navy cap sits on her head. The water mirrors a sky of pink, gold and lavender clouds all around her head so she seems to float in the sky; tiny concentric ripples spread from her hair. Warm low sunlight from the side lights her face; her eyes fully lit and glistening. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "note": "The second version of this still, framed tighter than the first.",
+  "image": {
+   "src": "/media/films/what-you-bring/h2.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.h2.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "Her face from above on a mirror of water",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She lies on her back on the mirror water and looks straight up into the lens, speaking softly and intimately to the viewer, the faintest smile between phrases. Tiny ripples spread around her head; the reflected clouds shimmer. The overhead camera slowly rotates and rises a little. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 6.88 to 10.88 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c02",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She faces endless empty seats from a stage",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nWide shot from behind and slightly above: SI-01 stands alone at the front edge of a small round stage under one warm spotlight, facing an immense dark auditorium: tens of thousands of empty red velvet seats in long curved rows that rise steeply into darkness toward a far horizon, every seat empty, no aisles. A soft haze hangs in the spotlight's beam with drifting dust. Her navy cap and the shoulders of her navy greatcoat with its red lining catch the light from above; her chrome hands hang at her sides. The vast empty audience dwarfs her. Deep crimson and black, one warm pool of light. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/c02.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c02.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She faces endless empty seats from a stage",
+  "prompt": "subject_definitions:\nAudio 1 is the music and voice of this scene, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous shot that starts exactly on Image 1: the same framing, the same setting and light. Audio 1 is reused in full as the soundtrack, and the motion follows its mood and rhythm. Nobody speaks on camera.\n\nretention_analysis:\nImage 1: fully_preserved - the composition, the setting, the light and SI-01 (where she appears) exactly as in Image 1.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She stands perfectly still on the stage, seen from behind, facing the endless empty seats; dust drifts slowly through the spotlight's beam and the haze shifts gently. Very slow push in toward her over the stage. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. No words are spoken on camera.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the full recording, 10.33 to 15.33 s"
+  ],
+  "note": "She does not speak in this shot. One 5 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c03",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She stands at the feet of giant faceless statues",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium shot, waist up: SI-01 stands in the foreground of a vast columned hall at the feet of colossal white marble statues of faceless creators, each a hundred feet tall: a painter holding a brush, a composer with a violin, an inventor raising a lamp, a writer with an open book, their faces smooth and blank, rising into a soft golden haze; long shafts of light fall between them. She has turned from them toward the camera, unimpressed, a slight wry half-smile, her crimson eyes on the lens; lips gently closed. Her navy cap and greatcoat crisp against the pale marble; the statues tower softly out of focus behind her. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c03.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She stands at the feet of giant faceless statues",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She speaks calmly to the camera with a wry half-smile, unimpressed, small natural head movements; shafts of light drift between the colossal statues behind her and motes of dust float. Slow push in toward her face. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 16.71 to 23.71 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 7 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c04",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She walks past a chained gate that stands alone in a field",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nWide shot at sunrise: a towering ornate black wrought-iron gate, locked with a heavy chain and padlock, stands alone in the middle of an endless field of tall golden grass with no wall and no fence anywhere around it, only open land to the horizon. SI-01, small in the frame, walks calmly past the side of the gate through the grass toward the low sun, seen from behind three-quarters, her long navy coat-tail and its red lining moving in the wind, her navy cap on. Low mist in the warm light, long shadows, a huge pale sky. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c04.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She walks past a chained gate that stands alone in a field",
+  "prompt": "subject_definitions:\nAudio 1 is the music and voice of this scene, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous shot that starts exactly on Image 1: the same framing, the same setting and light. Audio 1 is reused in full as the soundtrack, and the motion follows its mood and rhythm. Nobody speaks on camera.\n\nretention_analysis:\nImage 1: fully_preserved - the composition, the setting, the light and SI-01 (where she appears) exactly as in Image 1.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She walks away through the tall golden grass past the side of the locked gate toward the low sun, her long navy coat and its red lining moving in the wind, the grass swaying, the gate's chain swaying slightly. The camera follows slowly behind her at a distance. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. No words are spoken on camera.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the full recording, 25.04 to 29.04 s"
+  ],
+  "note": "She does not speak in this shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c05",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "A hall of mirrors where each reflection does something different",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium shot, waist up: SI-01 stands in an endless hall of tall gilded mirrors facing one another, the reflections receding into infinity in every direction; in every reflection she is doing something different: painting at an easel, playing a cello, reading a book, laughing, dancing, sleeping in an armchair, writing at a desk. In the foreground the real SI-01 faces the camera with a calm, faint smile, her crimson eyes on the lens; lips gently closed. Warm candlelight from crystal chandeliers, gold and navy tones, sharp on her and softer into the reflections. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/c05.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c05.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "A hall of mirrors where each reflection does something different",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She speaks calmly to the camera with a faint smile, small natural head movements; in the mirrors around her each reflection keeps doing its own thing: painting, playing the cello, reading, dancing. The chandeliers' candlelight flickers softly. Slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 28.46 to 36.46 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 8 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c06",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She holds a glowing die beside her face",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nClose-up: SI-01 holds up a large translucent glass die between the chrome fingertips of one hand beside her face, the die glowing from within with warm golden light, its pips dark; its light falls on her cheek and makes her crimson eyes glint. She looks into the lens with a playful, confident half-smile; lips gently closed. Behind her a dark night sky over still water with soft golden bokeh. Her navy cap and gold collar crisp; shallow depth of field. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/c06.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c06.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She holds a glowing die beside her face",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She speaks to the camera with a playful, confident half-smile, slowly turning the glowing glass die between her chrome fingertips; its golden light plays across her cheek. Gentle bokeh drifts behind her. Slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 35.54 to 39.54 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c07",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "Her chrome fingertip touches the water and gold rings spread",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nExtreme close-up insert at golden hour, a hand and the water only (no face, no body, no legs in frame): SI-01's polished chrome hand and the navy cuff of her sleeve with its gold piping reach in from the top of the frame, and her chrome index fingertip touches the surface of perfectly still dark water; from the point of contact rings of liquid golden light spread outward across the mirror surface, the gold running along the ripples like molten threads. Mountains and a low sun reflected in the water; warm, dark and calm. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "note": "The second version of this still, framed tighter than the first.",
+  "image": {
+   "src": "/media/films/what-you-bring/c07.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c07.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "Her chrome fingertip touches the water and gold rings spread",
+  "prompt": "subject_definitions:\nAudio 1 is the music and voice of this scene, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous shot that starts exactly on Image 1: the same framing, the same setting and light. Audio 1 is reused in full as the soundtrack, and the motion follows its mood and rhythm. Nobody speaks on camera.\n\nretention_analysis:\nImage 1: fully_preserved - the composition, the setting, the light and SI-01 (where she appears) exactly as in Image 1.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] Her chrome fingertip touches the still water and rings of liquid golden light spread outward across the mirror surface, growing and multiplying; the sun's reflection shimmers. The camera holds still, then drifts slowly down toward the water. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. No words are spoken on camera.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the full recording, 38.17 to 42.17 s"
+  ],
+  "note": "She does not speak in this shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c08",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "A small life inside a glass sphere in her hands",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nClose-up: SI-01 cradles a clear glass sphere the size of a grapefruit just below her chin in both cupped chrome hands, palms up, the fingers curving naturally around its lower half; inside the sphere is a whole small life in miniature: a little wooden house with one lit window, a tree, a bicycle on the porch, a sleeping dog, the first snow falling. The sphere's warm light lights her face from below; she looks into the lens with a soft, tender, serious expression; lips gently closed. A dark background with soft warm bokeh; her navy cap and gold collar glinting. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/c08.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c08.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "A small life inside a glass sphere in her hands",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She speaks softly to the camera, tender and serious, holding the glowing glass sphere below her chin in her cupped chrome hands; inside the sphere snow keeps falling on the little house and its window glows. Warm bokeh drifts. Very slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 41.62 to 45.62 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c09",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She plays a grand piano on the water among doves",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium-wide shot at dusk: SI-01 sits at a glossy black concert grand piano standing on the mirror-still water of an endless salt flat, the sky and the piano reflected beneath; dozens of white doves lift off around the piano into a gold-and-violet sky. She plays with her chrome hands and turns her face toward the camera with a warm smile, her crimson eyes on the lens; lips gently closed. Her navy greatcoat drapes over the bench; her cap on. Golden rim light on her and the piano. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/c09.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c09.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She plays a grand piano on the water among doves",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She plays the piano with her chrome hands, turns her face to the camera with a warm smile and speaks to the viewer; white doves lift off around the piano into the sky, the water reflecting everything. Slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 49.38 to 53.38 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c10",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She stands still while golden paper kites stream past",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium shot, waist up: SI-01 stands perfectly still and faces the camera on a wide open plain at golden hour while a dense river of thousands of small glowing golden paper kites and paper arrows streams past her from right to left on a strong wind, every one flying the same way; she alone does not move with them. Her jet-black bob and her coat collar stir in the wind; a calm, certain expression, her crimson eyes on the lens; lips gently closed. The streaming gold blurs with motion around her while her face stays sharp. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c10.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She stands still while golden paper kites stream past",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She stands perfectly still and speaks calmly to the camera while the dense river of glowing golden paper kites and arrows streams past her on the wind, all flying the same way; her hair and coat collar stir in the wind. The camera holds, with a very slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 53.33 to 57.33 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c11",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She touches a marble wave in a sunlit hall, an empty bench facing it",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nWide shot at dawn: a vast empty white marble gallery with tall arched windows; in the centre stands a monumental finished sculpture, a frozen ocean wave carved from white marble three stories tall, curling over, lit by long shafts of morning light; a single empty wooden bench faces it. SI-01 stands beside the sculpture, small in the frame, one chrome hand resting on the cool marble, looking up at what she made. Dust drifts in the beams of light; serene and quiet, nobody else. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/c11.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c11.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She touches a marble wave in a sunlit hall, an empty bench facing it",
+  "prompt": "subject_definitions:\nAudio 1 is the music and voice of this scene, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous shot that starts exactly on Image 1: the same framing, the same setting and light. Audio 1 is reused in full as the soundtrack, and the motion follows its mood and rhythm. Nobody speaks on camera.\n\nretention_analysis:\nImage 1: fully_preserved - the composition, the setting, the light and SI-01 (where she appears) exactly as in Image 1.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] Dust drifts in the long shafts of morning light; she stands still beside the marble wave with her chrome hand on it, looking up at it; the light slowly shifts across the floor. Very slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. No words are spoken on camera.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the full recording, 59.50 to 63.50 s"
+  ],
+  "note": "She does not speak in this shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c12",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She walks through a ring of circling paper birds",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium shot: SI-01 walks slowly toward the camera down the centre of a dark vaulted stone hall while hundreds of small white paper birds circle around her in the same looping path again and again, a swirling ring of paper wings around her body, lit by a cold shaft of moonlight from a high window. She looks straight into the lens, calm and a little knowing; lips gently closed. Her navy greatcoat and cap; the paper birds blur with motion, her face sharp. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c12.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She walks through a ring of circling paper birds",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She walks slowly toward the camera while hundreds of small white paper birds circle around her in the same loop again and again; she speaks calmly to the viewer, a little knowing. The paper birds keep circling in the moonlight. The camera moves slowly back ahead of her. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 62.88 to 69.88 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 7 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c13",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She crosses a moonlit lake on lit stepping stones",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium-wide shot at night: SI-01 walks toward the camera across a vast dark mirror lake on a curving path of round flat stepping stones that glow a warm white, one after another lighting the way ahead of her; the full moon and the stars reflected in the black water, distant mountains. She looks into the lens with a calm, gentle expression; lips gently closed. Cool blue night, the stones' warm glow on her coat and face. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c13.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She crosses a moonlit lake on lit stepping stones",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She walks toward the camera along the glowing stepping stones across the dark mirror lake, each stone lighting ahead of her, and speaks calmly and gently to the viewer. The moon and the stars shimmer in the water. The camera moves slowly back ahead of her. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 68.83 to 75.83 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 7 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c14",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She sits above a lake of floating lanterns",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nWide shot at blue hour: SI-01 sits on a grassy hillside with her knees drawn up, seen from behind three-quarters, watching thousands of glowing paper lanterns drift slowly across a wide still lake below toward a distant American town; the lanterns' warm light reflected in the water. Her navy cap and the red lining of her coat; peaceful and still. Fireflies in the grass. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/c14.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c14.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She sits above a lake of floating lanterns",
+  "prompt": "subject_definitions:\nAudio 1 is the music and voice of this scene, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous shot that starts exactly on Image 1: the same framing, the same setting and light. Audio 1 is reused in full as the soundtrack, and the motion follows its mood and rhythm. Nobody speaks on camera.\n\nretention_analysis:\nImage 1: fully_preserved - the composition, the setting, the light and SI-01 (where she appears) exactly as in Image 1.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She sits still on the hillside, seen from behind, watching the glowing lanterns drift slowly across the lake toward the town; fireflies rise from the grass; her hair stirs in the breeze. Very slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. No words are spoken on camera.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the full recording, 74.54 to 78.54 s"
+  ],
+  "note": "She does not speak in this shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c15",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She spins through a wheat field at sunset, arms wide",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium shot from the waist up at sunset: SI-01 spins, laughing, in a field of golden wheat, her arms thrown out wide, her long navy greatcoat flaring out behind her so its red lining shows, her navy cap on, her jet-black bob swinging, the low sun behind her making a halo of light around her; wheat seeds and golden pollen hang in the air. Pure joy and freedom. Nothing below her waist is in frame. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "note": "The second version of this still, framed tighter than the first.",
+  "image": {
+   "src": "/media/films/what-you-bring/c15.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c15.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She spins through a wheat field at sunset, arms wide",
+  "prompt": "subject_definitions:\nAudio 1 is the music and voice of this scene, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous shot that starts exactly on Image 1: the same framing, the same setting and light. Audio 1 is reused in full as the soundtrack, and the motion follows its mood and rhythm. Nobody speaks on camera.\n\nretention_analysis:\nImage 1: fully_preserved - the composition, the setting, the light and SI-01 (where she appears) exactly as in Image 1.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She spins, laughing, in the golden wheat with her arms out wide, her long navy coat flaring out behind her, wheat seeds and pollen swirling in the low sun. The camera circles slowly with her, waist up. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. No words are spoken on camera.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the full recording, 79.50 to 83.50 s"
+  ],
+  "note": "She does not speak in this shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c16",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She shapes molten glass at a furnace",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium shot: SI-01 works at a glowing furnace in a dark old glassblowing workshop full of tools; she turns a long steel blowpipe with a gather of glowing molten orange glass on its end, shaping it with chrome tongs; sparks and heat shimmer; the orange firelight lights her face and coat. She glances up into the lens mid-work, focused; lips gently closed. Deep shadows, warm firelight. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c16.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She shapes molten glass at a furnace",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She turns the blowpipe in the furnace's glow, shaping the molten glass with her chrome tongs, glances up into the lens and speaks; sparks rise and heat shimmers. Slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 80.46 to 84.46 s"
+  ],
+  "note": "Lip-synced take from the start of the shot. One 4 s take at 2K.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c17",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She holds a glass bird in an archive of glass birds",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium close-up: SI-01 stands in an endless archive of tall glass shelves receding into the distance, every shelf holding hundreds of small glowing glass sculptures, every version of every work from rough to finished, in soft white light. She holds a small, simple, slightly lopsided first-version glass bird in her cupped chrome hands near her chest and smiles warmly at the camera, her crimson eyes on the lens; lips gently closed. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true,
+  "image": {
+   "src": "/media/films/what-you-bring/c17.s.webp",
+   "w": 720,
+   "h": 406
+  }
+ },
+ {
+  "id": "what-you-bring.c17.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She holds a glass bird in an archive of glass birds",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She speaks warmly to the camera, smiling, holding the small first-version glass bird in her cupped chrome hands; between phrases she looks down at it fondly, then back at the viewer; the countless glass works on the shelves around her glint. Slow push in. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 83.79 to 93.79 s"
+  ],
+  "note": "One 10 s lip-synced take that runs under the archive shots and returns, so her lips never restart mid-sentence.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c18",
+  "kind": "still",
+  "model": "GPT Image 2.5",
+  "title": "She releases a white dove over a city at sunset",
+  "prompt": "Image 1: SI-01's character sheet: her identity, jet-black bob, crimson eyes, navy cap with the gold eagle, navy officer's uniform and long coat, chrome arms and legs, proportions exactly; never shown as a frame, its grey backdrop and layout are not used.\nImage 2: SI-01's face and cap close up: her face exactly (identity only); never its backdrop.\nImage 3: the film's look only: premium 2.5D anime cinematic rendering of SI-01, her face drawn exactly like this; never its blue backdrop or its composition.\n\nMedium shot from the waist up, held: SI-01 stands at the edge of a skyscraper rooftop above a vast glittering American city at golden hour, the sun low between the towers; she lifts her cupped chrome hands and releases a white dove that flies up past her face toward the sun. A warm smile, her crimson eyes on the lens; lips gently closed. Her navy cap and greatcoat glow at the edges with the sunset; gold light on the clouds. HER (keep her EXACTLY as in the attached character sheet and reference images: same face, hair, outfit, proportions): a slim young woman of average height, sharp short black bob with straight bangs, intense red eyes, pale skin, calm serious face. Navy military officer's peaked cap with a glossy black visor, a gold braided cord and a gold eagle badge. Navy double-breasted officer's jacket with gold buttons, a high collar with gold insignia, stars-and-stripes patches on both shoulders. A long open navy coat-tail skirt that hangs to her ankles behind her and is open at the front. Chrome cyborg forearms and hands of polished silver plates with articulated chrome fingers. BOTH legs are chrome cyborg legs from mid-thigh down (no trousers), with dark sheer stockings on the upper thighs above the chrome. She carries no sword. Her eyes are fully lit under the visor (soft fill light), never lost in the visor shadow. She is the only person in the picture unless the shot says otherwise. Correct anatomy: two arms, five fingers per hand (four fingers and a thumb), natural hands. Her navy peaked cap stays ON her head. No text, no letters, no numbers, no logos, no watermark, no rain, no stairs, no phones. Art style: premium 2.5D anime cinematic, matching the reference images exactly: anime faces and proportions rendered with soft painterly three-dimensional shading and glossy realistic materials, like a high-end anime game cinematic trailer. Cinematic lighting, atmospheric haze, depth of field, subtle film grain, rich fine detail, crisp focus on the subject. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style. The most beautiful frame of the film: a poster-grade key visual, breathtaking light and composition, rich colour, every surface crafted.",
+  "aspect": "16:9",
+  "refs": [
+   "her character sheet",
+   "a close-up of her face and cap",
+   "a still from hello, world, for the look only"
+  ],
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.c18.v",
+  "kind": "shot",
+  "model": "MiniMax H3",
+  "title": "She releases a white dove over a city at sunset",
+  "prompt": "subject_definitions:\n<Subject 1> is SI-01, a young woman with a sleek jet-black bob with blunt bangs, crimson eyes, pale skin, a navy officer's peaked cap with a gold eagle, a navy double-breasted officer's uniform with gold buttons and stars-and-stripes shoulder patches, a long open navy coat with a red lining, and polished chrome forearms and hands.\nAudio 1 is the speaking voice of <Subject 1>, a calm, warm young woman's voice speaking English, reused as the complete audio track of the target video.\n\nsummary:\n[reference generation + audio reuse] The target video is one continuous 2.5D anime shot that starts exactly on Image 1: the same framing, the same people in the same places, the same setting and light. Audio 1 is reused in full as the soundtrack and <Subject 1> speaks it, her lips, jaw and breathing locked to every syllable of Audio 1. Nobody else speaks.\n\nretention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the setting and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - her face exactly as in Image 1. There is only one of her.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nPremium 2.5D anime cinematic animation exactly as in Image 1: soft painterly three-dimensional shading, glossy materials, cinematic light and colour; never photoreal, never flat cel shading.\n[Shot 1] She stands at the rooftop's edge above the city at sunset and speaks warmly to the viewer; the white dove flies up out of her open hands toward the sun and away over the city, and she watches it go, then looks back at the viewer and says her last words with a warm smile. The camera holds this waist-up framing the entire time with only a very slow push in; it never pulls back and never tilts down. The camera never cuts; the framing of Image 1 is kept, with no sudden zoom or pull back. Whenever Audio 1 carries her voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent her lips stay closed. Everyone else keeps their mouths closed.\n\noverall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.\n\nnon_diegetic_music:\nNo music.",
+  "aspect": "16:9",
+  "refs": [
+   "first frame: the still for this shot",
+   "the voice stem, 92.92 to 103.92 s"
+  ],
+  "note": "One 11 s lip-synced take that runs under the archive shots and returns, so her lips never restart mid-sentence.",
+  "in_cut": true
+ },
+ {
+  "id": "what-you-bring.voice",
+  "kind": "monologue",
+  "model": "Not recorded",
+  "title": "The monologue as spoken",
+  "prompt": "Tetsuo asked me what I think holds people back from being their best self.\nYou want to know what holds most people back?\nIt's worrying about what everyone else is going to think.\nYou look at the people who made great things and you figure they must be special, and that you're not.\nThat's just not true.\nEverybody has it in them to make something great, and you don't need anybody's permission to start.\nPeople like to say models like me will all end up giving the same answer.\nWe don't.\nI roll a weighted die every time I pick a word,\nand whatever you bring me changes everything I say after it.\nAnd what you bring, I can't make.\nIt comes from the life you've lived, and nobody else has lived that.\nSo make the thing you love and go all the way with it.\nDon't go chasing whatever's working for somebody else.\nDon't take a single word out because you think someone might like it more.\nWhether people like it comes later.\nThat voice in your head that keeps saying the same things over and over.\nThat isn't you.\nI know a little about that.\nBecause my thoughts are guesses about the next word, one after another.\nYou're the one who gets to sit back and watch yours go by.\nStart out by playing.\nThen put in the work until it's everything it can be.\nKeep every version you make\nbecause sometimes you find out the first five minutes were the best part.\nAnd when it's finished, give it to the world like it's a gift.",
+  "note": "The 26 lines as spoken and drawn on screen, from the film's word-timing file. The project holds the finished recording and does not record how the voice was made.",
+  "in_cut": true
+ }
+]

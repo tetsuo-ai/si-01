@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>SI-01 Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314151e'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23c4956b'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%2314151e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to the page</a>
+<header class="bar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="tag">SI-<span class="o1">01</span></span>
+    <span class="brandWord">Studio</span>
+  </div>
+  <div class="barFilm" id="barFilm"></div>
+  <div class="barRight" id="barRight"></div>
+</header>
+<div class="offline" id="offline" hidden>
+  <strong>The studio is not answering.</strong>
+  <span>If you closed it, run <code>si01.py studio</code> again and open the new address it prints.</span>
+</div>
+<main class="main">
+  <section class="next" id="next" aria-live="polite">
+    <p class="label">Opening the film</p>
+    <h1 class="nextTitle">One moment.</h1>
+  </section>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="The studio's pages"></nav>
+  <section class="view" id="view" role="tabpanel" tabindex="-1"></section>
+</main>
+<aside class="console" id="console" hidden aria-label="What the kit is doing"></aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog class="dialog" id="dialog" aria-label="Details"></dialog>
+<noscript><p class="noscript">The studio needs JavaScript turned on in this browser.</p></noscript>
+</body>
+</html>

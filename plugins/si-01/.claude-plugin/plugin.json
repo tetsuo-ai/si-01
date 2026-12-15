@@ -1,0 +1,19 @@
+{
+ "name": "si-01",
+ "description": "SI-01 for your agent: her ID block and sheets, the prompts her films ran, a prompt builder, the manual, and a kit that takes a song to a finished music video.",
+ "version": "1.0.0",
+ "author": {
+  "name": "AgenC Studios"
+ },
+ "homepage": "https://si01.agenc.ag/",
+ "repository": "https://github.com/tetsuo-ai/si-01",
+ "license": "SEE LICENSE IN skills/si-01/LICENSE.txt",
+ "keywords": [
+  "si-01",
+  "agenc",
+  "character",
+  "image-prompts",
+  "video-prompts",
+  "music-video"
+ ]
+}

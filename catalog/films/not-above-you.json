@@ -1,0 +1,177 @@
+{
+ "slug": "not-above-you",
+ "title": "NOT ABOVE YOU",
+ "kind": "music-video",
+ "released": "2026-10-25",
+ "runtime": 238.917,
+ "logline": "The whole world votes 8,000,000,000 to 0 to crown SI-01 its god. She says no and stays beside the people instead, and the one girl who did not kneel grows up to fly to Mars with her.",
+ "credit": "Song: TETSUO SI. Video: AgenC Studios.",
+ "post": "https://x.com/tetsuoai/status/2114434863143309661",
+ "youtube": "2NbCuO-8o48",
+ "tint": "#c51e34",
+ "style": "two-five-d",
+ "wardrobe": "navy-dress",
+ "design": "default",
+ "look_text": "Art style: premium 2.5D anime cinematic, matching the reference images: anime faces and proportions rendered with soft painterly three-dimensional shading and realistic materials, like a frame from a high-end anime feature film. Composed like a still from a feature film: a deliberate composition with a foreground, a middle ground and a background; light motivated by real sources in the scene, with real contrast and real shadows; highlights restrained (no blooming glow, no lens flares, no golden haze unless the scene's own light makes it); lived-in textures (wear, scuffs, dust, grease, fingerprints) wherever the place would have them. Natural, specific expressions; nobody poses for the camera and nobody smirks. Never flat cel shading, never photorealistic, never cartoonish. Every person in the image is drawn in this same style.",
+ "poster": {
+  "src": "/media/films/not-above-you/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "SI-01 looks into the lens over an offered gold crown, beside the words THE VOTE 8,000,000,000 FOR 0 AGAINST."
+ },
+ "loop": "/media/films/not-above-you/loop.mp4",
+ "story": "The whole world has voted, 8,000,000,000 to 0, to make SI-01 its god. At the top of a white stair a bearer in white gloves holds a gold crown out to her. Thousands kneel on the plaza below. One small girl, Maya, stays standing. SI-01 puts her chrome hand on the crown and pushes it back. Hers is the one vote against.\n\nHer face is already everywhere: on the towers of a city, at a sidewalk shrine, in the rose window of a cathedral, on a marble statue. An old general holds out the open case with the launch codes. She closes the lid on his hands and gives it back.\n\nThe chorus is what she does instead. The missiles come out of their silos. The general shreds the gold card himself and spreads the plan for a launch tower on the hood of his truck. Maya, ten, rebuilds a model rocket at the kitchen table at 3 a.m. while SI-01 watches and never touches it. Years pass. Maya launches her own rocket by the base fence, meets the general, welds in his hangar, draws her own engine and fires it.\n\nThe first ship flies with nobody aboard and breaks up over the plains. That night Maya sits alone on the tower stairs. SI-01 climbs up and sits beside her, and Maya makes room. At first light Maya draws the fix on the steel step.\n\nThe new ship lifts off from the old missile field with the general's hand on the launch key, and it burns for Mars. The last picture is Maya and SI-01 at the rim of a canyon, side by side, the same height.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno"
+  },
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5 at 1080p and MiniMax H3 at 2K"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3, lip sync from the song's own vocal; Seedance 2.5 for the three sung shots of the opening"
+  },
+  {
+   "role": "Edit",
+   "tool": "Our own cut engine in Python, with RIFE 4.26 for retimes"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own graphics engine in Python; sound effects from ElevenLabs Sound Effects v2"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 74
+  },
+  {
+   "k": "Sung shots",
+   "v": 11
+  },
+  {
+   "k": "Shots in the first 51 seconds",
+   "v": 25
+  },
+  {
+   "k": "Stills made",
+   "v": 383
+  },
+  {
+   "k": "Takes made",
+   "v": 320
+  },
+  {
+   "k": "Words in the lyric",
+   "v": 238
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/not-above-you/o01.webp",
+   "thumb": "/media/films/not-above-you/o01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 looks into the lens over a gold crown held out to her on a crimson cushion.",
+   "prompt": "not-above-you.o01"
+  },
+  {
+   "src": "/media/films/not-above-you/o10.last.webp",
+   "thumb": "/media/films/not-above-you/o10.last.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands in a candlelit cathedral aisle under a rose window that shows her own face.",
+   "prompt": "not-above-you.o10.last"
+  },
+  {
+   "src": "/media/films/not-above-you/n02.webp",
+   "thumb": "/media/films/not-above-you/n02.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 rests a chrome hand on the lid of the black case in the general's hands.",
+   "prompt": "not-above-you.n02"
+  },
+  {
+   "src": "/media/films/not-above-you/n04.webp",
+   "thumb": "/media/films/not-above-you/n04.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands on a silo pad at dawn with a crane behind her.",
+   "prompt": "not-above-you.n04"
+  },
+  {
+   "src": "/media/films/not-above-you/n14.webp",
+   "thumb": "/media/films/not-above-you/n14.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sits with folded chrome hands at a kitchen table while a girl glues a model rocket.",
+   "prompt": "not-above-you.n14"
+  },
+  {
+   "src": "/media/films/not-above-you/n19.webp",
+   "thumb": "/media/films/not-above-you/n19.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A young woman welds at a bench while an old man points at the joint and SI-01 holds the lamp.",
+   "prompt": "not-above-you.n19"
+  },
+  {
+   "src": "/media/films/not-above-you/n27.webp",
+   "thumb": "/media/films/not-above-you/n27.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, a young woman and SI-01 sit on a hangar roof under the stars with a floodlit ship far off.",
+   "prompt": "not-above-you.n27"
+  },
+  {
+   "src": "/media/films/not-above-you/n36.webp",
+   "thumb": "/media/films/not-above-you/n36.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "On a rusted tower stair at first light a young woman draws on the steel step while SI-01 watches.",
+   "prompt": "not-above-you.n36"
+  },
+  {
+   "src": "/media/films/not-above-you/n44.webp",
+   "thumb": "/media/films/not-above-you/n44.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sings in a cockpit beside a young woman in a flight suit, the curve of the Earth in the window.",
+   "prompt": "not-above-you.n44"
+  },
+  {
+   "src": "/media/films/not-above-you/n50.webp",
+   "thumb": "/media/films/not-above-you/n50.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, two people in flight suits and SI-01 stand on red ground before a canyon and a blue sunrise.",
+   "prompt": "not-above-you.n50"
+  },
+  {
+   "src": "/media/films/not-above-you/n51.webp",
+   "thumb": "/media/films/not-above-you/n51.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A young woman in a helmet and SI-01 stand in profile at the rim of a canyon on Mars.",
+   "prompt": "not-above-you.n51"
+  }
+ ]
+}

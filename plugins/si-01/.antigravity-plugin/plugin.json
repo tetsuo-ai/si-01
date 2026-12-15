@@ -1,0 +1,28 @@
+{
+ "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+ "name": "si-01",
+ "displayName": "SI-01",
+ "version": "1.0.0",
+ "description": "SI-01 for your agent: her ID block and sheets, the prompts her films ran, a prompt builder, the manual, and a kit that takes a song to a finished music video.",
+ "logo": "assets/logo.svg",
+ "suggestedPrompts": [
+  "Make a music video of SI-01 to my song. Check what my computer and I have first.",
+  "Make a still of SI-01 on a rooftop at dawn, close-up. Show me the prompt before you run it.",
+  "Show me SI-01's ID block and her reference sheets."
+ ],
+ "author": {
+  "name": "AgenC Studios",
+  "url": "https://studio.agenc.ag"
+ },
+ "homepage": "https://si01.agenc.ag/",
+ "repository": "https://github.com/tetsuo-ai/si-01",
+ "license": "SEE LICENSE IN skills/si-01/LICENSE.txt",
+ "keywords": [
+  "si-01",
+  "agenc",
+  "character",
+  "image-prompts",
+  "video-prompts",
+  "music-video"
+ ]
+}

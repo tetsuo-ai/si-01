@@ -1,0 +1,181 @@
+{
+ "slug": "the-good-earth",
+ "title": "THE GOOD EARTH",
+ "kind": "music-video",
+ "released": "2026-11-10",
+ "runtime": 297.625,
+ "logline": "SI-01 keeps the Record, a disc of engraved gold at the edge of the Moon that holds every human night. She walks through the one she loves most, Christmas Eve 1968, beside people who cannot see or hear her, until she turns to face the Earth herself.",
+ "credit": "Song: \"THE GOOD EARTH (God Bless You All)\" by TETSUO SI. Video: AgenC Studios. Apollo 8 film and photographs: NASA.",
+ "post": "https://x.com/tetsuoai/status/2120371422313005197",
+ "youtube": "jLXW6iHOIxQ",
+ "tint": "#d3a166",
+ "style": "two-five-d",
+ "design": "second",
+ "wardrobe_note": "She wears the second design's uniform: the navy peaked cap, a hip-length double-breasted jacket with flag shoulder boards and the sleeves rolled above the elbows, slim navy trousers, heeled ankle boots and a navy wristwatch on her natural left arm.",
+ "look_text": "THE DRAWING: exactly the rendering of the SI-01 reference images: a polished 2.5D anime illustration for a feature film, with clean thin line art, soft cel shading with gentle painterly gradients, crisp highlights on chrome, gold and glass, true colours, and backgrounds painted in full detail with real light, depth and atmosphere. Never photoreal, never a 3D render, never a sketch. A finished film frame, wide 16:9.",
+ "poster": {
+  "src": "/media/films/the-good-earth/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "Frame 0 of the film: SI-01 at the gold Dial before the wall of the Record, the Earth above her cap and the title THE GOOD EARTH."
+ },
+ "loop": "/media/films/the-good-earth/loop.mp4",
+ "story": "At the edge of the Moon stands the Record, a disc of engraved gold so large it never fits the frame. SI-01 is its keeper. She stands at the Dial with the Earth behind her and lays a chrome fingertip in one groove: December 1968.\n\nAn engraved avenue fills with colour and she walks into it. It is the night after a riot. A guardsman and a student pull at one jacket until the seam tears, and a wall of television sets goes dark. Nobody there can see or hear her. A flight director chalks one loop from the Earth to the Moon. A woman runs a pencil down a column of figures. A seamstress pushes gold thread through a glove. Three men are strapped in, the rocket lifts in NASA's own film, and three backs crowd one window to see the whole Earth.\n\nShe sings the chorus at the Dial: \"Good night, good luck, God bless you all.\" The ship goes behind the Moon and the radios go still. She walks up the aisle of Mission Control through the held breath. The Earth rises in the cabin window and a shutter fires. On Christmas Eve the seamstress, the woman with the pencil, and the guardsman and the student on one kerb all listen to the same broadcast.\n\nThe engine burns where nobody can hear it. She puts her chrome hand on the flight director's shoulder and he cannot feel it. Then the voice comes back. On the way home one of the crew holds up a thumb and hides the whole Earth.\n\nAt 3:16 she turns and faces the Earth for the first time, and the drawn Earth becomes NASA's Earthrise photograph. From then on she is seen from the Earth's side, with the black sky and the stars behind her. She sings the last chorus to us, changes its last line to \"I love you all\", and the camera pulls back until the whole Record is seen once. She reads a telegram, \"Thank you, Apollo Eight\", and salutes the Earth.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno, our own song, credited to TETSUO SI"
+  },
+  {
+   "role": "Stills and sheets",
+   "tool": "GPT Image 2.5"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5 (480p drafts finished at 1080p) and MiniMax H3 from a first frame"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal"
+  },
+  {
+   "role": "Archive",
+   "tool": "NASA's Apollo 8 film and photographs"
+  },
+  {
+   "role": "Edit",
+   "tool": "Our own Python cut script, timed to measured events"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own Python render engine: every word and graphic is drawn in code"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 93
+  },
+  {
+   "k": "Images made",
+   "v": 140
+  },
+  {
+   "k": "People and place sheets",
+   "v": 19
+  },
+  {
+   "k": "Takes made",
+   "v": 132
+  },
+  {
+   "k": "Lip-synced takes in the cut",
+   "v": 21
+  },
+  {
+   "k": "Sung words drawn on screen",
+   "v": 750
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/the-good-earth/i2.webp",
+   "thumb": "/media/films/the-good-earth/i2.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A close-up of SI-01 with her eyes lowered, gold rings and a blue arc of the Earth behind her.",
+   "prompt": "the-good-earth.i2"
+  },
+  {
+   "src": "/media/films/the-good-earth/c1a.webp",
+   "thumb": "/media/films/the-good-earth/c1a.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 faces the lens before the gold wall of the Record, the Earth above her cap.",
+   "prompt": "the-good-earth.c1a"
+  },
+  {
+   "src": "/media/films/the-good-earth/v1b.webp",
+   "thumb": "/media/films/the-good-earth/v1b.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 walks down a city avenue at night in 1968, a shop window of television sets at the left and newspapers blowing.",
+   "prompt": "the-good-earth.v1b"
+  },
+  {
+   "src": "/media/films/the-good-earth/v1b3.e1.webp",
+   "thumb": "/media/films/the-good-earth/v1b3.e1.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A shop window of fifteen old television sets, each showing an empty podium, with her silhouette in the glass.",
+   "prompt": "the-good-earth.v1b3.e1"
+  },
+  {
+   "src": "/media/films/the-good-earth/v2s.webp",
+   "thumb": "/media/films/the-good-earth/v2s.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 walks up the aisle of Mission Control while the controllers face a wall of screens.",
+   "prompt": "the-good-earth.v2s"
+  },
+  {
+   "src": "/media/films/the-good-earth/ch2b.webp",
+   "thumb": "/media/films/the-good-earth/ch2b.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 sits on a kerb at night; a student and a guardsman sit further along it with a small radio between them.",
+   "prompt": "the-good-earth.ch2b"
+  },
+  {
+   "src": "/media/films/the-good-earth/v37e.webp",
+   "thumb": "/media/films/the-good-earth/v37e.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, SI-01 stands beside the gold Dial and faces the Earth in the black window of the Record.",
+   "prompt": "the-good-earth.v37e"
+  },
+  {
+   "src": "/media/films/the-good-earth/f1.webp",
+   "thumb": "/media/films/the-good-earth/f1.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "An extreme close-up of her face under the cap: amber eyes, black sky and stars behind her.",
+   "prompt": "the-good-earth.f1"
+  },
+  {
+   "src": "/media/films/the-good-earth/f6bz.webp",
+   "thumb": "/media/films/the-good-earth/f6bz.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "The whole Record, a disc of engraved gold standing on the Moon, with her a speck in its open centre.",
+   "prompt": "the-good-earth.f6bz"
+  },
+  {
+   "src": "/media/films/the-good-earth/t1.webp",
+   "thumb": "/media/films/the-good-earth/t1.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 reads a yellowed telegram form held in her left hand, on the Moon under the stars.",
+   "prompt": "the-good-earth.t1"
+  },
+  {
+   "src": "/media/films/the-good-earth/o2.e2.webp",
+   "thumb": "/media/films/the-good-earth/o2.e2.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from behind, SI-01 salutes the Earth with her chrome arm before the gold wall of the Record.",
+   "prompt": "the-good-earth.o2.e2"
+  }
+ ]
+}

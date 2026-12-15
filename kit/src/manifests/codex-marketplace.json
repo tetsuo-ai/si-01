@@ -1,0 +1,12 @@
+{
+ "name": "{{name}}",
+ "interface": {"displayName": "{{title}}"},
+ "plugins": [
+  {
+   "name": "{{name}}",
+   "source": {"source": "local", "path": "./{{plugin_dir}}"},
+   "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+   "category": "{{category}}"
+  }
+ ]
+}

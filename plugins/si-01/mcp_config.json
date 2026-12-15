@@ -1,0 +1,10 @@
+{
+ "mcpServers": {
+  "si-01": {
+   "command": "python3",
+   "args": [
+    "${PLUGIN_ROOT}/skills/si-01/scripts/si01_mcp.py"
+   ]
+  }
+ }
+}

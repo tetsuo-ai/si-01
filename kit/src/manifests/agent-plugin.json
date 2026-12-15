@@ -1,0 +1,27 @@
+{
+ "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+ "name": "{{name}}",
+ "version": "{{version}}",
+ "description": "{{description}}",
+ "author": {"name": "{{studio}}", "url": "{{studio_url}}"},
+ "homepage": "{{site_url}}",
+ "repository": "{{repo_url}}",
+ "license": "{{license}}",
+ "keywords": "{{keywords}}",
+ "extensions": {
+  "com.openai": {
+   "interface": {
+    "displayName": "{{title}}",
+    "shortDescription": "{{short_description}}",
+    "longDescription": "{{long_description}}",
+    "developerName": "{{studio}}",
+    "category": "{{category}}",
+    "websiteURL": "{{site_url}}",
+    "defaultPrompt": "{{prompts}}",
+    "brandColor": "{{brand_color}}",
+    "composerIcon": "./{{logo}}",
+    "logo": "./{{logo}}"
+   }
+  }
+ }
+}

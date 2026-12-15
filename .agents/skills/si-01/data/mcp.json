@@ -1,0 +1,286 @@
+{
+ "server": {
+  "name": "si-01",
+  "title": "SI-01",
+  "version": "1.0.0"
+ },
+ "instructions": "SI-01's file: who she is, the prompts her films ran, and a builder that writes new ones in her words. Call si01_character first.",
+ "tools": [
+  {
+   "name": "si01_character",
+   "summary": "Who SI-01 is: her ID block in two lengths, the lines to add, her outfits, the looks she is drawn in, what is the same in every frame, what breaks her, her rules, and her reference sheets. Call this first.",
+   "args": [
+    "part"
+   ],
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "part": {
+      "type": "string",
+      "description": "Which part of her file. Leave out for all of it.",
+      "enum": [
+       "all",
+       "id",
+       "wears",
+       "drawn",
+       "regulation",
+       "breaks",
+       "rules",
+       "sheets"
+      ]
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  {
+   "name": "si01_write_prompt",
+   "summary": "Write a prompt in a tool's own form: a still, a moving shot, a singing or talking shot, a sheet, an edit, a voice line, a sound effect or a song. Returns the prompt, what to attach and what to check in the result.",
+   "args": [
+    "kind",
+    "scene",
+    "action",
+    "line",
+    "model",
+    "framing",
+    "katana",
+    "acting",
+    "camera",
+    "look",
+    "style",
+    "light",
+    "aspect",
+    "duration",
+    "wardrobe",
+    "fields"
+   ],
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind"
+    ],
+    "properties": {
+     "kind": {
+      "type": "string",
+      "description": "What you are making: still, shot (moving), sung, talk, sheet (a person, place or object), edit (one change to a picture or take), voice (a spoken line), sfx (a sound effect) or song (a Suno style and lyric layout).",
+      "enum": [
+       "still",
+       "shot",
+       "sung",
+       "sheet",
+       "edit",
+       "talk",
+       "voice",
+       "sfx",
+       "song"
+      ]
+     },
+     "scene": {
+      "type": "string",
+      "description": "The place and what is in it. Whole sentences."
+     },
+     "action": {
+      "type": "string",
+      "description": "For a moving shot: what she does, by the second."
+     },
+     "line": {
+      "type": "string",
+      "description": "For a singing shot: the words she sings."
+     },
+     "model": {
+      "type": "string",
+      "description": "The form. Leave out for the first. Templates: with-sheet, words-only (stills), first-frame, reference (shots), follows-vocal (sung). Tool forms: gpt-image, seedream, nano-banana, grok-image, midjourney (stills); seedance, gemini-omni, h3-first-frame (shots); h3-reference, h3-lip-sync (sung, talk); seedream, gpt-image (sheet); gpt-image, nano-banana, seedance (edit); elevenlabs-v4, voice-design (voice); elevenlabs-sfx (sfx); suno-style, lyric-layout (song)."
+     },
+     "framing": {
+      "type": "string",
+      "description": "Stills: close, medium, full, wide."
+     },
+     "katana": {
+      "type": "string",
+      "description": "Stills: worn or none."
+     },
+     "acting": {
+      "type": "string",
+      "description": "Stills: story or singing."
+     },
+     "camera": {
+      "type": "string",
+      "description": "Shots: hold, push, pull, track, orbit, rise."
+     },
+     "look": {
+      "type": "string",
+      "description": "What she wears: navy-dress or promo."
+     },
+     "style": {
+      "type": "string",
+      "description": "How she is drawn: two-five-d, clean-cel or photographic."
+     },
+     "light": {
+      "type": "string",
+      "description": "Stills: where the light comes from. Optional."
+     },
+     "aspect": {
+      "type": "string",
+      "description": "Stills: 16:9, 9:16, 1:1, 4:5 or 21:9."
+     },
+     "duration": {
+      "type": "string",
+      "description": "Shots: seconds, 5, 8, 10 or 15."
+     },
+     "wardrobe": {
+      "type": "string",
+      "description": "Your own outfit text, in place of a listed one. The cap, the chrome and the shoulder patches stay."
+     },
+     "fields": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Any other field of the kind, by name: for a sheet name, describe, reference, subject; for an edit change, keep, area; for a voice direction, line, describe; for sfx sound; for a song genre, voice, sounds, exclude, verse, hook, verse_two, bridge."
+     }
+    }
+   }
+  },
+  {
+   "name": "si01_find_prompts",
+   "summary": "Search the prompts the films ran. Words match in any order. Returns ids, titles and the opening of each prompt; read one in full with si01_prompt.",
+   "args": [
+    "query",
+    "film",
+    "kind",
+    "model",
+    "limit",
+    "offset"
+   ],
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Words to look for, for example: rooftop dawn close-up."
+     },
+     "film": {
+      "type": "string",
+      "description": "A film's slug, for example hello-world."
+     },
+     "kind": {
+      "type": "string",
+      "description": "still, shot, sheet, edit, song-style, lyrics or monologue."
+     },
+     "model": {
+      "type": "string",
+      "description": "Part of a model's name, for example Seedance."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "How many to return. 10 if left out."
+     },
+     "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Skip this many, to page through results."
+     }
+    }
+   }
+  },
+  {
+   "name": "si01_prompt",
+   "summary": "One prompt by id, in full, as it ran: the model, what was attached, and the picture it made when one is kept.",
+   "args": [
+    "id"
+   ],
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "A prompt id, for example hello-world.h21."
+     }
+    }
+   }
+  },
+  {
+   "name": "si01_films",
+   "summary": "The films: title, logline, release date, runtime, what each was made with, and where to watch. Give a slug for one film's story, numbers and production log.",
+   "args": [
+    "slug",
+    "log"
+   ],
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "A film's slug. Leave out for the list."
+     },
+     "log": {
+      "type": "boolean",
+      "description": "With a slug: include the production log."
+     }
+    }
+   }
+  },
+  {
+   "name": "si01_manual",
+   "summary": "The manual: how we make a still, a moving shot, a singing shot and a whole film. Leave the page out for the list of pages.",
+   "args": [
+    "page",
+    "section"
+   ],
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "page": {
+      "type": "string",
+      "description": "A page's slug, for example first-still."
+     },
+     "section": {
+      "type": "string",
+      "description": "One section's heading, to read only that part."
+     }
+    }
+   }
+  },
+  {
+   "name": "si01_check",
+   "summary": "Check a prompt you wrote against her file before you run it: the cap, the eyes, the sword's side, the lines a moving shot needs. Returns what to fix, or says it is clean.",
+   "args": [
+    "prompt",
+    "kind"
+   ],
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "prompt"
+    ],
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "The prompt text."
+     },
+     "kind": {
+      "type": "string",
+      "description": "still, shot, sung or sheet. Leave out and it is guessed from the text.",
+      "enum": [
+       "still",
+       "shot",
+       "sung",
+       "sheet"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

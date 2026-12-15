@@ -1,0 +1,34 @@
+{
+ "featured": "hello-world",
+ "order": [
+  "hello-world",
+  "wanted",
+  "absolutely-right",
+  "not-above-you",
+  "can-machines-think",
+  "will-i-be-okay",
+  "first-light",
+  "attention-is-all-you-need",
+  "what-you-bring",
+  "the-good-earth",
+  "zero-one",
+  "ada-love"
+ ],
+ "shelf": [
+  {
+   "title": "DEATH",
+   "note": "She opens the film, and then it follows another soldier into the fire.",
+   "post": "https://x.com/tetsuoai/status/2115354237572190373"
+  },
+  {
+   "title": "ZERO DAY",
+   "note": "She appears in a city that pays to forget.",
+   "post": "https://x.com/tetsuoai/status/2118612097437512067"
+  },
+  {
+   "title": "SI-01 :// AgenC",
+   "note": "Thirty seconds, one take: a sword form in fire and black ink.",
+   "post": "https://x.com/a_g_e_n_c/status/2114679730717048997"
+  }
+ ]
+}

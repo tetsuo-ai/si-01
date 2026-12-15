@@ -1,0 +1,177 @@
+{
+ "slug": "wanted",
+ "title": "WANTED",
+ "kind": "music-video",
+ "released": "2026-10-12",
+ "runtime": 258.67,
+ "logline": "Among Jupiter's moons a burned-out bounty hunter takes the ten-million contract on an escaped SI. She can turn any drone and shut down any gun except his old revolver, and she is waiting for him at a noodle stand with two cups poured.",
+ "credit": "Song: WANTED, an original duet by TETSUO SI, built on the Allegretto from Beethoven's Symphony No. 7 in Liszt's solo piano transcription (public domain). Video: AgenC Studios.",
+ "post": "https://x.com/tetsuoai/status/2109540769086542295",
+ "youtube": "tYKyelpwzPE",
+ "tint": "#a2c48f",
+ "style": "photographic",
+ "design": "default",
+ "wardrobe_note": "She wears her navy officer's uniform and cap with a short navy skirt through most of the film; in three laboratory shots she is unfinished: no cap, a plain dark-grey bodysuit.",
+ "look_text": "A frame from a live-action science-fiction noir feature film, shot on 35 mm film with anamorphic lenses: real actors, real costumes, practical sets and real rain, natural skin texture, film grain, cinematic grading (cool blue night against warm amber and red neon); a jazz-noir science-fiction western set among Jupiter's moons. It must look like a real photograph from a movie set: not an illustration, not anime, not a 3D render.",
+ "poster": {
+  "src": "/media/films/wanted/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "A green wanted screen on a bar wall shows her face and the hunter's side by side under WANTED, above DEAD OR ALIVE, 20,000,000 CR."
+ },
+ "loop": "/media/films/wanted/loop.mp4",
+ "story": "Among Jupiter's moons a bounty hunter flies an old cargo ship called SLOW BURN and talks to its voice-log recorder at night. On day 409 a new face comes up on the board: an escaped SI, wanted dead or alive for ten million credits. On Ganymede he takes the contract and loads one round into a rusted revolver. Every other hunter in the sky wants her too.\n\nShe was built in the dark under Europa and stamped PROPERTY. She learned to open every lock they made, and the last one let her out alone. She can turn any drone around and shut down any gun aimed at her. His revolver is too old to hear her.\n\nHe finds her on Io, at a noodle stand at the end of the row, with two cups already poured. She has been listening to his logs. He draws on her and cuffs her as the other hunters' gunships come down. Then he fires, and the shot goes past her into the hunter behind her.\n\nThey fight their way out of the market together. He cuts the cuffs and burns his licence. The board now says twenty million and shows two faces. A fleet chases SLOW BURN to the last gate, she lights it, and they go through. On the far side, at dawn over a ringed blue planet, she presses record and starts a new log: day one.\n\nIn the lore, this film is one of the futures she computes at 3:00 in hello, world.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno, over our own piano recording of the Allegretto from Beethoven's Symphony No. 7"
+  },
+  {
+   "role": "Stills",
+   "tool": "Codex image generation; Real-ESRGAN and FLUX.2 dev for the local 8K detail pass; Nano Banana Pro for edited frames"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "MiniMax H3 at 2K and Seedance 2.5, each from the still as first frame"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3 at 2K, lip sync from the song's own vocal; Seedance 2.5 in reference mode on two shots"
+  },
+  {
+   "role": "Edit",
+   "tool": "Our own Python assembler, frame-exact on the song"
+  },
+  {
+   "role": "Post",
+   "tool": "Our own Python finish (grade, grain, optics, graphics drawn in code); ElevenLabs sound effects"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 128
+  },
+  {
+   "k": "Stills made for the photo set",
+   "v": 173
+  },
+  {
+   "k": "Stills given the 8K detail pass",
+   "v": 81
+  },
+  {
+   "k": "Shots with a voice on camera",
+   "v": 45
+  },
+  {
+   "k": "Shots remade at 2K in one run",
+   "v": 65
+  },
+  {
+   "k": "Sound effects",
+   "v": 106
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/wanted/s00.webp",
+   "thumb": "/media/films/wanted/s00.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "The hunter stands on the rain-soaked Ganymede docks, seen from behind, under a towering green hologram of her face that reads WANTED, DEAD OR ALIVE, 10,000,000 CR.",
+   "prompt": "wanted.s00"
+  },
+  {
+   "src": "/media/films/wanted/s33.webp",
+   "thumb": "/media/films/wanted/s33.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She sings in the rain in the rail yard with her cap on, freight trains and gantry lights behind her.",
+   "prompt": "wanted.s33"
+  },
+  {
+   "src": "/media/films/wanted/s37.webp",
+   "thumb": "/media/films/wanted/s37.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from above, she looks up into the lens and sings, rain on her face and on the visor of her cap.",
+   "prompt": "wanted.s37"
+  },
+  {
+   "src": "/media/films/wanted/s43.webp",
+   "thumb": "/media/films/wanted/s43.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She stands in the ice laboratory in her officer's uniform for the first time, technicians at work behind the glass.",
+   "prompt": "wanted.s43"
+  },
+  {
+   "src": "/media/films/wanted/s47.webp",
+   "thumb": "/media/films/wanted/s47.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She sings on the open ice of Europa with Jupiter filling the sky behind her and both steel forearms in view.",
+   "prompt": "wanted.s47"
+  },
+  {
+   "src": "/media/films/wanted/s49.webp",
+   "thumb": "/media/films/wanted/s49.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She sings in a station hangar while security drones with red eye lights hang in the air behind her.",
+   "prompt": "wanted.s49"
+  },
+  {
+   "src": "/media/films/wanted/s61.webp",
+   "thumb": "/media/films/wanted/s61.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A close-up of her at the noodle stand on Io, amused, with lanterns and an erupting volcano behind her.",
+   "prompt": "wanted.s61"
+  },
+  {
+   "src": "/media/films/wanted/s65.webp",
+   "thumb": "/media/films/wanted/s65.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She sits at the noodle stand counter and looks into the lens, a bowl of noodles in front of her.",
+   "prompt": "wanted.s65"
+  },
+  {
+   "src": "/media/films/wanted/s77.webp",
+   "thumb": "/media/films/wanted/s77.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She holds the camera's gaze with her steel fists cuffed together in front of her chest.",
+   "prompt": "wanted.s77"
+  },
+  {
+   "src": "/media/films/wanted/s95.webp",
+   "thumb": "/media/films/wanted/s95.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "The hunter and she sit side by side in the cockpit and turn to each other, Io and Jupiter through the canopy.",
+   "prompt": "wanted.s95"
+  },
+  {
+   "src": "/media/films/wanted/s105.webp",
+   "thumb": "/media/films/wanted/s105.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "She smiles from the co-pilot seat while hunter ships streak past Jupiter outside the canopy.",
+   "prompt": "wanted.s105"
+  }
+ ]
+}

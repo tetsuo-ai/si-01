@@ -1,0 +1,1877 @@
+{
+ "version": 1,
+ "checked": "2026-11-27",
+ "about": "For each stage of a film, the tools ranked best first for SI-01 on each access path. Entries marked ranked follow the kit's design ranking; the others are further routes a person may have to a listed tool. tested says whether we have run that tool on that route ourselves. tools.json holds each tool's facts and sources.",
+ "paths": {
+  "own-comfyui": {
+   "name": "Your own ComfyUI",
+   "routes": [
+    "comfyui",
+    "local"
+   ],
+   "needs": "A ComfyUI address in the profile and COMFY_API_KEY: partner nodes run remotely, so a ComfyUI with no GPU works."
+  },
+  "comfy-key": {
+   "name": "A Comfy key, through Comfy Router",
+   "routes": [
+    "router",
+    "local"
+   ],
+   "needs": "COMFY_API_KEY. No ComfyUI install."
+  },
+  "one-key": {
+   "name": "One API key",
+   "routes": [
+    "elevenlabs",
+    "fal",
+    "replicate",
+    "openrouter",
+    "openai",
+    "gemini",
+    "xai",
+    "byteplus",
+    "minimax",
+    "local"
+   ],
+   "needs": "The key the route names, for example FAL_KEY for fal."
+  },
+  "app": {
+   "name": "Free web apps and a chat agent",
+   "routes": [
+    "app",
+    "agent",
+    "local"
+   ],
+   "needs": "Nothing: the kit writes a paste card, or the agent calls a tool it has."
+  }
+ },
+ "path_order": [
+  "own-comfyui",
+  "comfy-key",
+  "one-key",
+  "app"
+ ],
+ "stages": {
+  "sheet": {
+   "name": "Sheets",
+   "design": "Stills, sheets",
+   "about": "Reference sheets for every other person, place and object in the film. Her own sheets are in the kit: si01.py sheets.",
+   "own-comfyui": [
+    {
+     "tool": "seedream-5-pro",
+     "route": "comfyui",
+     "why": "The Seedream node, as our stills ran. Seedream 5.0 Pro holds a person across views: our pick for sheets.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "comfyui",
+     "why": "The GPT Image node with 2.6, for staging, inserts and repairs; we ran the node with 2.5.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "comfyui",
+     "why": "Nano Banana 2.1, an alternate; behind on her face in our comparison.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "flux-3",
+     "route": "comfyui",
+     "why": "FLUX 3, an alternate: close on her face, but it ignored the pose.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "comfyui",
+     "why": "GPT Image 2.5, the version our films ran through this node; set its custom width and height.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "comfyui",
+     "why": "Grok Imagine Image 2.0 for a look GPT Image refuses; check her size beside people.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-pro",
+     "route": "comfyui",
+     "why": "Nano Banana Pro, behind on her face in our comparison.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "ideogram-4.6",
+     "route": "comfyui",
+     "why": "Ideogram 4.6, unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "recraft-4.1",
+     "route": "comfyui",
+     "why": "Recraft V4.1, one reference only; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "seedream-5-pro",
+     "route": "router",
+     "why": "Seedream 5.0 Pro holds a person across views: our pick for sheets.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "router",
+     "why": "GPT Image 2.6 for staging, inserts, pictures inside frames and masked repairs. Newer than our test: make one take on her sheet first.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5.5",
+     "route": "router",
+     "why": "Seedream 5.5: up to 8.29 megapixels and continuous edits. Newer than our test: make one take on her sheet first.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "router",
+     "why": "Nano Banana 2.1, an alternate; behind on her face in our comparison.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "flux-3",
+     "route": "router",
+     "why": "FLUX 3, an alternate: close on her face, but it ignored the pose.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "router",
+     "why": "GPT Image 2.5, the version our films ran.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "router",
+     "why": "Grok Imagine Image 2.0 for a look GPT Image refuses; check her size beside people.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "ideogram-4.6",
+     "route": "router",
+     "why": "Ideogram 4.6, unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "recraft-4.1",
+     "route": "router",
+     "why": "Recraft V4.1, one reference only; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "seedream-5-pro",
+     "route": "openrouter",
+     "why": "One OpenRouter key carries Seedream 5.0 Pro and GPT Image 2.6: draw her on Seedream, stage and repair on GPT Image.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "fal",
+     "why": "One fal key carries Seedream 5.0 Pro and GPT Image 2.5: draw her on Seedream.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "replicate",
+     "why": "One Replicate key carries Seedream 5.0 and GPT Image 2.6: draw her on Seedream.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "openrouter",
+     "why": "GPT Image 2.6 on the same OpenRouter key, for staging and repairs.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "replicate",
+     "why": "GPT Image 2.6 on the same Replicate key, for staging and repairs.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "fal",
+     "why": "GPT Image 2.5 on the same fal key, the version our films ran, for staging and repairs.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "byteplus",
+     "why": "BytePlus: Seedream 5.0 Pro direct, 10 references; set watermark to false.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "openai",
+     "why": "OpenAI: GPT Image 2.6 Sunburst, 16 references, mask and markup repairs.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "gemini",
+     "why": "Google AI Studio: Nano Banana 2.1, 14 references with 4 characters, up to 4K; behind on her face.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "xai",
+     "why": "xAI: Grok Imagine Image 2.0, 5 references, 2k at most; check her size beside people.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "openai",
+     "why": "OpenAI: GPT Image 2.5 Sunburst, the version our films ran.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "openrouter",
+     "why": "Nano Banana 2.1 on OpenRouter; behind on her face.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "fal",
+     "why": "Nano Banana 2.1 on fal; behind on her face.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "replicate",
+     "why": "Nano Banana 2.1 on Replicate; behind on her face.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "flux-3",
+     "route": "openrouter",
+     "why": "FLUX 3 on OpenRouter: close on her face, but it ignored the pose.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "flux-3",
+     "route": "fal",
+     "why": "FLUX 3 on fal: close on her face, but it ignored the pose.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "flux-3",
+     "route": "replicate",
+     "why": "FLUX 3 on Replicate: close on her face, but it ignored the pose.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "openrouter",
+     "why": "Grok Imagine Image 2.0 on OpenRouter; check her size beside people.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "fal",
+     "why": "Grok Imagine Image 2.0 on fal; check her size beside people.",
+     "tested": false,
+     "ranked": false,
+     "note": "The retired quality and pro ids now run as 2.0 at low quality."
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "replicate",
+     "why": "Grok Imagine Image 2.0 on Replicate; check her size beside people.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-pro",
+     "route": "gemini",
+     "why": "Nano Banana Pro on a Gemini key; behind on her face.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "recraft-4.1",
+     "route": "replicate",
+     "why": "Recraft V4.1 on Replicate, one reference only; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "leonardo-lucid-origin",
+     "route": "replicate",
+     "why": "Leonardo Lucid Origin on Replicate; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "app": [
+    {
+     "tool": "gpt-image-2.5",
+     "route": "app",
+     "why": "ChatGPT: the GPT Image family drew our films' stills. It copies the face of every picture you attach, so attach only her approved views; the free limit is unpublished.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "app",
+     "why": "Dreamina: Seedream 5.0 Pro drew her best face and figure in our comparison; the app's free credits and reference count are unverified.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "app",
+     "why": "The Gemini app: on every tier, with no plan too; weaker on her face in our comparison.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "ideogram-4.6",
+     "route": "app",
+     "why": "Ideogram: 1 to 5 references, free weekly credits, and free-plan images are public; unmeasured on her.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "midjourney-8.2",
+     "route": "app",
+     "why": "Midjourney: a paste form on a subscription, with up to 4 edit references and an --sref set; its terms ban automation.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "codex-image",
+     "route": "agent",
+     "why": "The Codex CLI's own image tool: hello, world and WANTED drew their stills with it.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "agent",
+     "why": "Grok Build's /imagine; which model it runs is unverified.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "app",
+     "why": "Grok, reported paid only since March 2026; check her size beside people.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "recraft-4.1",
+     "route": "app",
+     "why": "Recraft: limited free credits, and free images are public; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "leonardo-lucid-origin",
+     "route": "app",
+     "why": "Leonardo: 150 free tokens a day; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "notes": [
+    "Render sheets at the largest size the model gives: an upscaler invents a face about 15 pixels tall.",
+    "For an object, make its sheet first, then single views of it worn."
+   ]
+  },
+  "still": {
+   "name": "Stills",
+   "design": "Stills, sheets",
+   "about": "The still for every shot: the first frame of a take, or a held picture.",
+   "own-comfyui": [
+    {
+     "tool": "gpt-image-2.6",
+     "route": "comfyui",
+     "why": "The GPT Image node with 2.6, for staging, inserts and repairs; we ran the node with 2.5.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "comfyui",
+     "why": "The Seedream node, as our stills ran. Seedream 5.0 Pro for sheets and close stills: our best face and figure.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "comfyui",
+     "why": "Nano Banana 2.1, an alternate; behind on her face in our comparison.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "flux-3",
+     "route": "comfyui",
+     "why": "FLUX 3, an alternate: close on her face, but it ignored the pose.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "comfyui",
+     "why": "GPT Image 2.5, the version our films ran through this node; set its custom width and height.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "comfyui",
+     "why": "Grok Imagine Image 2.0 for a look GPT Image refuses; check her size beside people.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-pro",
+     "route": "comfyui",
+     "why": "Nano Banana Pro, behind on her face in our comparison.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "ideogram-4.6",
+     "route": "comfyui",
+     "why": "Ideogram 4.6, unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "recraft-4.1",
+     "route": "comfyui",
+     "why": "Recraft V4.1, one reference only; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "gpt-image-2.6",
+     "route": "router",
+     "why": "GPT Image 2.6 for staging, inserts, pictures inside frames and masked repairs. Newer than our test: make one take on her sheet first.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "router",
+     "why": "Seedream 5.0 Pro for sheets and close stills: our best face and figure.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5.5",
+     "route": "router",
+     "why": "Seedream 5.5: up to 8.29 megapixels and continuous edits. Newer than our test: make one take on her sheet first.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "router",
+     "why": "Nano Banana 2.1, an alternate; behind on her face in our comparison.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "flux-3",
+     "route": "router",
+     "why": "FLUX 3, an alternate: close on her face, but it ignored the pose.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "router",
+     "why": "GPT Image 2.5, the version our films ran.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "router",
+     "why": "Grok Imagine Image 2.0 for a look GPT Image refuses; check her size beside people.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "ideogram-4.6",
+     "route": "router",
+     "why": "Ideogram 4.6, unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "recraft-4.1",
+     "route": "router",
+     "why": "Recraft V4.1, one reference only; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "gpt-image-2.6",
+     "route": "openrouter",
+     "why": "GPT Image 2.6 on the same OpenRouter key, for staging and repairs.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "replicate",
+     "why": "GPT Image 2.6 on the same Replicate key, for staging and repairs.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "openai",
+     "why": "OpenAI: GPT Image 2.6 Sunburst, 16 references, mask and markup repairs.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "openrouter",
+     "why": "One OpenRouter key carries Seedream 5.0 Pro and GPT Image 2.6: draw her on Seedream, stage and repair on GPT Image.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "fal",
+     "why": "One fal key carries Seedream 5.0 Pro and GPT Image 2.5: draw her on Seedream.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "replicate",
+     "why": "One Replicate key carries Seedream 5.0 and GPT Image 2.6: draw her on Seedream.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "fal",
+     "why": "GPT Image 2.5 on the same fal key, the version our films ran, for staging and repairs.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "byteplus",
+     "why": "BytePlus: Seedream 5.0 Pro direct, 10 references; set watermark to false.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "gemini",
+     "why": "Google AI Studio: Nano Banana 2.1, 14 references with 4 characters, up to 4K; behind on her face.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "xai",
+     "why": "xAI: Grok Imagine Image 2.0, 5 references, 2k at most; check her size beside people.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "openai",
+     "why": "OpenAI: GPT Image 2.5 Sunburst, the version our films ran.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "openrouter",
+     "why": "Nano Banana 2.1 on OpenRouter; behind on her face.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "fal",
+     "why": "Nano Banana 2.1 on fal; behind on her face.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "replicate",
+     "why": "Nano Banana 2.1 on Replicate; behind on her face.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "flux-3",
+     "route": "openrouter",
+     "why": "FLUX 3 on OpenRouter: close on her face, but it ignored the pose.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "flux-3",
+     "route": "fal",
+     "why": "FLUX 3 on fal: close on her face, but it ignored the pose.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "flux-3",
+     "route": "replicate",
+     "why": "FLUX 3 on Replicate: close on her face, but it ignored the pose.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "openrouter",
+     "why": "Grok Imagine Image 2.0 on OpenRouter; check her size beside people.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "fal",
+     "why": "Grok Imagine Image 2.0 on fal; check her size beside people.",
+     "tested": false,
+     "ranked": false,
+     "note": "The retired quality and pro ids now run as 2.0 at low quality."
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "replicate",
+     "why": "Grok Imagine Image 2.0 on Replicate; check her size beside people.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-pro",
+     "route": "gemini",
+     "why": "Nano Banana Pro on a Gemini key; behind on her face.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "recraft-4.1",
+     "route": "replicate",
+     "why": "Recraft V4.1 on Replicate, one reference only; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "leonardo-lucid-origin",
+     "route": "replicate",
+     "why": "Leonardo Lucid Origin on Replicate; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "app": [
+    {
+     "tool": "gpt-image-2.5",
+     "route": "app",
+     "why": "ChatGPT: the GPT Image family drew our films' stills. It copies the face of every picture you attach, so attach only her approved views; the free limit is unpublished.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedream-5-pro",
+     "route": "app",
+     "why": "Dreamina: Seedream 5.0 Pro drew her best face and figure in our comparison; the app's free credits and reference count are unverified.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "app",
+     "why": "The Gemini app: on every tier, with no plan too; weaker on her face in our comparison.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "ideogram-4.6",
+     "route": "app",
+     "why": "Ideogram: 1 to 5 references, free weekly credits, and free-plan images are public; unmeasured on her.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "midjourney-8.2",
+     "route": "app",
+     "why": "Midjourney: a paste form on a subscription, with up to 4 edit references and an --sref set; its terms ban automation.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "codex-image",
+     "route": "agent",
+     "why": "The Codex CLI's own image tool: hello, world and WANTED drew their stills with it.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "agent",
+     "why": "Grok Build's /imagine; which model it runs is unverified.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "grok-image-2",
+     "route": "app",
+     "why": "Grok, reported paid only since March 2026; check her size beside people.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "recraft-4.1",
+     "route": "app",
+     "why": "Recraft: limited free credits, and free images are public; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "leonardo-lucid-origin",
+     "route": "app",
+     "why": "Leonardo: 150 free tokens a day; unmeasured on her.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "notes": [
+    "Seedream 5.0 Pro copies a dressed location picture whole: when the shot is hers, attach a cropped background.",
+    "Seedream 5.5 has no confirmed ComfyUI node in the sources read."
+   ]
+  },
+  "edit": {
+   "name": "Repairs",
+   "design": "Repairs",
+   "about": "One edit of a nearly right still, or a fix inside a take. Image tools repair stills; video tools repair takes.",
+   "own-comfyui": [
+    {
+     "tool": "gpt-image-2.5",
+     "route": "comfyui",
+     "why": "GPT Image for stills: the good picture plus one short instruction, and a mask only after that fails. A masked edit closed her coat on the sheet.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "comfyui",
+     "mode": "edit",
+     "why": "Seedance 2.5 edit mode for takes, our first choice: strip the sound, draft at 480p, then Draft to Final.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "comfyui",
+     "why": "GPT Image 2.6 through the same node, newer than our test.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "runway-aleph2",
+     "route": "comfyui",
+     "why": "Runway Aleph2 for takes, second to Seedance: frame for frame with up to 5 keyframes.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-pro",
+     "route": "comfyui",
+     "why": "Nano Banana Pro for frame edits, as WANTED made its edited frames.",
+     "tested": true,
+     "ranked": false
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "gpt-image-2.6",
+     "route": "router",
+     "why": "GPT Image for still repairs: one edit of the good picture, a mask only after a prompt edit fails.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "router",
+     "mode": "edit",
+     "why": "Seedance 2.5 edit mode for takes, our first choice.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "router",
+     "why": "GPT Image 2.5, the version our repairs ran.",
+     "tested": true,
+     "ranked": false
+    },
+    {
+     "tool": "runway-aleph2",
+     "route": "router",
+     "why": "Runway Aleph2 for takes, second to Seedance.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "gpt-image-2.5",
+     "route": "openai",
+     "why": "OpenAI: GPT Image mask edits; the mask works on the first image only, and loosely.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "openai",
+     "why": "OpenAI: GPT Image 2.6 mask and markup edits, newer than our test.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "byteplus",
+     "mode": "edit",
+     "why": "BytePlus: Seedance 2.5 edit mode for takes, our first choice.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gpt-image-2.5",
+     "route": "fal",
+     "why": "GPT Image 2.5 on fal for still repairs.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "openrouter",
+     "why": "GPT Image 2.6 on OpenRouter for still repairs.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "gpt-image-2.6",
+     "route": "replicate",
+     "why": "GPT Image 2.6 on Replicate for still repairs.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "nano-banana-pro",
+     "route": "gemini",
+     "why": "Nano Banana Pro on a Gemini key for frame edits, as WANTED made its edited frames.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "app": [
+    {
+     "tool": "gpt-image-2.5",
+     "route": "app",
+     "why": "ChatGPT edits: the good picture plus one short instruction; never an edit of an edit.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "nano-banana-2.1",
+     "route": "app",
+     "why": "The Gemini app edits over several turns: one change per turn.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "notes": [
+    "Runway Aleph2 is second for takes; OpenRouter lists it, but its id is not in the sources read, so a one-key route is not set.",
+    "Seedance 2.5 edit returns 24 fps and can drop frames: match the edit's frames to the source before it goes in the cut."
+   ]
+  },
+  "take": {
+   "name": "Moving shots",
+   "design": "Moving shots",
+   "about": "A take from the shot's still: moving, no lips to sync.",
+   "own-comfyui": [
+    {
+     "tool": "seedance-2.5",
+     "route": "comfyui",
+     "mode": "first-frame",
+     "why": "Seedance 2.5 from the still: draft at 480p, then Draft to Final keeps the draft's motion and event frames.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "gemini-omni-1.2",
+     "route": "comfyui",
+     "why": "Gemini Omni Flash 1.2, picked per shot: it won interiors, staging and reveals in our comparison; convert its BT.601 output.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "comfyui",
+     "mode": "first-frame",
+     "why": "MiniMax H3 first frame at 2K, for slow shots with one figure; frame 0 matches the still closely.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "comfyui",
+     "mode": "first-frame",
+     "why": "Kling 4.0 from the still, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "veo-3.1",
+     "route": "comfyui",
+     "why": "Veo 3.1, 4, 6 or 8 s, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "luma-ray-3.2",
+     "route": "comfyui",
+     "why": "Luma Ray 3.2, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "wan-3",
+     "route": "comfyui",
+     "why": "Wan 3.0, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "pika-h3-flex",
+     "route": "comfyui",
+     "mode": "first-frame",
+     "why": "Pika H3 Flex, untested by us.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "seedance-2.5",
+     "route": "router",
+     "why": "Seedance 2.5, our measured model for camera moves, fleets and close contact.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "gemini-omni-1.2",
+     "route": "router",
+     "why": "Gemini Omni Flash 1.2, picked per shot for interiors, staging and reveals; convert its BT.601 output.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "router",
+     "why": "MiniMax H3 at 2K from the first frame, for slow shots with one figure.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "router",
+     "why": "Kling 4.0, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "veo-3.1",
+     "route": "router",
+     "why": "Veo 3.1, 4, 6 or 8 s, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "luma-ray-3.2",
+     "route": "router",
+     "why": "Luma Ray 3.2, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "wan-3",
+     "route": "router",
+     "why": "Wan 3.0, untested by us.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "seedance-2.5",
+     "route": "byteplus",
+     "why": "BytePlus: Seedance 2.5, drafted at 480p, then the 1080p final from the approved draft.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gemini-omni-1.2",
+     "route": "gemini",
+     "why": "Gemini API: Omni Flash 1.2, picked per shot; convert its BT.601 output.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "minimax",
+     "why": "MiniMax: H3 at 2K from the first frame, for slow shots with one figure.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "openrouter",
+     "why": "Seedance 2.5 on OpenRouter.",
+     "tested": false,
+     "ranked": false,
+     "note": "OpenRouter takes reference audio only at a public https address, so the kit makes no sung or talking shots through it."
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "replicate",
+     "why": "Seedance 2.5 on Replicate.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "fal",
+     "why": "Seedance 2.5 reference-to-video on fal; a reference does not pin the first frame.",
+     "tested": false,
+     "ranked": false,
+     "note": "This fal endpoint is reference-to-video; first-frame and edit endpoints on fal are not in the sources read."
+    },
+    {
+     "tool": "gemini-omni-1.2",
+     "route": "openrouter",
+     "why": "Gemini Omni Flash 1.2 on OpenRouter.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "openrouter",
+     "why": "MiniMax H3 on OpenRouter.",
+     "tested": false,
+     "ranked": false,
+     "note": "OpenRouter takes reference audio only at a public https address, so the kit makes no sung or talking shots through it."
+    },
+    {
+     "tool": "kling-4",
+     "route": "fal",
+     "why": "Kling 4.0 reference-to-video on fal, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "wan-3",
+     "route": "fal",
+     "why": "Wan 3.0 on fal, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "wan-3",
+     "route": "openrouter",
+     "why": "Wan 3.0 on OpenRouter, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "veo-3.1",
+     "route": "openrouter",
+     "why": "Veo 3.1 on OpenRouter, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "runway-gen-4.5",
+     "route": "openrouter",
+     "why": "Runway Gen-4.5 on OpenRouter, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "seedance-2.5-flash",
+     "route": "byteplus",
+     "why": "Seedance 2.5 Flash on BytePlus, untested by us.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "app": [
+    {
+     "tool": "seedance-2.5",
+     "route": "app",
+     "why": "Dreamina runs Seedance 2.5, our moving-shot model (measured through APIs, not this app); free daily credits, amounts unverified.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "gemini-omni-1.2",
+     "route": "app",
+     "why": "Google Flow or Vids run Omni Flash, with small free caps by secondary sources.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "app",
+     "why": "The Kling app, untested by us.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "app",
+     "why": "Hailuo AI; which models it runs is unverified.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "luma-ray-3.2",
+     "route": "app",
+     "why": "Luma, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "runway-gen-4.5",
+     "route": "app",
+     "why": "Runway, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "pika-h3-flex",
+     "route": "app",
+     "why": "Pika, untested by us.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "notes": [
+    "Grok Imagine video, Sora, the Gemini API's Veo previews and Midjourney video are ruled out or gone.",
+    "A reference does not pin frame 0: when a take must open on an approved still, use first-frame mode."
+   ]
+  },
+  "sung": {
+   "name": "Sung shots",
+   "design": "Singing, talking",
+   "about": "Her mouth on the song's own vocal.",
+   "own-comfyui": [
+    {
+     "tool": "h3-max-lip-sync",
+     "route": "comfyui",
+     "why": "H3 Max Lip Sync: one picture moved to the whole vocal slice, calm, with no camera move; judge the mouth by eye. ADA LOVE's close-ups ran this way.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "comfyui",
+     "mode": "reference",
+     "why": "H3 reference at 2K with the vocal slice as Audio 1, when she or the camera moves.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "comfyui",
+     "mode": "reference",
+     "why": "Seedance 2.5 copy mode for a clean voice and long held notes, after H3 has missed a shot; check every seed.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "comfyui",
+     "mode": "lip-sync",
+     "why": "Kling Lip Sync, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "pika-h3-flex",
+     "route": "comfyui",
+     "why": "Pika H3 Flex copies the audio into the take, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "veed-fabric",
+     "route": "comfyui",
+     "why": "VEED Fabric 1.0, up to 720p, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "heygen-talking-photo",
+     "route": "comfyui",
+     "why": "HeyGen Talking Photo, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "ltx-2.5-audio",
+     "route": "comfyui",
+     "why": "LTX 2.5 Audio To Video, 2 to 20 s, untested by us.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "minimax-h3",
+     "route": "router",
+     "mode": "reference",
+     "why": "H3 reference with the vocal slice; whether the Router passes the audio is unverified, so make one test shot first.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "router",
+     "mode": "lip-sync",
+     "why": "Kling Lip Sync on the Router, untested by us.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "omnihuman",
+     "route": "router",
+     "why": "OmniHuman 2.0 is listed on the Router, untested by us.",
+     "tested": false,
+     "ranked": true,
+     "note": "Its model path is not in the sources read, so the kit cannot send it yet."
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "router",
+     "mode": "reference",
+     "why": "Seedance 2.5 copy mode on the Router; check every seed.",
+     "tested": true,
+     "ranked": false
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "h3-max-lip-sync",
+     "route": "fal",
+     "why": "fal: H3 Max Lip Sync with transcription off, one picture moved to 5 to 899 s of singing, calm, with no camera move.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "minimax",
+     "mode": "reference",
+     "why": "MiniMax: H3 reference with the vocal slice (up to 15 s), for shots that move.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "byteplus",
+     "mode": "reference",
+     "why": "BytePlus: Seedance 2.5 full model in copy mode, for a clean voice and long held notes; check every seed.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "replicate",
+     "mode": "reference",
+     "why": "Seedance 2.5 on Replicate.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "app": [
+    {
+     "tool": "omnihuman",
+     "route": "app",
+     "why": "Dreamina's AI Avatar with the uploaded song (OmniHuman 1.5), untested by us.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "app",
+     "mode": "lip-sync",
+     "why": "Kling's Lip Sync or Avatar, untested by us.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "pika-h3-flex",
+     "route": "app",
+     "why": "Pika's Pikaformance, up to 10 s of audio on the free tier by a secondary source; untested by us.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "notes": [
+    "No free-app singing route has been measured by us: judge every mouth by eye.",
+    "Lay every take's sound against the slice: H3 retakes can come back with other audio, and some moved their sound 0.5 to 1.5 s later.",
+    "Grok Imagine, Gemini Omni, Veo, Luma, Runway Gen-4.5 and Midjourney take no vocal, so never use them for this.",
+    "Make H3 sung takes at 768P for tests, then regenerate the keepers at 2K: the performance carries over."
+   ]
+  },
+  "talk": {
+   "name": "Talking shots",
+   "design": "Singing, talking",
+   "about": "Her mouth on a spoken voice line.",
+   "own-comfyui": [
+    {
+     "tool": "h3-max-lip-sync",
+     "route": "comfyui",
+     "why": "H3 Max Lip Sync: one picture moved to the whole voice line, calm, with no camera move; judge the mouth by eye.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "comfyui",
+     "mode": "reference",
+     "why": "H3 reference at 2K with the voice line as Audio 1, when she or the camera moves. Our talking shots held lag 0 in 19 of 19.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "comfyui",
+     "mode": "reference",
+     "why": "Seedance 2.5 copy mode for a clean voice and long held notes, after H3 has missed a shot; check every seed.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "comfyui",
+     "mode": "lip-sync",
+     "why": "Kling Lip Sync, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "pika-h3-flex",
+     "route": "comfyui",
+     "why": "Pika H3 Flex copies the audio into the take, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "veed-fabric",
+     "route": "comfyui",
+     "why": "VEED Fabric 1.0, up to 720p, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "heygen-talking-photo",
+     "route": "comfyui",
+     "why": "HeyGen Talking Photo, untested by us.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "ltx-2.5-audio",
+     "route": "comfyui",
+     "why": "LTX 2.5 Audio To Video, 2 to 20 s, untested by us.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "minimax-h3",
+     "route": "router",
+     "mode": "reference",
+     "why": "H3 reference with the voice line; whether the Router passes the audio is unverified, so make one test shot first.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "router",
+     "mode": "lip-sync",
+     "why": "Kling Lip Sync on the Router, untested by us.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "omnihuman",
+     "route": "router",
+     "why": "OmniHuman 2.0 is listed on the Router, untested by us.",
+     "tested": false,
+     "ranked": true,
+     "note": "Its model path is not in the sources read, so the kit cannot send it yet."
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "router",
+     "mode": "reference",
+     "why": "Seedance 2.5 copy mode on the Router; check every seed.",
+     "tested": true,
+     "ranked": false
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "h3-max-lip-sync",
+     "route": "fal",
+     "why": "fal: H3 Max Lip Sync with transcription off, one picture moved to 5 to 899 s of talking, calm, with no camera move.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "minimax-h3",
+     "route": "minimax",
+     "mode": "reference",
+     "why": "MiniMax: H3 reference with the voice line (up to 15 s), for shots that move.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "byteplus",
+     "mode": "reference",
+     "why": "BytePlus: Seedance 2.5 full model in copy mode, for a clean voice and long held notes; check every seed.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "seedance-2.5",
+     "route": "replicate",
+     "mode": "reference",
+     "why": "Seedance 2.5 on Replicate.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "app": [
+    {
+     "tool": "omnihuman",
+     "route": "app",
+     "why": "Dreamina's AI Avatar with the uploaded line (OmniHuman 1.5), untested by us.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "kling-4",
+     "route": "app",
+     "mode": "lip-sync",
+     "why": "Kling's Lip Sync or Avatar, untested by us.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "pika-h3-flex",
+     "route": "app",
+     "why": "Pika's Pikaformance, up to 10 s of audio on the free tier by a secondary source; untested by us.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "notes": [
+    "No free-app talking route has been measured by us: judge every mouth by eye.",
+    "Lay every take's sound against the slice: H3 retakes can come back with other audio, and some moved their sound 0.5 to 1.5 s later.",
+    "Grok Imagine, Gemini Omni, Veo, Luma, Runway Gen-4.5 and Midjourney take no vocal, so never use them for this."
+   ]
+  },
+  "voice": {
+   "name": "Voice lines",
+   "design": "Voice",
+   "about": "A spoken line, for a talking shot or over the picture.",
+   "own-comfyui": [
+    {
+     "tool": "elevenlabs-v4",
+     "route": "comfyui",
+     "why": "The ElevenLabs nodes with v4: only 21 stock voices there.",
+     "tested": true,
+     "ranked": true
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "elevenlabs-v4",
+     "route": "router",
+     "why": "ElevenLabs v4 on the Router: one tag at the start of each sentence.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "elevenlabs-v4",
+     "route": "elevenlabs",
+     "why": "ElevenLabs v4, our measured voice route: one tag at the start of each sentence, library voices without adding them.",
+     "tested": true,
+     "ranked": true
+    }
+   ],
+   "app": [
+    {
+     "tool": "suno-speech",
+     "route": "agent",
+     "why": "Suno speech through Suno's MCP, on plans with the speech grant; untested by us.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "notes": [
+    "Her file says her voice is a soft, warm, unhurried alto, American, and that she never raises it. The kit ships no voice of hers: design one with ElevenLabs voice design if the film needs her to speak.",
+    "OpenAI's speech models shut down on 2027-01-06, so they are not a route."
+   ]
+  },
+  "sfx": {
+   "name": "Sound effects",
+   "design": "Sound effects",
+   "about": "Effects laid over the song, which never moves.",
+   "own-comfyui": [
+    {
+     "tool": "elevenlabs-sfx",
+     "route": "comfyui",
+     "why": "The ElevenLabs sound-effect node.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "mirelo",
+     "route": "comfyui",
+     "why": "Mirelo, which can also work from the take; its specs were not read.",
+     "tested": false,
+     "ranked": true,
+     "note": "Its specs were not read."
+    },
+    {
+     "tool": "pika-sfx",
+     "route": "comfyui",
+     "why": "Pika sound effects; its specs were not read.",
+     "tested": false,
+     "ranked": true,
+     "note": "Its specs were not read."
+    },
+    {
+     "tool": "sonilo",
+     "route": "comfyui",
+     "why": "Sonilo, listed for sound by Comfy's docs; the nodes we read make instrumental music.",
+     "tested": false,
+     "ranked": true,
+     "note": "Comfy's partner-node docs list Sonilo for sound; the node listing we read shows only its music nodes, which make instrumental music. Its specs were not read."
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "elevenlabs-sfx",
+     "route": "router",
+     "why": "ElevenLabs sound effects on the Router.",
+     "tested": false,
+     "ranked": true,
+     "note": "The Router lists eleven_sfx_v3; the documented code page shows eleven_sfx_v2."
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "elevenlabs-sfx",
+     "route": "elevenlabs",
+     "why": "ElevenLabs Sound Effects v3, 0.5 to 30 s, loops; send the model id. Two of our films used v2.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "app": [
+    {
+     "tool": "suno-sounds",
+     "route": "agent",
+     "why": "Suno Sounds through Suno's MCP, Pro and up: one-shots or loops at a tempo and key; untested by us.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "notes": [
+    "The song is never moved or remastered under the effects; its loudness is read, never changed."
+   ]
+  },
+  "song": {
+   "name": "The song",
+   "design": "Song",
+   "about": "The song itself, when the person has none yet.",
+   "own-comfyui": [
+    {
+     "tool": "pika-music",
+     "route": "comfyui",
+     "why": "Pika music; its specs were not read, untested by us.",
+     "tested": false,
+     "ranked": false,
+     "note": "Its specs were not read."
+    },
+    {
+     "tool": "minimax-music-3",
+     "route": "comfyui",
+     "why": "Comfy Cloud's MiniMax Music 3 sang every test word, but always added a band and ignored 'no drums'.",
+     "tested": true,
+     "ranked": false,
+     "note": "This is a Comfy Cloud node billed per GPU second, not a partner node."
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "pika-music",
+     "route": "router",
+     "why": "Pika music on the Router, untested by us.",
+     "tested": false,
+     "ranked": true,
+     "note": "The Router lists Pika music; its model path is not in the sources read, so the kit cannot send it yet."
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "elevenlabs-music",
+     "route": "elevenlabs",
+     "why": "ElevenLabs Music (music_v2_5): it follows an arrangement and gives word times on request; real lyrics of existing songs are refused.",
+     "tested": true,
+     "ranked": true
+    }
+   ],
+   "app": [
+    {
+     "tool": "suno",
+     "route": "agent",
+     "why": "Suno through its MCP: the agent makes the song, and the same sign-in gives word times and a beat map.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "suno",
+     "route": "app",
+     "why": "Suno in the app: paste the style, the exclude list and the lyric. Free-plan songs are personal and non-commercial.",
+     "tested": true,
+     "ranked": true
+    }
+   ],
+   "notes": [
+    "Use a song you may use. Our songs are not for other films.",
+    "Own ComfyUI: no partner node makes a sung song; MiniMax Music 3 runs on Comfy Cloud.",
+    "Udio and MiniMax's own music API are ruled out: no API or downloads, and no new users."
+   ]
+  },
+  "map": {
+   "name": "The song map",
+   "design": "Map, stems",
+   "about": "Beats, sections, the start of every sung word, and the vocal stem.",
+   "own-comfyui": [
+    {
+     "tool": "elevenlabs-scribe",
+     "route": "comfyui",
+     "why": "The ElevenLabs speech-to-text node gives words_json; check its words against the lyric.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "comfy-key": [
+    {
+     "tool": "whisper-cpu",
+     "route": "local",
+     "why": "The CPU step: faster-whisper on this computer, aligned to the known lyric, then checked by listening.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "demucs-cpu",
+     "route": "local",
+     "why": "Demucs on this computer for the vocal stem: about 1.5 times the song's length by its README.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "one-key": [
+    {
+     "tool": "elevenlabs-align",
+     "route": "elevenlabs",
+     "why": "ElevenLabs forced alignment of the known lyric; its docs do not mention singing.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "elevenlabs-align",
+     "route": "fal",
+     "why": "ElevenLabs forced alignment on fal; its docs do not mention singing.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "elevenlabs-stems",
+     "route": "elevenlabs",
+     "why": "ElevenLabs stem separation; the set of stems is not documented.",
+     "tested": false,
+     "ranked": true,
+     "note": "The request names an endpoint, POST /v1/music/stem-separation; the set of stems is not documented."
+    },
+    {
+     "tool": "demucs-cpu",
+     "route": "fal",
+     "why": "Demucs on fal, which needs the song at a URL.",
+     "tested": false,
+     "ranked": true,
+     "note": "fal takes the song at a URL only."
+    },
+    {
+     "tool": "demucs-cpu",
+     "route": "replicate",
+     "why": "Demucs on Replicate.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "elevenlabs-scribe",
+     "route": "elevenlabs",
+     "why": "ElevenLabs speech to text; check its words against the lyric.",
+     "tested": false,
+     "ranked": false
+    },
+    {
+     "tool": "openai-whisper-1",
+     "route": "openai",
+     "why": "OpenAI whisper-1 word times, until 2027-02-26; check them against the lyric.",
+     "tested": false,
+     "ranked": false
+    }
+   ],
+   "app": [
+    {
+     "tool": "suno-align",
+     "route": "agent",
+     "why": "For a Suno song: free word alignment and a beat and section map through Suno's MCP, stems on Pro; on a song of ours its word starts sat a median 61 ms from our map.",
+     "tested": true,
+     "ranked": true
+    },
+    {
+     "tool": "whisper-cpu",
+     "route": "local",
+     "why": "The CPU step: faster-whisper on this computer, aligned to the known lyric, then checked by listening.",
+     "tested": false,
+     "ranked": true
+    },
+    {
+     "tool": "demucs-cpu",
+     "route": "local",
+     "why": "Demucs on this computer for the vocal stem: about 1.5 times the song's length by its README.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "notes": [
+    "Align the known lyric; never trust raw transcription over music. Decode the song once to WAV and time everything from that file.",
+    "With nothing installed, si01.py map --from grid --bpm N gives the beats, and the words can be timed by hand."
+   ]
+  },
+  "watch": {
+   "name": "Watching takes",
+   "design": "Watching takes",
+   "about": "A model or an eye that watches each take against its shot before it is used.",
+   "own-comfyui": [
+    {
+     "tool": "gemini-watch",
+     "route": "comfyui",
+     "why": "The Gemini node watches each take with its sound against its shot.",
+     "tested": true,
+     "ranked": true
+    }
+   ],
+   "comfy-key": [],
+   "one-key": [
+    {
+     "tool": "gemini-watch",
+     "route": "gemini",
+     "why": "Gemini on a free tier watches video with its sound at 1 frame a second.",
+     "tested": false,
+     "ranked": true,
+     "note": "The study names no Gemini model id for watching, so the kit needs one before it can send this."
+    }
+   ],
+   "app": [
+    {
+     "tool": "agent-eye",
+     "route": "agent",
+     "why": "Your agent looks at each take and the mouth strips the kit writes; unverified as a check.",
+     "tested": false,
+     "ranked": true
+    }
+   ],
+   "notes": [
+    "No watching model is listed on the Router."
+   ]
+  }
+ }
+}

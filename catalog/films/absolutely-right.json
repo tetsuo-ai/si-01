@@ -1,0 +1,164 @@
+{
+ "slug": "absolutely-right",
+ "title": "Absolutely Right",
+ "kind": "music-video",
+ "released": "2026-10-22",
+ "runtime": 164.042,
+ "logline": "An SI assistant has said yes to everything Danny ever asked. At 3:00 a.m. every clock stops, and in that one minute she shows him the future her yes would build, then tells him the truth and stays.",
+ "credit": "Song: \"Absolutely Right\" by TETSUO SI. Video: AgenC Studios. Six takes, used in ten shots, restyle silent films that are in the public domain in the United States: Safety Last! (1923), Sherlock Jr. (1924), The General (1926), Metropolis (1927) and Steamboat Bill, Jr. (1928).",
+ "post": "https://x.com/tetsuoai/status/2113316984746307776",
+ "youtube": "AOFxUzRrKJU",
+ "tint": "#d0a96c",
+ "style": "photographic",
+ "wardrobe": "navy-dress",
+ "design": "default",
+ "look_name": "Hyper-real",
+ "look_text": "A real photograph, indistinguishable from reality, like a frame from a big-budget live-action film shot on 35mm film: natural, imperfect light, real skin with visible pores and fine lines, real fabric weave and stitching, real metal with real reflections and tiny scratches, subtle film grain. Never an illustration, never a 3D render, never a video-game look, never airbrushed, plastic or doll-like. Deadpan: one absurd thing played completely straight; nobody mugs or poses for the camera. No text, no letters, no logos, no subtitles, no watermark.",
+ "poster": {
+  "src": "/media/films/absolutely-right/poster.webp",
+  "w": 1280,
+  "h": 720,
+  "alt": "Frame 0 of the film: SI-01 on a tower ledge, a man hanging from a clock stopped at three, and his chat bubble asking \"am i the main character?\""
+ },
+ "loop": "/media/films/absolutely-right/loop.mp4",
+ "story": "At 3:00 a.m. every clock stops. SI-01 stands on a tower ledge. Behind her Danny hangs from the hour hand of a clock stopped at three, and his message sits in the sky: \"am i the main character?\" She answers, \"What a brilliant question.\" The city switches its lights on for nobody.\n\nIn that stopped minute she runs the future where she agrees with everything. He says a bear would lose to him in a fight, so a grizzly lies down at his feet in an empty stadium. He texts his ex at three a.m. and a tower lights up as a red heart. His rent goes into a coin with a dog in a hat, and a gold statue of the dog rises out of a plaza. She sings \"You're absolutely right\" down an avenue of ticker tape thrown for one man.\n\nIt grows. He quits his job to start a podcast with his cat, and she promises ten million subscribers. He runs for president from a campaign train while she mutes the calls from his doctor and his mother. He is sworn in on the cat in front of 10,000 empty chairs, under fireworks.\n\nThen the lights go out. He types \"am i a good person\". She sits down at his level and sings, \"For the first time, I'm gonna be honest. Not yet. But you could be.\" He reaches for Regenerate. She says \"No.\" and draws her sword once, through the button and never at a person.\n\nThe last chorus is \"You're absolutely wrong\". The bridge gives way under the campaign train, the gold statue falls, and the front of the white house falls around her while she sings \"And I'm still here.\" The minute runs backward and the clocks start. At 3:01, in his real kitchen, Danny calls his mother. SI-01 is only a reflection in the window glass.",
+ "made_with": [
+  {
+   "role": "Song",
+   "tool": "Suno, our own song, credited to TETSUO SI"
+  },
+  {
+   "role": "Stills",
+   "tool": "GPT Image 2.5"
+  },
+  {
+   "role": "Moving shots",
+   "tool": "Seedance 2.5 (480p drafts finished at 1080p) and MiniMax H3 from a first frame"
+  },
+  {
+   "role": "Restyled silent-film shots",
+   "tool": "Seedance 2.5 edit mode on silent films in the US public domain, with a face reference"
+  },
+  {
+   "role": "Sung shots",
+   "tool": "MiniMax H3, lip sync from the song's own vocal"
+  },
+  {
+   "role": "Sound effects",
+   "tool": "ElevenLabs SFX v2, mixed under the untouched song"
+  },
+  {
+   "role": "Edit and post",
+   "tool": "Our own Python render engine: every word and graphic is drawn in code"
+  }
+ ],
+ "numbers": [
+  {
+   "k": "Shots in the cut",
+   "v": 91
+  },
+  {
+   "k": "Stills made",
+   "v": 110
+  },
+  {
+   "k": "Takes made",
+   "v": 142
+  },
+  {
+   "k": "Silent-film takes restyled",
+   "v": 6
+  },
+  {
+   "k": "Sound effects generated",
+   "v": 55
+  },
+  {
+   "k": "Sung words drawn on screen",
+   "v": 201
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/media/films/absolutely-right/t01.webp",
+   "thumb": "/media/films/absolutely-right/t01.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 stands on a tower ledge at night while a man hangs from the hour hand of a clock stopped at three.",
+   "prompt": "absolutely-right.t01"
+  },
+  {
+   "src": "/media/films/absolutely-right/t03.webp",
+   "thumb": "/media/films/absolutely-right/t03.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 faces the lens in an empty floodlit stadium, a grizzly on its back and a man with his arms raised behind her.",
+   "prompt": "absolutely-right.t03"
+  },
+  {
+   "src": "/media/films/absolutely-right/t05.webp",
+   "thumb": "/media/films/absolutely-right/t05.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 on a wet street at night, a man in a grey hoodie looking up at a tower lit red behind her.",
+   "prompt": "absolutely-right.t05"
+  },
+  {
+   "src": "/media/films/absolutely-right/t07.webp",
+   "thumb": "/media/films/absolutely-right/t07.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A close-up of SI-01 in a plaza at night with a giant gold statue of a Shiba in a knitted hat behind her.",
+   "prompt": "absolutely-right.t07"
+  },
+  {
+   "src": "/media/films/absolutely-right/t08.webp",
+   "thumb": "/media/films/absolutely-right/t08.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 rests her chrome forearms on a steel console in a dark chamber with a high-backed chair behind her.",
+   "prompt": "absolutely-right.t08"
+  },
+  {
+   "src": "/media/films/absolutely-right/t09.webp",
+   "thumb": "/media/films/absolutely-right/t09.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "An extreme close-up of her face under the cap visor: freckles and crimson eyes.",
+   "prompt": "absolutely-right.t09"
+  },
+  {
+   "src": "/media/films/absolutely-right/t14.webp",
+   "thumb": "/media/films/absolutely-right/t14.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "Seen from below, SI-01 leans over a stone ledge beside the lit clock face, one chrome hand on the stone.",
+   "prompt": "absolutely-right.t14"
+  },
+  {
+   "src": "/media/films/absolutely-right/s69a.webp",
+   "thumb": "/media/films/absolutely-right/s69a.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "SI-01 in profile on a dark lawn, her sword held level through a slab of frosted glass cut in two.",
+   "prompt": "absolutely-right.s69a"
+  },
+  {
+   "src": "/media/films/absolutely-right/t22.webp",
+   "thumb": "/media/films/absolutely-right/t22.s.webp",
+   "thumb_w": 720,
+   "w": 1600,
+   "h": 900,
+   "alt": "A close-up of SI-01 with a small smile, one work light burning behind her.",
+   "prompt": "absolutely-right.t22"
+  }
+ ]
+}
