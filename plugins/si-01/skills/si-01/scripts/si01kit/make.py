@@ -338,7 +338,11 @@ def _look(folder: Path, data: dict, order: dict, rel: str, facts: dict) -> list:
             notes.append(f"{rel} is {w}x{h}, not the film's {frame.get('aspect') or 'frame'} shape.")
     want_s = float((order.get("fields") or {}).get("duration") or 0)
     got_s = float(facts.get("duration") or 0)
-    if kind == "video" and want_s and got_s and got_s + 0.25 < want_s:
+    need = float((order.get("info") or {}).get("need") or 0) if order.get("stage") in ("sung", "talk") else 0.0
+    if kind == "video" and need and got_s:  # a sung or talking take follows its slice, not the length rounded up
+        if got_s + 0.5 / max(1.0, float((order.get("info") or {}).get("fps") or 24)) < need:
+            notes.append(f"{rel} runs {got_s:.2f} s, shorter than its {need:.2f} s slice.")
+    elif kind == "video" and want_s and got_s and got_s + 0.25 < want_s:
         notes.append(f"{rel} runs {got_s:.2f} s, shorter than the {want_s:g} s the order asked for.")
     if kind == "video" and order.get("stage") in ("sung", "talk") and not facts.get("has_audio"):
         notes.append(f"{rel} has no sound: check its mouth against the slice by eye, or lay the slice under it.")

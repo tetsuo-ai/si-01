@@ -535,10 +535,18 @@ def _pick_shot(folder: Path, data: dict, s: dict, src: Path) -> dict:
     os.utime(target, None)
     if slot == "still" and s.get("still") != rel(folder, target):
         s.pop("source", None)  # "source" told how the last still was made; this one is a file used as it is
+    entry = ""
+    if slot == "take":
+        have, skip = int(s.get("enter") or 0), take_entry(folder, s, target)
+        if skip != have:
+            s["enter"] = skip
+            entry = (f"The cut enters it {skip} frames in, where its order's model springs in over the first frames, and "
+                     f"the order asked for those frames (si01.py shot {s['id']} enter=0 uses it from frame 0)." if skip
+                     else f"The cut uses it from its first frame: the {have}-frame entry was the last take's.")
     s[slot] = rel(folder, target)
     save(folder, data)
     log(folder, f"Picked {s[slot]} as the {slot} of {s['id']}.")
-    line = [f"{s['id']} now uses {s[slot]} as its {slot}."]
+    line = [f"{s['id']} now uses {s[slot]} as its {slot}."] + ([entry] if entry else [])
     result = {"shot": s["id"], slot: s[slot]}
     if slot == "still":
         try:
@@ -548,6 +556,27 @@ def _pick_shot(folder: Path, data: dict, s: dict, src: Path) -> dict:
         line += said
         result["check"] = checked
     return done(result, " ".join(line), f"si01.py where --film {arg(folder)}")
+
+
+def take_entry(folder: Path, s: dict, take: Path) -> int:
+    """The frames the cut skips at the start of a take about to be picked for a shot. The entry follows the take: the
+    one its order says, 0 for a take made elsewhere. An entry the person set by hand (neither 0 nor the last take's
+    own) is kept, and so is the entry of the take the shot already has."""
+    have, before = int(s.get("enter") or 0), str(s.get("take") or "")
+    if before == rel(folder, take) or have not in (0, _order_enter(folder, folder / before) if before else 0):
+        return have
+    return _order_enter(folder, take)
+
+
+def _order_enter(folder: Path, take: Path) -> int:
+    """The frames to skip at the start of a take the kit's own order made, as that order says (its "info" "enter":
+    a Seedance take from a still springs in over its first 3 frames). 0 for a take made anywhere else."""
+    try:
+        made = read_json(take.with_suffix(".json"), {})
+        order = read_json(folder / "orders" / f"{made['order']}.json", {}) if made.get("order") else {}
+        return max(0, int((order.get("info") or {}).get("enter") or 0))
+    except (Problem, OSError, ValueError, KeyError, TypeError, AttributeError):
+        return 0
 
 
 FIT_WORDS = re.compile(r"\bscal|\bcrops?\b")  # the check's words for a picture's size and shape against the frame
@@ -1032,12 +1061,19 @@ def _times(rows) -> list:
     return sorted(out)
 
 
-def sung_over(lines, a: float, b: float) -> str:
+def sung_over(lines, a: float, b: float, eps: float = 0.0) -> str:
     """The words sung from a to b: every line of the song map that overlaps it, joined with a slash. A line that
-    began before a and ends within END_SLACK after it is the last sound of the shot before, not this one's."""
+    began before a and ends within END_SLACK after it is the last sound of the shot before, not this one's. A line
+    that starts within eps (one frame) before b is the next shot's first, as plan counts a cut there clean."""
     return " / ".join(str(x.get("text") or "") for x in lines or [] if isinstance(x, dict)
-                      and _is_time(x.get("start")) and _is_time(x.get("end")) and x["start"] < b and x["end"] > a
-                      and not (x["start"] < a and x["end"] - a <= END_SLACK))
+                      and _is_time(x.get("start")) and _is_time(x.get("end")) and x["start"] < b - eps
+                      and x["end"] > a and not (x["start"] < a and x["end"] - a <= END_SLACK))
+
+
+def starts_in(t: float, a: float, b: float, eps: float = 0.0) -> bool:
+    """Whether a word starting at t is the shot's, from a to b: it starts in the shot or within eps (one frame)
+    before it, where plan counts a cut clean; one that starts within eps before b is the next shot's."""
+    return a - eps <= t < b - eps
 
 
 def section_at(sections, a: float, b: float) -> str:
@@ -1179,7 +1215,7 @@ def cmd_plan(args) -> dict:
     shots = []
     for i, (a, b) in enumerate(zip(edges, edges[1:]), 1):
         shots.append({"id": f"s{i:02d}", "start": r3(a), "end": r3(b), "kind": kind, "section": section_at(sections, a, b),
-                      "scene": "", "action": "", "camera": "hold", "line": sung_over(lines, a, b), "cast": ["si01"],
+                      "scene": "", "action": "", "camera": "hold", "line": sung_over(lines, a, b, 1.0 / fps), "cast": ["si01"],
                       "place": "", "still": "", "take": "", "enter": 0, "keep_audio": False})
     kept = ""
     if any(str(s.get(k) or "").strip() for s in data.get("shots") or [] for k in ("scene", "action", "still", "take")):
@@ -1500,8 +1536,10 @@ def cmd_shot(args) -> dict:
     followed = []
 
     def follow(x: dict, old: tuple, now_: tuple, own_line: bool) -> None:
-        if not own_line and (x.get("line") or "") == sung_over(lines, *old) and sung_over(lines, *now_) != (x.get("line") or ""):
-            x["line"] = sung_over(lines, *now_)
+        eps = 1.0 / fps
+        if not own_line and (x.get("line") or "") in (sung_over(lines, *old), sung_over(lines, *old, eps)) and \
+                sung_over(lines, *now_, eps) != (x.get("line") or ""):
+            x["line"] = sung_over(lines, *now_, eps)
             followed.append(x["id"])
         if (x.get("section") or "") == section_at(sections, *old):
             x["section"] = section_at(sections, *now_)
@@ -1862,7 +1900,7 @@ def stages(folder: Path, data: dict) -> list:
     if no_sheet:
         if any(c.get("id") == HER for c in no_sheet):
             step, cmd = (f"SI-01's sheets come with the kit (si01.py sheets lists them), so pick one with "
-                         f"si01.py pick {HER} FILE", "si01.py sheets")
+                         f"si01.py pick {HER} FILE --film {film}", "si01.py sheets")
         else:
             step, cmd = _step(folder, _of(orders, "sheet"), [str(c.get("id") or "") for c in no_sheet],
                               ("sheet", "sheets"), lambda need: ("", f"si01.py order sheet --film {film}"))
@@ -1875,9 +1913,9 @@ def stages(folder: Path, data: dict) -> list:
         f" ({LOCK_WORDS[bd]})" + (f", {len(blank)} with no scene yet ({', '.join(blank[:8])}"
                                   f"{', ...' if len(blank) > 8 else ''})" if blank else "")),
         f"si01.py plan --film {film}" if not data.get("shots") else
-        "Write every shot (si01.py shot SHOT FIELD=VALUE ...), show the person the board sheet (si01.py board, "
-        "every shot's picture, times and words in board.html) and the board on the song (si01.py cut --board "
-        f"--review), then on their yes: si01.py lock board --film {film}")
+        f"Write every shot (si01.py shot SHOT FIELD=VALUE ... --film {film}), show the person the board sheet "
+        f"(si01.py board --film {film}, every shot's picture, times and words in board.html) and the board on the "
+        f"song (si01.py cut --board --review --film {film}), then on their yes: si01.py lock board --film {film}")
     shots = data.get("shots") or []
     no_still = [s["id"] for s in shots if not _has(folder, s.get("still"))]
     detail, cmd = _step(folder, _of(orders, "still"), no_still, ("still", "stills"),

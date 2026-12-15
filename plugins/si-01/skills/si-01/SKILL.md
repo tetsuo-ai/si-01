@@ -24,7 +24,7 @@ Paths here start at this skill's folder. From anywhere else, run the script by i
 5. **Check before you run.** Read the prompt yourself against what breaks her, below. Then `python3 scripts/si01.py check FILE` says what breaks her and which of our lines it lacks. It is a word check and a first pass only: it reads phrases, not meaning. When the word check cannot tell whose eyes a phrase names, because another being is named, it asks: Her eyes glow? Say whose they are (its eyes, the drone's eyes) and the question goes away.
 6. **Look at the result.** Each built prompt ends with a short list to check in the picture. The cap, the eyes and the hands go wrong first. A near miss is fixed with one edit from that picture, never with a new prompt from nothing.
 
-Show the person the prompt, what to attach and what to check before you spend anything on a model.
+Show the person the prompt, what to attach and what to check before you spend anything on a model. Where the person runs the prompt in their own app, as in the Claude apps, give each sheet's web address, not its path here: `build --json` lists them under `attach`, each with its `url`.
 
 ## Making a film
 

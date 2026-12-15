@@ -2,7 +2,7 @@
  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
  "name": "si-01",
  "displayName": "SI-01",
- "version": "1.0.0",
+ "version": "1.0.1",
  "description": "SI-01 for your agent: her ID block and sheets, the prompts her films ran, a prompt builder, the manual, and a kit that takes a song to a finished music video.",
  "logo": "assets/logo.svg",
  "suggestedPrompts": [

@@ -898,6 +898,23 @@ def _size_fields(tool: dict, route: str, aspect: str, asked) -> tuple:
     return {"size": f"{w}x{h}"}, {}, said
 
 
+HER_WORDS = re.compile(r"\b(her|she|herself)\b|SI-01")
+
+
+def _form_notes(notes: list, her: bool, route: str) -> list:
+    """The builder form's notes that hold for this order: none about her sheet or her face on a shot she is not in,
+    and no ComfyUI node setting on a route that is not the person's own ComfyUI."""
+    out = []
+    for n in notes:
+        if not her and HER_WORDS.search(n):
+            continue
+        if route != "comfyui":
+            n = " ".join(s for s in re.split(r"(?<=\.)\s+", n) if not s.startswith("On ComfyUI"))
+        if n:
+            out.append(n)
+    return out
+
+
 def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: int, oid: str,
           quality: str = "final", size="") -> dict:
     tool = tools.tool(choice["tool"])
@@ -949,6 +966,7 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
         shot = entry
         sid = shot["id"]
         her = HER in (shot.get("cast") or [])
+        info["her"] = her
         if stage in ("still", "take", "sung", "talk"):
             spec["scene"] = _clean(shot.get("scene"))
             if _clean(shot.get("wardrobe")):  # her outfit in this shot, in place of the film's
@@ -993,7 +1011,13 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
                 attach.append({"name": "Image 1: the shot's picked still" if role == "reference" else
                                "the first frame, the shot's picked still", "file": still, "role": role})
             if stage == "take":
-                seconds = float(shot.get("end") or 0) - float(shot.get("start") or 0) + int(shot.get("enter") or 0) / fps
+                # A form whose takes spring in over their first frames (Seedance from a still: 3) says so in its
+                # "enter": the take is ordered that much longer, and pick sets the shot's enter to it.
+                enter = int(shot.get("enter") or 0)
+                skip = 0 if sheets_take else int(model.get("enter") or 0)
+                if skip:
+                    info["enter"] = skip
+                seconds = float(shot.get("end") or 0) - float(shot.get("start") or 0) + max(enter, skip) / fps
             else:
                 rec = _slice(folder, data, shot, notes, voice_file)
                 if voice_file:
@@ -1006,6 +1030,7 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
                 seconds = float(rec.get("frames") or 0) / float(rec.get("fps") or fps) or \
                     float(rec["end"]) - float(rec["start"])
                 info["audio_start"] = r3(rec["start"])
+                info["need"] = r3(seconds)  # the slice's own length: an audio-led model makes this, not the rounded one
                 info["lead_frames"] = int(rec.get("lead_frames") or 0)
             if seconds <= 0:
                 raise Problem("it ends before it starts: fix its start and end in film.json")
@@ -1154,7 +1179,8 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
         if stage in ("still", "take", "sung", "talk") and _clean(entry.get("wardrobe")):
             prompt = out_of_uniform(prompt)
         built_attach = built.get("attach") or []
-        notes += [n for n in built.get("notes") or [] if n not in notes]
+        notes += [n for n in _form_notes(built.get("notes") or [], her or stage not in ("still", "take", "sung", "talk"),
+                                         choice["route"]) if n not in notes]
 
     # her sheets, then the sheets of the other people and the place the shot names. A first frame goes alone: a
     # take that starts on a still carries her look in it, and Seedance and H3 cannot mix a first frame with
@@ -1198,6 +1224,8 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
         quantity = count
     if choice.get("note"):
         notes.append(choice["note"])
+    if not attach:  # nothing goes with this order, so a form's line on what to attach has nothing to say
+        notes = [n for n in notes if not n.startswith("Attach ")]
     # model: the route's own name for the tool (a Router path, a node class, a provider's model id, an app, an agent
     # tool); connectors read it before tools.json. form: the builder form the prompt was written in.
     order = {"id": oid, "stage": stage, "shot": t["shot"], "tool": choice["tool"], "route": choice["route"],

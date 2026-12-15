@@ -418,7 +418,9 @@ def run():
         tk = _order(folder, "tk-s01-01")
         assert tk["attach"][0] == {"name": "the first frame, the shot's picked still", "file": "stills/st-s01-01-1.png",
                                    "role": "first_frame"}, tk["attach"]
-        assert tk["fields"]["duration"] == 4 and tk["unit"] == "second" and tk["quantity"] == 4, tk
+        # a 4 s shot, and Seedance springs in over its first 3 frames: the cut enters it 3 in, so it runs longer
+        assert tk["fields"]["duration"] == 5 and tk["unit"] == "second" and tk["quantity"] == 5, tk
+        assert tk["info"]["enter"] == 3 and tk["info"]["her"] is True, tk["info"]
         film.cmd_lock(A(film=f, name="orders:take"))
         make_()
         assert fake.sent[-1] == "tk-s01-01" and len(fake.sent) == 5, fake.sent
@@ -427,8 +429,12 @@ def run():
         assert tk["status"] == "done" and tk["results"] == ["takes/tk-s01-01-1.mp4"], tk
         info = media.info(folder / tk["results"][0])
         assert info["has_video"] and abs(info["duration"] - 2.0) < 0.2, info
-        assert any("shorter than the 4 s" in x for x in res["line"].splitlines()), res["line"]
+        assert any("shorter than the 5 s" in x for x in res["line"].splitlines()), res["line"]
         assert not film.shot(film.load(folder), "s01")["take"]
+        before = (folder / "film.json").read_text(encoding="utf-8")
+        res = film.cmd_pick(A(film=f, shot="s01", file=str(folder / tk["results"][0])))
+        assert film.shot(film.load(folder), "s01")["enter"] == 3 and "enters it 3 frames in" in res["line"], res
+        (folder / "film.json").write_text(before, encoding="utf-8")
 
         # two takes in one order: two requests, each numbered past the ones already out, two files
         res = order.cmd_order(A(film=f, stage="still", shots="s04", tool="", route="", count=2))

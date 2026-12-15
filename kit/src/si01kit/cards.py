@@ -30,7 +30,7 @@ import uuid
 from pathlib import Path
 
 from . import tools
-from .out import Problem, arg, read_json, replace
+from .out import Problem, arg, read_json, replace, runnable
 
 PASTE = ("paste", "app")
 CLOSED = ("done", "failed")
@@ -238,9 +238,10 @@ def _refuse(folder: Path, order: dict, t: dict) -> list:
     stage = order.get("stage", "")
     target = order.get("target") or order.get("shot") or ""
     change = CHANGE.get(stage, "the shot's scene or action can change")
-    out = ["Leave her description and the closing lines as they are: they keep her on model.",
-           f"Save nothing in drop/. Tell your agent what the app said: {change}, and a new attempt is written with: "
-           f"si01.py order {stage} --shots {target} --film {arg(folder)}"]
+    her = (order.get("info") or {}).get("her", True)  # an order from before the kit wrote it: she may be in it
+    out = ["Leave her description and the closing lines as they are: they keep her on model."] if her else []
+    out += [f"Save nothing in drop/. Tell your agent what the app said: {change}, and a new attempt is written with: "
+           + runnable(f"si01.py order {stage} --shots {target} --film {arg(folder)}")]
     alts = _alternatives(order)
     if alts:
         out.append("Another app for this: " + "; ".join(alts) + ".")
@@ -266,7 +267,7 @@ def card(folder, order: dict) -> dict:
             "other": OTHER_EXT[kind], "noun": noun(order), "keep": _keep(order),
             "refuse": _refuse(folder, order, t),
             "notes": [x.strip() for x in (order.get("note") or "").splitlines() if x.strip()],
-            "make": f"si01.py make --film {arg(folder)}"}
+            "make": runnable(f"si01.py make --film {arg(folder)}")}
 
 
 # ------------------------------------------------------------------ the card as Markdown
@@ -413,7 +414,7 @@ def render_page(title: str, folder: Path, cs: list) -> str:
     e = html.escape
     head = (f"<p>{e(title)}: {len(cs)} open card{'' if len(cs) == 1 else 's'}. Run each card in its app, save the file "
             "in the film's <code>drop/</code> folder under the name on the card, then run:</p>"
-            + _block_html("Command", f"si01.py make --film {arg(folder)}", "top-make")) if cs else \
+            + _block_html("Command", runnable(f"si01.py make --film {arg(folder)}"), "top-make")) if cs else \
         f"<p>{e(title)}: no open paste cards. Every paste order is done, or none was written.</p>"
     body = "\n".join(render_card_html(c) for c in cs)
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"

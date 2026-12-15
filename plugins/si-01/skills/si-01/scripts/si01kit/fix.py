@@ -10,9 +10,9 @@ first frame, so the range encoded again is the shot itself.
 Before anything replaces the master, both files are decoded and every frame hashed (framemd5). Every frame outside
 the range must hash the same as before, the sound packets must be the same, and the H.264 parameter sets must be
 byte for byte the master's. Only then does the new master take its place; the old one is kept as
-out/master-before-SHOT.mp4. A take is entered the shot's "enter" frames in, as the cut does; a take too short for
-the shot holds its last frame, and the line says for how many frames. When the master carries the words, they
-are drawn on the new frames from cut/words.ass.
+out/master-before-SHOT.mp4. A take is entered the shot's "enter" frames in, as the cut does, or where its own order
+says (film.take_entry); a take too short for the shot holds its last frame, and the line says for how many frames.
+When the master carries the words, they are drawn on the new frames from cut/words.ass.
 
 The fix becomes the shot's pick (a fixed still drops the "source" that told how the old still was made), and the
 line names the deliver that makes again whatever still shows the old shot: the vertical, a teaser or the vertical
@@ -417,9 +417,9 @@ def _copy_in(folder: Path, sid: str, new: Path) -> Path:
         return target
 
 
-def _pick(folder: Path, data: dict, s: dict, target: Path) -> tuple:
-    """Make the fix the shot's pick when a new cut would use it. Returns (its path in the folder, the slot it was
-    picked in or '', what to tell the person)."""
+def _pick(folder: Path, data: dict, s: dict, target: Path, enter: int = 0) -> tuple:
+    """Make the fix the shot's pick when a new cut would use it, entered `enter` frames in as the fix entered it.
+    Returns (its path in the folder, the slot it was picked in or '', what to tell the person)."""
     is_video = target.suffix.lower() in media.VIDEO_EXT
     where = film.rel(folder, target)
     kind = s.get("kind") or "shot"
@@ -433,6 +433,8 @@ def _pick(folder: Path, data: dict, s: dict, target: Path) -> tuple:
     if slot == "still" and s.get("still") != where:
         s.pop("source", None)  # "source" told how the old still was made; the fix is a file used as it is
     s[slot] = where
+    if is_video and enter != int(s.get("enter") or 0):
+        s["enter"] = enter  # the fix's own entry, so a new cut enters it where the fix did
     film.save(folder, data)
     return where, slot, f"{s['id']} now uses {where} as its {slot}, so a new cut keeps this fix."
 
@@ -492,7 +494,7 @@ def cmd_fix(args) -> dict:
     nvideo, _na, _nf = deliver.streams(new)
     if not nvideo:
         raise Problem(f"{new.name} has no picture in it.")
-    enter = 0 if is_still else max(0, int(s.get("enter") or 0))
+    enter = 0 if is_still else max(0, film.take_entry(folder, s, new))
     held = 0
     if not is_still:
         usable = _usable_frames(new, enter, fps)
@@ -637,7 +639,8 @@ def cmd_fix(args) -> dict:
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
-    where, slot, pick_note = _pick(folder, data, s, copy)
+    entry_by = "shot's enter" if enter == int(s.get("enter") or 0) else "take's order"
+    where, slot, pick_note = _pick(folder, data, s, copy, enter)
     rec = deliver.read_record(folder) or {"made": "", "source": "", "frames": {"film": film_n, "card": total - film_n,
                                                                              "all": total}}
     rec["master_sha"] = deliver.file_sha(master)
@@ -665,7 +668,7 @@ def cmd_fix(args) -> dict:
         lines.append(f"The take runs out {held} frames before the shot ends, so its last frame holds for those "
                      f"{held} frames ({held / float(fps):.2f} s).")
     if enter:
-        lines.append(f"The take was entered {enter} frames in, as the shot's enter says.")
+        lines.append(f"The take was entered {enter} frames in, as the {entry_by} says.")
     if words_note:
         lines.append(words_note)
     if s.get("keep_audio"):

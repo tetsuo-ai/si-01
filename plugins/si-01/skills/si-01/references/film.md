@@ -332,7 +332,7 @@ Judge each take:
 2. `si01.py check takes/tk-s05-01-1.mp4` measures it: frames, freezes, choppy motion, black frames, a jolt in its first frames, and whether it is long enough for its shot. It also writes a take strip, `takes/tk-s05-01-1-strip.jpg`: the take at 0, 25, 50 and 75 percent and its last frame, labelled, the frames the cut does not use marked. Look at her in every tile.
 3. Then by eye: frame 0 against the still; the edges, for bars; whether anything moves; her cap to the last frame, eyes that never start to glow, one of her, lips closed; no cut inside the take; the last frame at full size. Write down the frame where each event lands: the cut needs it.
 
-Set the shot's `enter`, the frames of the take to skip: `si01.py shot s05 enter=3`. A Seedance first-frame take enters 3 frames in. [finish.md](finish.md) says how to set it from an event or a jolt. A failed take is ordered again with its fault named in the prompt. Pick the one the person wants:
+Set the shot's `enter`, the frames of the take to skip: `si01.py shot s05 enter=3`. A Seedance first-frame take enters 3 frames in: its order asks for those 3 frames more, and `pick` and `fix` set the shot's `enter` to 3 for it, and back to 0 for a take that needs none. An `enter` you set by hand is kept. [finish.md](finish.md) says how to set it from an event or a jolt. A failed take is ordered again with its fault named in the prompt. Pick the one the person wants:
 
 ```
 si01.py pick s05 takes/tk-s05-01-1.mp4

@@ -26,29 +26,31 @@ On macOS, install `ffmpeg-full`: Homebrew's plain `ffmpeg` formula has no libass
 Claude Code:
 
 ```
-claude plugin marketplace add tetsuo-ai/si-01
+claude plugin marketplace add tetsuo-ai/si-01 --sparse .claude-plugin plugins
 claude plugin install si-01@si-01
 ```
 
-To update it: `claude plugin marketplace update si-01`, then `claude plugin update si-01@si-01`, and start a new session. To remove it: `claude plugin uninstall si-01@si-01`.
+`--sparse` fetches only the kit, not the site's pictures.
 
-Grok Build:
+To update it: `claude plugin marketplace update si-01`, then `claude plugin update si-01@si-01`, and start a new session. To remove it: `claude plugin uninstall si-01@si-01`, then `claude plugin marketplace remove si-01`.
+
+Grok Build, then a new Grok session (it fetches the whole repository, the site's pictures included, so the first add can take a while):
 
 ```
 grok plugin marketplace add tetsuo-ai/si-01
 grok plugin install si-01 --trust
 ```
 
-To update it: `grok plugin marketplace update`, then `grok plugin update si-01`. To remove it: `grok plugin uninstall si-01`.
+To update it: `grok plugin marketplace update`, then `grok plugin update si-01`. To remove it: `grok plugin uninstall si-01`, then `grok plugin marketplace remove si-01`.
 
 Codex, then a new Codex session:
 
 ```
-codex plugin marketplace add tetsuo-ai/si-01
+codex plugin marketplace add tetsuo-ai/si-01 --sparse .agents/plugins --sparse plugins
 codex plugin add si-01@si-01
 ```
 
-To update it: `codex plugin marketplace upgrade`, then `codex plugin add si-01@si-01` again. To remove it: `codex plugin remove si-01@si-01`.
+To update it: `codex plugin marketplace upgrade`, then `codex plugin add si-01@si-01` again. To remove it: `codex plugin remove si-01@si-01`, then `codex plugin marketplace remove si-01`.
 
 Antigravity, from a clone (written from Antigravity's documents; not yet run by us):
 
@@ -57,7 +59,7 @@ git clone https://github.com/tetsuo-ai/si-01
 agy plugin install ./si-01/plugins/si-01
 ```
 
-The Claude apps take the skill as a zip: click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload plugin; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout). In the Claude apps the skill gives her file, the builder, the films' prompts and the prompt check. A whole film, and the studio, need a computer with Python and ffmpeg, and we have not checked whether the apps' sandbox has ffmpeg: make a film in Claude Code, Codex or Grok Build on the person's own computer. Any other agent that reads skills takes the same zip, unpacked into its skills folder: `~/.agents/skills` for Codex, `~/.gemini/config/skills` for Antigravity. The site links the zip. Codex also finds the skill by itself in a clone of this repository, in `.agents/skills/`.
+The Claude apps take the skill as a zip: download https://si01.agenc.ag/kit/si-01-skill.zip, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload skill (Upload plugin where the menu has no Upload skill), and choose it; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout). In the Claude apps the skill gives her file, the builder, the films' prompts and the prompt check. A whole film, and the studio, need a computer with Python and ffmpeg, and we have not checked whether the apps' sandbox has ffmpeg: make a film in Claude Code, Codex or Grok Build on the person's own computer. Any other agent that reads skills takes the same zip, unpacked into its skills folder: `~/.agents/skills` for Codex and Antigravity (Antigravity also reads `~/.gemini/config/skills`), `~/.claude/skills` for Claude Code. Codex also finds the skill by itself in a clone of this repository, in `.agents/skills/`, when you start Codex inside the clone.
 
 Then ask for something:
 
@@ -82,6 +84,8 @@ A key is never pasted into a chat or a file, and the kit never prints, logs or s
 A person who would rather click than type opens the studio, `si01.py studio`: a page on their own computer, at an address with a token. With no film yet it opens a start page (what the computer has, the song, the lyric sheet, a title and Start). For a film it shows where the film is, the story and the sung words' times to fix by ear, the look, the board with every shot's picture and a crop or a take's frame cut for a shot, the paste cards with an upload box each, the yeses (each shows what it covers first) and players for every file the film makes. Every button runs the same command as the terminal, and sending always shows the dry run first. Its files are in `kit/src/studio/`.
 
 ## From a terminal
+
+These run from a clone. After a plugin install, the same script is in your agent's plugin folder: `~/.claude/plugins/cache/si-01/si-01/VERSION/skills/si-01/scripts/si01.py` for Claude Code, `~/.codex/plugins/cache/si-01/si-01/VERSION/skills/si-01/scripts/si01.py` for Codex.
 
 Her file:
 

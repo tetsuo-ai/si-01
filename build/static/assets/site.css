@@ -2462,11 +2462,19 @@ tr:last-child td {
   white-space: nowrap;
 }
 
+/* Code in a table breaks between its words, never inside a flag. On a phone each row is a card: a word that does not
+   fit moves down whole, and only one longer than the whole line wraps inside. */
+.tablewrap td code span,
+code .flag {
+  white-space: nowrap;
+}
+
 @media (max-width: 620px) {
-  .copyblock pre.code,
-  .copyblock.code pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+  .tablewrap td code span {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   .label,

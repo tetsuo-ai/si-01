@@ -169,7 +169,7 @@
       "{guard}"
      ],
      "notes": [
-      "Attach her sheet as the first reference picture. This is how every still in the films was made."
+      "Attach the pictures in the order listed: the first is Image 1. This is how every still in the films was made."
      ]
     },
     {
@@ -483,6 +483,7 @@
       "{guard}"
      ],
      "attach": false,
+     "enter": 3,
      "notes": [
       "Give Seedance 2.5 your approved still as the first frame. Order a draft (--quality draft, 480p) to judge the motion, then order the take again at --quality final: the final is a new take, so its motion will differ from the draft's.",
       "Frame 0 is the still, then the picture springs in about 0.7 % over frames 0 to 3, so the cut enters this take 3 frames in.",

@@ -194,13 +194,14 @@ def page(title: str, body: str, css: str = "", night: bool = False) -> str:
 
 # ------------------------------------------------------------------ each shot's card: its facts and its marks
 
-def _words_over(smap: dict, a: float, b: float) -> str:
-    """The words sung from a to b: every map word that starts inside the shot, else the lines over it."""
+def _words_over(smap: dict, a: float, b: float, eps: float = 0.0) -> str:
+    """The words sung from a to b: every map word that starts inside the shot (a word starting within eps, one
+    frame, before a cut is the later shot's), else the lines over it."""
     words = [w for w in smap.get("words") or [] if isinstance(w, dict) and isinstance(w.get("start"), (int, float))
-             and a <= float(w["start"]) < b and str(w.get("w") or "").strip()]
+             and film.starts_in(float(w["start"]), a, b, eps) and str(w.get("w") or "").strip()]
     if words:
         return " ".join(str(w["w"]).strip() for w in sorted(words, key=lambda w: float(w["start"])))
-    return film.sung_over(smap.get("lines"), a, b)
+    return film.sung_over(smap.get("lines"), a, b, eps)
 
 
 def _still_of(order: dict | None) -> str:
@@ -330,7 +331,7 @@ def _card(folder: Path, data: dict, s: dict, smap: dict, frame: tuple, lines: li
     card = {"id": sid, "start": a, "end": b, "kind": kind, "section": section, "camera": _clean(s.get("camera")),
             "framing": _clean(s.get("framing")), "scene": _clean(s.get("scene")), "action": _clean(s.get("action")),
             "line": _clean(s.get("line")), "says": " / ".join(_clean(x) for x in says),
-            "words": _clean(_words_over(smap, a, b)), "still": str(s.get("still") or "").strip(),
+            "words": _clean(_words_over(smap, a, b, 1.0 / film.frame_rate(data))), "still": str(s.get("still") or "").strip(),
             "take": str(s.get("take") or "").strip(), "enter": enter, "keep_audio": bool(s.get("keep_audio")),
             "cast": [str(x) for x in s.get("cast") or []], "place": _clean(s.get("place")), "source": s.get("source")}
     fw, fh = frame

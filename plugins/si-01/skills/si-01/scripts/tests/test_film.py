@@ -90,6 +90,7 @@ def run():
     try:
         pick_parts(parts, away)
         pick_spellings_and_check(parts, away)
+        take_entries(parts, away)
     finally:
         fixtures.cleanup(parts.parent)
         fixtures.cleanup(away)
@@ -130,6 +131,13 @@ def plan_cuts() -> None:
     assert 32.32 in cuts and not any(25.95 < c < 32.2 for c in cuts), cuts
     assert film.sung_over(stem, 32.32, 40.0) == "And I still chose you", film.sung_over(stem, 32.32, 40.0)
     assert film.sung_over(stem, 24.919, 32.32) == "I saw the worst of you"
+    # a line that starts less than a frame before a cut is the next shot's, in the plan and in the words on its card
+    near = [{"text": "first line", "start": 1.0, "end": 3.9}, {"text": "next line", "start": 3.98, "end": 6.0}]
+    assert film.sung_over(near, 0.0, 4.0, 1 / 24) == "first line", film.sung_over(near, 0.0, 4.0, 1 / 24)
+    assert film.sung_over(near, 4.0, 8.0, 1 / 24) == "next line"
+    assert film.sung_over(near, 0.0, 4.0) == "first line / next line"  # without the frame, both
+    assert not film.starts_in(3.98, 0.0, 4.0, 1 / 24) and film.starts_in(3.98, 4.0, 8.0, 1 / 24)
+    assert film.starts_in(3.9, 0.0, 4.0, 1 / 24) and not film.starts_in(3.9, 4.0, 8.0, 1 / 24)
 
 
 def plan_and_shot(folder: Path) -> None:
@@ -721,7 +729,10 @@ def pick_parts(folder: Path, away: Path) -> None:
     # where shows the board as a sheet too, and every command it gives on its own parses
     stages = film.stages(folder, film.load(folder))
     board = next(st for st in stages if st["name"] == "board")
-    assert "(si01.py board," in board["command"] and "si01.py lock board" in board["command"], board
+    here = f"--film {film.arg(folder)}"  # a person may run any of them from another folder
+    for words in ("si01.py board", "si01.py cut --board --review", "si01.py lock board"):
+        assert f"{words} {here}" in board["command"], (words, board)
+    assert f"si01.py shot SHOT FIELD=VALUE ... {here}" in board["command"], board
     for st in stages:
         if st["command"].startswith("si01.py "):
             parses(st["command"])
@@ -785,6 +796,54 @@ def pick_spellings_and_check(folder: Path, away: Path) -> None:
     # a full-size still says nothing more
     res = film.cmd_pick(Args(film=f, shot="s03", file="stills/s01-linked.png"))
     assert res["line"] == "s03 now uses stills/s01-linked.png as its still.", res["line"]
+
+
+def take_entries(folder: Path, away: Path) -> None:
+    """The cut's entry into a take follows the take: the frames its order says its model springs in over, 0 for any
+    other take, and an entry set by hand is kept."""
+    from si01kit import film
+
+    f = str(folder)
+
+    def saved(order_id: str, info) -> str:  # a take as make files it: the video, its sidecar, and the order's file
+        video = fixtures.take(folder / "takes", f"{order_id}-1.mp4", seconds=0.5, size="320x180")
+        video.with_suffix(".json").write_text(json.dumps({"order": order_id}), encoding="utf-8")
+        if info is not None:
+            (folder / "orders" / f"{order_id}.json").write_text(json.dumps({"id": order_id, "info": info}), encoding="utf-8")
+        return film.rel(folder, video)
+
+    def pick(file: str) -> tuple:
+        line = film.cmd_pick(Args(film=f, shot="s04", file=str(folder / file)))["line"]
+        return film.shot(film.load(folder), "s04")["enter"], line
+
+    def by_hand(enter: int) -> None:
+        data = film.load(folder)
+        film.shot(data, "s04")["enter"] = enter
+        film.save(folder, data)
+
+    (folder / "orders").mkdir(exist_ok=True)
+    springs, plain = saved("tk-s04-91", {"enter": 3}), saved("tk-s04-92", {})
+    by_hand(0)
+    enter, line = pick(springs)
+    assert enter == 3 and "enters it 3 frames in" in line and "shot s04 enter=0" in line, (enter, line)
+    enter, line = pick(plain)  # back to a take that starts clean: its first frames are not cut off
+    assert enter == 0 and "from its first frame" in line, (enter, line)
+    assert pick(springs)[0] == 3
+    by_hand(0)
+    assert pick(springs) == (0, f"s04 now uses {springs} as its take."), "the same take again keeps the person's entry"
+    by_hand(12)
+    enter, line = pick(plain)
+    assert enter == 12 and "frame" not in line, (enter, line)
+    # no order, no sidecar, or a sidecar that is not one: frame 0, and never an error
+    by_hand(0)
+    lost = saved("tk-s04-93", None)
+    assert pick(lost)[0] == 0
+    (folder / lost).with_suffix(".json").write_text("[1, 2]", encoding="utf-8")
+    assert pick(springs)[0] == 3 and pick(lost)[0] == 0
+    outside = fixtures.take(away, "made-elsewhere.mp4", seconds=0.5, size="320x180")
+    assert pick(springs)[0] == 3
+    film.cmd_pick(Args(film=f, shot="s04", file=str(outside)))
+    assert film.shot(film.load(folder), "s04")["enter"] == 0
 
 
 def _picture(path: Path, size: str) -> Path:

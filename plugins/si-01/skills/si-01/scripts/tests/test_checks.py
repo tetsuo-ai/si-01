@@ -207,6 +207,14 @@ def run():
         fixtures.ffmpeg("-f", "lavfi", "-i", "testsrc2=s=1920x1080:d=1", "-frames:v", "1", detail)
         res = checks.cmd_check(Args(file=str(detail), film=str(folder)))
         assert res["result"]["fails"] == 0 and res["result"]["warnings"] == 0, res["result"]["findings"]
+        # a PNG with an alpha layer, as apps save them, is fine while every pixel is opaque; see-through ones are said
+        for alpha, said in ((255, 0), (128, 1)):
+            layered = folder / "stills" / f"alpha-{alpha}.png"
+            fixtures.ffmpeg("-f", "lavfi", "-i", f"testsrc2=s=1920x1080:d=1:alpha={alpha},format=rgba", "-frames:v",
+                            "1", layered)
+            res = checks.cmd_check(Args(file=str(layered), film=str(folder)))
+            assert res["result"]["facts"]["alpha_min"] == alpha, res["result"]["facts"]
+            assert len(_levels(res, "warn", "see-through")) == said, (alpha, res["result"]["findings"])
         square = folder / "stills" / "square.png"
         fixtures.ffmpeg("-f", "lavfi", "-i", "testsrc2=s=1024x1024:d=1", "-frames:v", "1", square)
         res = checks.cmd_check(Args(file=str(square), film=str(folder)))
@@ -248,6 +256,25 @@ def run():
         assert abs(f["sound_offset_ms"]) <= 25, f
         assert r["fails"] == 0, r["findings"]
         assert f["black"] == [{"start": 0.0, "frames": 36}] and not _levels(res, "warn", "in s01"), r["findings"]
+
+        # 6c. a take that runs out 2 s before its shot ends: cutting again would hold the same frame, so the fail and
+        # the next step name a longer take; the cut's own list says which take ran out
+        ran_out = folder / "cut" / "cut-short.mp4"
+        media.ffmpeg(["-f", "lavfi", "-i", f"testsrc2=s=640x360:r={fps}:d=10", "-f", "lavfi", "-i",
+                      f"testsrc2=s=640x360:r={fps}:d=4", "-i", str(song), "-filter_complex",
+                      "[0:v]tpad=stop_mode=clone:stop_duration=2[a];[a][1:v]concat=n=2:v=1[v]", "-map", "[v]", "-map",
+                      "2:a"] + media.x264(preset="veryfast") + media.aac() + media.strip_meta()
+                     + ["-t", str(seconds), str(ran_out)])
+        ran_out.with_suffix(".json").write_text(json.dumps({"shots": [{"id": "s03", "held": 48}]}), encoding="utf-8")
+        res = checks.cmd_check(Args(file=str(ran_out), film=str(folder)))
+        said = _levels(res, "fail", "freezes in the moving shot s03")
+        assert said and "Its take runs out 48 frames early" in said[0]["message"], res["result"]["findings"]
+        assert res["command"].startswith("si01.py order take --shots s03 --film"), res["command"]
+        ran_out.with_suffix(".json").unlink()  # with no list, the fail stands and the next step is the cut, as before
+        res = checks.cmd_check(Args(file=str(ran_out), film=str(folder)))
+        said = _levels(res, "fail", "freezes in the moving shot s03")
+        assert said and "runs out" not in said[0]["message"], res["result"]["findings"]
+        assert res["command"].startswith("si01.py cut "), res["command"]
 
         # 7. delivery: a clean master passes; a comment tag fails; an index at the end fails
         out = folder / "out"

@@ -720,6 +720,17 @@ class _Check:
 
 # ------------------------------------------------------------------ stills
 
+def _alpha_min(path) -> int | None:
+    """The lowest alpha value of a picture's first frame (255: every pixel is opaque), or None when ffmpeg cannot
+    measure it."""
+    try:
+        res = media.ffmpeg(["-i", str(path), "-frames:v", "1", "-vf", "alphaextract,format=gray", "-f", "rawvideo",
+                            "-"], timeout=120, what="the see-through check")
+    except Problem:
+        return None
+    return min(res.stdout) if res.stdout else None
+
+
 def _check_still(c: _Check) -> None:
     size = c.path.stat().st_size
     try:
@@ -768,7 +779,13 @@ def _check_still(c: _Check) -> None:
         c.add("warn", f"The file is small for its size ({size // 1024} KB for {w}x{h}): little detail, or heavy "
                       "compression.")
     if any(x in (inf.get("pix_fmt") or "") for x in ("rgba", "bgra", "argb", "abgr", "ya8", "ya16", "yuva", "gbrap")):
-        c.add("warn", "It has a see-through layer: a video model or the cut can show the see-through parts as black.")
+        low = _alpha_min(c.path)  # an alpha channel alone is common (PNGs saved by apps); see-through pixels matter
+        c.facts["alpha_min"] = low
+        if low is None:
+            c.add("warn", "It has a see-through layer: a video model or the cut can show the see-through parts as "
+                          "black.")
+        elif low < 255:
+            c.add("warn", "It has see-through parts: a video model or the cut can show them as black.")
     if c.data is None:
         c.add("info", f"{w}x{h}. No film was found, so its shape is not compared with a film's frame.")
     elif c.rel.startswith(("sheets/", "out/")):
@@ -877,8 +894,8 @@ def _sung_part(c: _Check, inf: dict, fps: float, frames: int) -> float | None:
                       f"(frame {int(round((start - t0) * fps))}).")
     # the mouth strip: the take at the start of each sung word inside the shot
     smap = read_json(c.folder / c.data["song"]["map"], default={}) if c.data["song"].get("map") else {}
-    words = sorted((w for w in smap.get("words", []) if start <= float(w.get("start", -1)) < end),
-                   key=lambda w: float(w["start"]))
+    words = sorted((w for w in smap.get("words", []) if film_mod.starts_in(float(w.get("start", -1)), start, end,
+                                                                      1.0 / c.fps)), key=lambda w: float(w["start"]))
     look = "Look for open lips on every word."
     if words:
         picks = [(f"{w.get('w', '')}  {float(w['start']):.2f} s", float(w["start"]) - t0) for w in words]
@@ -1225,10 +1242,25 @@ def _check_cut(c: _Check) -> None:
     if board_like and frozen_in:
         c.add("info", "Its shots hold still pictures, as a board cut does, so held pictures are not faults here.")
     else:
+        try:  # the cut's own list says which takes ran out before their shot ended, so their last frame was held
+            listing = read_json(c.path.with_suffix(".json"), default={})
+        except Problem:
+            listing = {}
+        held = {str(x.get("id")): int(x.get("held") or 0) for x in (listing.get("shots") or [])
+                if isinstance(x, dict)} if isinstance(listing, dict) else {}
+        kinds = {str(x.get("id")): x.get("kind") for x in shots}
+        short = []
         for sid, first, inside in frozen_in[:6]:
+            why = ""
+            if held.get(sid):
+                stage = kinds.get(sid) if kinds.get(sid) in ("sung", "talk") else "take"
+                short.append((sid, stage))
+                why = (f" Its take runs out {_plural(held[sid], 'frame')} early, and cutting again keeps that: order "
+                       f"a longer take (si01.py order {stage} --shots {sid}).")
             c.add("fail" if inside / fps >= FREEZE_FAIL else "warn",
                   f"It freezes in the moving shot {sid}: one picture holds for {_plural(inside, 'frame')} "
-                  f"({inside / fps:.2f} s) from {first / fps:.3f} s.")
+                  f"({inside / fps:.2f} s) from {first / fps:.3f} s.{why}")
+        c.facts["short_takes"] = [{"shot": sid, "stage": stage} for sid, stage in short]
     # flashes: information only
     fl = flashes(stats, fps)
     c.facts["flashes"] = [r3(i / fps) for i in fl]
@@ -1474,6 +1506,11 @@ def _next_command(c: _Check, kind: str) -> str:
     if kind == "delivery":
         return f"si01.py deliver {film}" if c.fails() else f"si01.py where {film}"
     if kind == "cut":
+        short = c.facts.get("short_takes") or []
+        if short:  # a take that runs out is fixed by a longer take, not by cutting again
+            stage = short[0]["stage"]
+            ids = ",".join(x["shot"] for x in short if x["stage"] == stage)
+            return f"si01.py order {stage} --shots {ids} {film}"
         return f"si01.py cut {film}" if c.fails() else f"si01.py where {film}"
     if kind in ("still", "take", "sung") and shot:
         slot = "still" if kind == "still" else "take"

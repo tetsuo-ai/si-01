@@ -32,29 +32,31 @@ On macOS, install `ffmpeg-full`: Homebrew's plain `ffmpeg` has no libass and no 
 Claude Code:
 
 ```
-claude plugin marketplace add tetsuo-ai/si-01
+claude plugin marketplace add tetsuo-ai/si-01 --sparse .claude-plugin plugins
 claude plugin install si-01@si-01
 ```
 
-To update it: `claude plugin marketplace update si-01`, then `claude plugin update si-01@si-01`, and start a new session. To remove it: `claude plugin uninstall si-01@si-01`.
+`--sparse` fetches only the kit, not the site's pictures.
 
-Grok Build:
+To update it: `claude plugin marketplace update si-01`, then `claude plugin update si-01@si-01`, and start a new session. To remove it: `claude plugin uninstall si-01@si-01`, then `claude plugin marketplace remove si-01`.
+
+Grok Build, then start a new Grok session (it fetches the whole repository, the site's pictures included, so the first add can take a while):
 
 ```
 grok plugin marketplace add tetsuo-ai/si-01
 grok plugin install si-01 --trust
 ```
 
-To update it: `grok plugin marketplace update`, then `grok plugin update si-01`. To remove it: `grok plugin uninstall si-01`.
+To update it: `grok plugin marketplace update`, then `grok plugin update si-01`. To remove it: `grok plugin uninstall si-01`, then `grok plugin marketplace remove si-01`.
 
 Codex, then start a new Codex session:
 
 ```
-codex plugin marketplace add tetsuo-ai/si-01
+codex plugin marketplace add tetsuo-ai/si-01 --sparse .agents/plugins --sparse plugins
 codex plugin add si-01@si-01
 ```
 
-To update it: `codex plugin marketplace upgrade`, then `codex plugin add si-01@si-01` again. To remove it: `codex plugin remove si-01@si-01`.
+To update it: `codex plugin marketplace upgrade`, then `codex plugin add si-01@si-01` again. To remove it: `codex plugin remove si-01@si-01`, then `codex plugin marketplace remove si-01`.
 
 Antigravity, from a clone of the repository (written from Antigravity's documents; we have not run these steps ourselves yet):
 
@@ -65,9 +67,9 @@ agy plugin install ./si-01/plugins/si-01
 
 `agy plugin list` then shows it. In the Antigravity app or IDE, copy `si-01/plugins/si-01` into `~/.gemini/config/plugins/` for every workspace. After a Claude Code install, `agy plugin import claude` brings it over.
 
-The Claude apps: download https://si01.agenc.ag/kit/si-01-skill.zip, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload plugin, and choose the zip. Where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout). In the Claude apps the skill gives her file, the builder, the films' prompts and the prompt check. A whole film, and the studio, need a computer with Python and ffmpeg, and we have not checked whether the apps' sandbox has ffmpeg: make a film in Claude Code, Codex or Grok Build on your own computer.
+The Claude apps: download https://si01.agenc.ag/kit/si-01-skill.zip, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload skill (Upload plugin where the menu has no Upload skill), and choose the zip. Where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout). In the Claude apps the skill gives her file, the builder, the films' prompts and the prompt check. A whole film, and the studio, need a computer with Python and ffmpeg, and we have not checked whether the apps' sandbox has ffmpeg: make a film in Claude Code, Codex or Grok Build on your own computer.
 
-Any other agent that reads skills: unzip https://si01.agenc.ag/kit/si-01-skill.zip into its skills folder: `~/.agents/skills` for Codex, `~/.gemini/config/skills` for Antigravity, `~/.claude/skills` for Claude Code. Codex also reads the skill from a clone of the repository by itself, from its `.agents/skills` folder, when you start it inside the clone.
+Any other agent that reads skills: unzip https://si01.agenc.ag/kit/si-01-skill.zip into its skills folder: `~/.agents/skills` for Codex and Antigravity (Antigravity also reads `~/.gemini/config/skills`), `~/.claude/skills` for Claude Code. unzip makes only one missing folder, so run `mkdir -p` on the folder first. Codex also reads the skill from a clone of the repository by itself, from its `.agents/skills` folder, when you start it inside the clone.
 
 The server alone, for Codex: `codex mcp add si-01 -- python3 ~/.agents/skills/si-01/scripts/si01_mcp.py`, after the skill is unzipped there.
 

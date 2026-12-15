@@ -10,8 +10,10 @@ to GPT Image, Seedream and Nano Banana as named pictures after hers, and to a sh
 or final in a take's fields and note, read by Comfy Router (Seedance 480p draft, H3 768P draft and 2K final);
 order voice --design writes the film's voice design; every tool named with its --tool id."""
 
+import html
 import json
 import os
+import re
 import types
 from pathlib import Path
 
@@ -362,7 +364,7 @@ def run():
     audit_case()
     from si01kit import film, order, song, tools
     from si01kit.adapters import comfy_router, elevenlabs
-    from si01kit.out import Problem
+    from si01kit.out import Problem, arg, runnable
 
     folder = fixtures.film("order-test", shots=4)
     cfg = fixtures.workdir("order-config")
@@ -426,10 +428,28 @@ def run():
             assert f"{i}.png" in card and "```prompt" in card and "chatgpt.com" in card, card[:300]
             assert "GPT Image 2.5 (--tool gpt-image-2.5) in ChatGPT" in card, card[:300]
             assert "--route app" not in card and "(--route paste --tool seedream-5-pro)" in card, card
+            assert "Leave her description" in card and runnable(f"si01.py make --film {arg(folder)}") in card, card
+            assert runnable(f"si01.py order still --shots {_order(folder, i)['shot']} --film {arg(folder)}") in card, card
         page = (folder / "orders" / "cards.html").read_text(encoding="utf-8")
+        assert html.escape(runnable(f"si01.py make --film {arg(folder)}")) in page, page[:600]
         assert page.count('<section class="card"') == 4 and "4 open cards" in page, page[:300]
         assert "src=\"http" not in page and "href=\"http" not in page and "<script src" not in page
         assert "Wrote 4 still orders for GPT Image 2.5 (--tool gpt-image-2.5) by paste in ChatGPT" in res["line"]
+
+        # a shot she is not in: its card says nothing about her, and nothing goes with it, so no line on attaching
+        data = film.load(folder)
+        film.shot(data, "s04")["cast"] = []
+        film.save(folder, data)
+        order_("still", shots="s04")
+        card = (folder / "orders" / "cards" / "st-s04-01.md").read_text(encoding="utf-8")
+        o4 = _order(folder, "st-s04-01")
+        assert o4["info"]["her"] is False and not o4["attach"], o4
+        assert "Leave her description" not in card and "Attach " not in o4["note"], (card, o4["note"])
+        assert not re.search(r"\b(her|she)\b|SI-01", o4["note"]) and "On ComfyUI" not in o4["note"], o4["note"]
+        data = film.load(folder)
+        film.shot(data, "s04")["cast"] = ["si01"]
+        film.save(folder, data)
+        order_("still", shots="s04")
 
         # a card follows its order: a draft's prompt changed by hand reaches its card and the page at the next order
         o2 = _order(folder, "st-s02-01")

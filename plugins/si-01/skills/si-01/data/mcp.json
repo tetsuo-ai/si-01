@@ -2,7 +2,7 @@
  "server": {
   "name": "si-01",
   "title": "SI-01",
-  "version": "1.0.0"
+  "version": "1.0.1"
  },
  "instructions": "SI-01's file: who she is, the prompts her films ran, and a builder that writes new ones in her words. Call si01_character first.",
  "tools": [

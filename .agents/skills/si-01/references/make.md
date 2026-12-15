@@ -10,13 +10,13 @@ The kit makes a music video of her with you, from your song to the delivered fil
 2. **Give it your song** and its lyric sheet, in plain words:
 
    ```prompt
-   Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Use what si01.py have finds on this computer, and stop for my yes at every lock and before every batch.
+   Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Check this computer with `si01.py have`, use what it finds, and stop for my yes at every lock and before every batch.
    ```
 
 3. **Say yes at each stage.** The agent writes the story and the board with you, and stops for your yes at the story, the look, the board, every batch before it is sent, the picks and the cut. Before each batch it shows you the exact requests it would send.
 4. **Take your film:** the master, a 9:16 vertical, a teaser and the same teaser at 9:16, a poster and a post text draft for your viewers, ending on your own end card.
 
-If you would rather click than type, run `si01.py studio`, or ask the agent to open your film in it. With no film yet it opens a start page: give it the song, its lyric sheet and a title, and it makes the film folder. The studio is a page on your own computer: where the film is and the next step, the story and the sung words' times to fix by ear, the look, the board with every shot's picture, the paste cards with an upload box for each, your yeses, and a player for every file the film makes. Every button runs the same command as the terminal, every yes shows what it covers first, and sending always shows the dry run first. Keys are the one thing you add in a terminal.
+If you would rather click than type, ask the agent to open the studio, or run `si01.py studio` yourself, with the script's full path (the [kit page](https://si01.agenc.ag/kit/) says where it is). With no film yet it opens a start page: give it the song, its lyric sheet and a title, and it makes the film folder. The studio is a page on your own computer: where the film is and the next step, the story and the sung words' times to fix by ear, the look, the board with every shot's picture, the paste cards with an upload box for each, your yeses, and a player for every file the film makes. Every button runs the same command as the terminal, every yes shows what it covers first, and sending always shows the dry run first. Keys are the one thing you add in a terminal.
 
 There are three ways to run it, and none of them needs a GPU. Each also needs Python 3.10 or newer and ffmpeg on your computer, where the cut, the sung words and the delivery run.
 
@@ -68,7 +68,7 @@ Make a still of SI-01 at the rail of a rooftop at dawn, close-up, in the hello, 
 For a whole film, give it the song:
 
 ```prompt
-Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Use what si01.py have finds on this computer, and stop for my yes at every lock and before every batch.
+Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Check this computer with `si01.py have`, use what it finds, and stop for my yes at every lock and before every batch.
 ```
 
 To work in your browser:

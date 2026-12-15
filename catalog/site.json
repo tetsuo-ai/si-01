@@ -57,7 +57,7 @@
     "steps": [
      {
       "text": "In a new session, with [the kit installed](#kit), give your agent the song and its lyric sheet in plain words:",
-      "code": "Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Use what si01.py have finds on this computer, and stop for my yes at every lock and before every batch.",
+      "code": "Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Check this computer with `si01.py have`, use what it finds, and stop for my yes at every lock and before every batch.",
       "copy_name": "the request",
       "wrap": true
      },
@@ -71,7 +71,7 @@
     "name": "In your browser",
     "steps": [
      {
-      "text": "Rather click than type? Run `si01.py studio`: with no film yet it opens a start page for the song, its lyric sheet and a title. Or ask your agent to open your film in it.",
+      "text": "Rather click than type? Ask your agent to open the studio, or run `si01.py studio` yourself (with the script's full path: [the kit page](/kit/) says where it is). With no film yet it opens a start page for the song, its lyric sheet and a title.",
       "code": "Open my film in the studio, so I can see the board and say yes there.",
       "copy_name": "the request",
       "wrap": true
@@ -152,12 +152,13 @@
    "name": "Claude Code",
    "steps": [
     {
-     "text": "Add the kit and install it. One plugin brings the skill and the server.",
-     "code": "claude plugin marketplace add {{repo_slug}}\nclaude plugin install si-01@si-01"
+     "text": "Add the kit and install it. One plugin brings the skill and the server, and `--sparse` fetches only the kit, not this site's pictures.",
+     "code": "claude plugin marketplace add {{repo_slug}} --sparse .claude-plugin plugins\nclaude plugin install si-01@si-01"
     },
     {
      "text": "Start a new session and ask for something.",
-     "code": "Make a still of SI-01 on a rooftop at dawn, close-up, in the hello, world look."
+     "code": "Make a still of SI-01 on a rooftop at dawn, close-up, in the hello, world look.",
+     "wrap": true
     }
    ]
   },
@@ -166,7 +167,7 @@
    "name": "Grok Build",
    "steps": [
     {
-     "text": "Grok Build reads the same kit.",
+     "text": "Grok Build reads the same kit. It fetches the whole repository, this site's pictures included, so the first add can take a while. Install it, then start a new Grok session.",
      "code": "grok plugin marketplace add {{repo_slug}}\ngrok plugin install si-01 --trust"
     }
    ]
@@ -176,8 +177,8 @@
    "name": "Codex",
    "steps": [
     {
-     "text": "Codex reads the same repository. Add it, install the plugin, then start a new session.",
-     "code": "codex plugin marketplace add {{repo_slug}}\ncodex plugin add si-01@si-01"
+     "text": "Codex reads the same repository; `--sparse` fetches only the kit. Add it, install the plugin, then start a new session.",
+     "code": "codex plugin marketplace add {{repo_slug}} --sparse .agents/plugins --sparse plugins\ncodex plugin add si-01@si-01"
     }
    ]
   },
@@ -196,7 +197,7 @@
    "name": "Claude apps",
    "steps": [
     {
-     "text": "Download the skill. In the app, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload plugin, and choose the zip; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout).",
+     "text": "[Download the skill]({{skill_zip_url}}). In the app, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload skill (Upload plugin where the menu has no Upload skill), and choose the zip; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout).",
      "code": "{{skill_zip_url}}"
     },
     {
@@ -209,12 +210,13 @@
    "name": "Any other agent",
    "steps": [
     {
-     "text": "Unzip the skill where your agent reads skills: Claude Code reads `~/.claude/skills`, Codex `~/.agents/skills` and Antigravity `~/.gemini/config/skills`.",
-     "code": "curl -sL {{skill_zip_url}} -o si-01-skill.zip\nunzip -o si-01-skill.zip -d ~/.claude/skills/\nunzip -o si-01-skill.zip -d ~/.agents/skills/"
+     "text": "Unzip the skill where your agent reads skills: Claude Code reads `~/.claude/skills`, and Codex and Antigravity `~/.agents/skills` (Antigravity also reads `~/.gemini/config/skills`).",
+     "code": "curl -sL {{skill_zip_url}} -o si-01-skill.zip\nmkdir -p ~/.claude/skills ~/.agents/skills\nunzip -o si-01-skill.zip -d ~/.claude/skills/\nunzip -o si-01-skill.zip -d ~/.agents/skills/"
     },
     {
      "text": "Or install nothing. Paste this to any agent that can read the web.",
-     "code": "Read {{llms_url}} and help me make something with SI-01."
+     "code": "Read {{llms_url}} and help me make something with SI-01.",
+     "wrap": true
     }
    ]
   },

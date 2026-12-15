@@ -190,7 +190,9 @@ def strip_first_h1(md: str) -> str:
 
 def shell(site, *, path: str, title: str, description: str, body: str, section: str = "",
           image: str | None = None, md_path: str | None = None, wide: bool = False,
-          scripts: tuple[str, ...] = ()) -> str:
+          scripts: tuple[str, ...] = (), listed: bool = True) -> str:
+    # listed=False: the not-found page, served at every missing address, so it names no address of its own and asks
+    # search engines not to list it
     s = site.cat["site"]
     v = site.asset_version
     full_title = s["name"] + " · " + s["studio"] if path == "/" else f"{title} · {s['name']}"
@@ -201,6 +203,9 @@ def shell(site, *, path: str, title: str, description: str, body: str, section: 
         for key, text, href in NAV
     )
     alt_md = f'<link rel="alternate" type="text/markdown" href="{site.url("/" + md_path)}">' if md_path else ""
+    own_address = (f'<link rel="canonical" href="{e(site.abs(path), quote=True)}">' if listed else
+                   '<meta name="robots" content="noindex">')
+    og_address = f'<meta property="og:url" content="{e(site.abs(path), quote=True)}">\n' if listed else ""
     extra = "".join(f'<script src="{site.url("/assets/" + name)}?v={v}" defer></script>' for name in scripts)
     md_link = (
         f'<a href="{site.url("/" + md_path)}">This page as Markdown</a>' if md_path else ""
@@ -212,12 +217,11 @@ def shell(site, *, path: str, title: str, description: str, body: str, section: 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description, quote=True)}">
-<link rel="canonical" href="{e(site.abs(path), quote=True)}">
+{own_address}
 {alt_md}
 <meta property="og:title" content="{e(full_title, quote=True)}">
 <meta property="og:description" content="{e(description, quote=True)}">
-<meta property="og:url" content="{e(site.abs(path), quote=True)}">
-<meta property="og:site_name" content="{e(s['name'], quote=True)}">
+{og_address}<meta property="og:site_name" content="{e(s['name'], quote=True)}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="{e(og_image, quote=True)}">
 <meta name="twitter:card" content="summary_large_image">
@@ -1080,7 +1084,8 @@ def kit(site) -> None:
         section("The MCP server's tools", tools_table, tag="For your agent", ident="mcp",
                 lede=e(subst(site, site.cat["site"]["mcp_lede"])))
         + section("Files and JSON", ep_table, tag="For your agent", ident="api",
-                  lede="Every page has a Markdown twin: add .md to its address without the trailing slash.")
+                  lede="Every page has a Markdown twin: add .md to its address without the trailing slash "
+                       "(the home page's is /index.md).")
     )
     page = site.cat["pages"]["kit"]
     meta = page["meta"]
@@ -1886,7 +1891,8 @@ def not_found(site) -> None:
 {page_head('SI-01 // 404', 'Nothing here', lede='That page does not exist.')}
 <p class="more">{button(site, '/', 'Back to the start', 'solid')}</p>
 """
-    doc = shell(site, path="/404.html", title="Not found", description="That page does not exist.", body=body)
+    doc = shell(site, path="/404.html", title="Not found", description="That page does not exist.", body=body,
+                listed=False)
     site.put("404.html", doc)
 
 

@@ -66,7 +66,8 @@ def _inline(text: str, base: str) -> str:
         return f"\x00{len(stash) - 1}\x00"
 
     def code(m: re.Match) -> str:
-        return keep(f"<code>{html.escape(m.group(1))}</code>")
+        # a flag stays whole at a line's end: no break after its --
+        return keep("<code>" + _FLAG.sub(r'<span class="flag">\1</span>', html.escape(m.group(1))) + "</code>")
 
     text = re.sub(r"`([^`\n]+)`", code, text)
 
@@ -129,6 +130,19 @@ def _split_row(line: str) -> list[str]:
         line = line[:-1]
     cells = re.split(r"(?<!\\)\|", line)
     return [c.replace("\\|", "|").strip() for c in cells]
+
+
+
+_FLAG = re.compile(r"(?<!\S)(--?[A-Za-z][\w-]*)")
+_CODE = re.compile(r"<code>(.*?)</code>", re.S)
+_SPAN = re.compile(r"</?span[^>]*>")
+
+
+def _cell(text: str, base: str) -> str:
+    """A table cell. Code in it breaks between its words only, so a narrow column never splits a flag at a hyphen."""
+    return _CODE.sub(lambda m: "<code>" + " ".join(f"<span>{w}</span>" if w else "" for w in
+                                                   _SPAN.sub("", m.group(1)).split(" ")) + "</code>",
+                     _inline(text, base))
 
 
 class _Renderer:
@@ -295,7 +309,7 @@ class _Renderer:
         for row in rows:
             row = row + [""] * (len(header) - len(row))
             body.append(
-                "<tr>" + "".join(f'<td data-label="{labels[k]}"{attr(k)}>{_inline(c, self.base)}</td>'
+                "<tr>" + "".join(f'<td data-label="{labels[k]}"{attr(k)}>{_cell(c, self.base)}</td>'
                                  for k, c in enumerate(row[: len(header)])) + "</tr>"
             )
         return (

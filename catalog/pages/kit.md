@@ -10,13 +10,13 @@ summary: One skill and one small server. They give an agent her file, the films'
 - **The studio, `si01.py studio`.** The film in your browser, on your own computer: the next step, the story, the look, the board with every shot's picture, the paste cards with an upload box for each, your yeses, and a player for every file the film makes. Every button runs the same command as the terminal.
 - **The server, `si01_mcp.py`.** The same again as tools any MCP client can call. One file, no dependencies, no network.
 - **Four stage guides** for your agent, in the skill's references folder: film.md runs a whole film, tools.md covers your tools and keys, sound.md the song, its map, voices and sound effects, finish.md the cut, the checks and delivery.
-- **Her reference sheets** at full size.
+- **Her reference sheets**, ready to attach to a prompt. The full-size files are in the [sheets zip](/kit/si-01-reference-sheets.zip).
 
 Everything in the kit is built from the same files as this site, so the two cannot disagree.
 
 ## From a terminal
 
-Where the script is depends on how you installed the kit. After the zip, it is `~/.claude/skills/si-01/scripts/si01.py` (or the same under `~/.agents/skills` for Codex). In a clone of the repository, it is `plugins/si-01/skills/si-01/scripts/si01.py`. After a plugin install, it sits in your agent's own plugin folder: ask your agent for the full command for si01.py on this computer. After the zip:
+Where the script is depends on how you installed the kit. After the zip, it is `~/.claude/skills/si-01/scripts/si01.py` (or the same under `~/.agents/skills` for Codex). In a clone of the repository, it is `plugins/si-01/skills/si-01/scripts/si01.py`. After a plugin install, it sits in your agent's own plugin folder, for Claude Code `~/.claude/plugins/cache/si-01/si-01/VERSION/skills/si-01/scripts/si01.py`; or ask your agent for the full command for si01.py on this computer. After the zip:
 
 ```
 python3 ~/.claude/skills/si-01/scripts/si01.py id
@@ -103,7 +103,7 @@ I have a 2:40 song. Plan a music video with SI-01 the way the manual does it, an
 ```
 
 ```prompt
-Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Use what si01.py have finds on this computer, and stop for my yes at every lock and before every batch.
+Make a music video of SI-01 to my song, song.mp3, with its lyric sheet, lyrics.txt. Check this computer with `si01.py have`, use what it finds, and stop for my yes at every lock and before every batch.
 ```
 
 ```prompt
