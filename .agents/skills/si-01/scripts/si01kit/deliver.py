@@ -812,6 +812,18 @@ def _lost_fixes(folder: Path, data: dict, rec: dict, src_sha: str) -> list:
     return sorted(set(lost))
 
 
+def stale_files(rec: dict) -> dict:
+    """{file name in out/: why} for the files that no longer show the film as it is: "fix" (a shot in it was fixed),
+    "vertical" or "teaser" (what it is cut from was made again)."""
+    found = (rec or {}).get("stale")
+    return {str(k): str(v) for k, v in found.items()} if isinstance(found, dict) else {}
+
+
+def older(rec: dict, name: str, why: str) -> None:
+    """Write down that a file in out/ no longer shows the film as it is, and why; "" once it is made again."""
+    rec["stale"] = {**{k: v for k, v in stale_files(rec).items() if k != name}, **({name: why} if why else {})}
+
+
 def _stale_picks(folder: Path, data: dict) -> list:
     cut = Path(folder) / "cut" / "cut.mp4"
     if not cut.exists():
@@ -999,15 +1011,22 @@ def _vertical_in(folder: Path, data: dict, master: Path, rec: dict, fps: Fractio
                else "the cut has changed since this master was made")
         note = (f"The vertical is cropped from the master because {why}, so it shows only the words inside its "
                 "crop.")
+    words_sha = hashlib.sha256(("\n".join(word_parts) + ((work / "words.ass").read_text(encoding="utf-8")
+                                                          if (work / "words.ass").exists() else "")).encode()
+                               ).hexdigest() if word_parts else ""
     recipe = hashlib.sha256(json.dumps({
         "master": rec.get("master_sha"), "card": (rec.get("card") or {}).get("sha", ""), "crop": crop,
         "vcard": file_sha(vcard) if vcard is not None and card_n else "",
         "size": VERTICAL, "from": "cut" if clean else "master", "cut": rec.get("cut_sha") if clean else "",
         "fixes": [[f["file"], f["shot_frames"], f.get("enter", 0)] for f in fixes] if clean else [],
-        "words": hashlib.sha256(("\n".join(word_parts) + ((work / "words.ass").read_text(encoding="utf-8")
-                                                           if (work / "words.ass").exists() else "")).encode()).hexdigest()
-        if word_parts else ""}, sort_keys=True).encode()).hexdigest()
+        "words": words_sha}, sort_keys=True).encode()).hexdigest()
+    # the same without what a fix changes: two verticals with one look differ only in the frames of the fixed shots
+    plain = hashlib.sha256(json.dumps({
+        "card": (rec.get("card") or {}).get("sha", ""), "crop": crop, "cut": rec.get("cut_sha"),
+        "vcard": file_sha(vcard) if vcard is not None and card_n else "", "size": VERTICAL,
+        "from": "cut" if clean else "master", "words": words_sha}, sort_keys=True).encode()).hexdigest()
     base = {"file": "out/vertical.mp4", "placed": placed, "odd": odd, "recipe": recipe, "words": bool(word_parts),
+            "plain": plain,
             "from": "cut" if clean else "master", "note": note}
     old = rec.get("vertical") or {}
     if final.exists() and old.get("recipe") == recipe and old.get("sha") == file_sha(final):
@@ -2412,7 +2431,11 @@ def cmd_deliver(args) -> dict:
                 replace(clean, final)
                 vert["sha"] = file_sha(final)
                 files.append(final)
-            rec["vertical"] = {k: vert[k] for k in ("file", "recipe", "sha")}
+            before = (rec.get("vertical") or {}).get("plain")
+            if not vert["reused"] and (out_dir / "teaser-vertical.mp4").exists() and before != vert["plain"]:
+                older(rec, "teaser-vertical.mp4", "vertical")  # cut from it as it was; a fix alone is fix's to say
+            rec["vertical"] = {k: vert[k] for k in ("file", "recipe", "sha", "plain")}
+            older(rec, "vertical.mp4", "")
             write_record(folder, rec)
 
         rows_how = None  # the rows of words on screen in the master, for the teaser and the poster
@@ -2448,6 +2471,10 @@ def cmd_deliver(args) -> dict:
                 teaser["loudness"], teaser["loud_note"] = None, f"Its loudness could not be read: {exc}"
             rec["teaser"] = {k: teaser[k] for k in ("file", "from", "to", "frames", "fades", "loudness", "auto")
                              if k in teaser}
+            older(rec, "teaser.mp4", "")
+            if (out_dir / "teaser-vertical.mp4").exists() and [list(teaser[k]) for k in ("frames", "fades")] != [
+                    list((rec.get("teaser_vertical") or {}).get(k) or []) for k in ("frames", "fades")]:
+                older(rec, "teaser-vertical.mp4", "teaser")  # the teaser moved, and the tall one shows its old span
             write_record(folder, rec)
 
         teaser_v = None
@@ -2472,6 +2499,7 @@ def cmd_deliver(args) -> dict:
                 teaser_v["loudness"], teaser_v["loud_note"] = None, f"Its loudness could not be read: {exc}"
             rec["teaser_vertical"] = {k: teaser_v[k] for k in ("file", "from", "to", "frames", "fades", "loudness")
                                       if k in teaser_v}
+            older(rec, "teaser-vertical.mp4", "")
             write_record(folder, rec)
 
         poster = None
@@ -2481,6 +2509,7 @@ def cmd_deliver(args) -> dict:
             files.append(out_dir / "poster.jpg")
             rec["poster"] = {k: poster[k] for k in ("file", "frame", "second", "shot", "source", "asked", "sha",
                                                     "master_sha", "moved_from", "words") if k in poster}
+            older(rec, "poster.jpg", "")
             write_record(folder, rec)
     finally:
         for p in tmp_paths:
@@ -2581,12 +2610,16 @@ def cmd_deliver(args) -> dict:
         hints = [redo[k] for k in redo if k in old]  # the vertical teaser's hint last: it needs the other two
         lines.append(f"{_join([OUT_FILES[k] for k in old])} {'are' if len(old) > 1 else 'is'} from an earlier "
                      f"master: make {'them' if len(old) > 1 else 'it'} again with {_join(hints)}.")
-    elif "teaser_vertical" in earlier and not teaser_v and ((vert and not vert["reused"]) or (teaser and [
-            list(teaser[k]) for k in ("frames", "fades")] != [list((rec.get("teaser_vertical") or {}).get(k) or [])
-                                                             for k in ("frames", "fades")])):
+    why = {k: stale_files(rec).get(Path(OUT_FILES[k]).name, "") for k in earlier if reuse and not made_now[k]}
+    if why.get("teaser_vertical") in ("vertical", "teaser"):
         # the master kept, but the vertical made again or the teaser moved: the vertical teaser is cut from both
-        lines.append(f"{OUT_FILES['teaser_vertical']} is from an earlier {'teaser' if teaser else 'vertical'}: make it "
-                     "again with --vertical and --teaser auto (or A-B).")
+        lines.append(f"{OUT_FILES['teaser_vertical']} is from an earlier {why['teaser_vertical']}: make it again with "
+                     "--vertical and --teaser auto (or A-B).")
+    late = [k for k, v in why.items() if v == "fix"]
+    if late:  # a fix changed shots these show, and they were not asked for now
+        lines.append(f"{_join([OUT_FILES[k] for k in late])} still show{'s' if len(late) == 1 else ''} a shot as it was "
+                     f"before its fix: make {'it' if len(late) == 1 else 'them'} again with "
+                     f"{_join([redo[k] for k in redo if k in late])}.")
     if post_written:
         lines.append("Say where you post it that the video was generated: the post text draft, out/post.txt, says "
                      "what in it was generated and with which tools, for the people who watch. Edit it before you "

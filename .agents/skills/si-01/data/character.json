@@ -110,13 +110,13 @@
    "id": "lock",
    "name": "Moving shots",
    "use": "At the end of every prompt for a moving shot.",
-   "text": "SI-01 keeps her look from the first frame: her navy officer's peaked cap stays on her head the whole time; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its long sleeves; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01."
+   "text": "SI-01 keeps her look from the first frame: her navy officer's peaked cap stays on her head the whole time; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its cut, its sleeves ending above the elbow; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01."
   },
   {
    "id": "lock_sheet",
    "name": "Moving shots from her sheet",
    "use": "At the end of a moving shot made from her sheets, with no first frame.",
-   "text": "SI-01 keeps the look of her character sheet the whole time: her navy officer's peaked cap stays on her head; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its long sleeves; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01."
+   "text": "SI-01 keeps the look of her character sheet the whole time: her navy officer's peaked cap stays on her head; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its cut, its sleeves ending above the elbow; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01."
   },
   {
    "id": "projection",
@@ -195,7 +195,7 @@
   {
    "id": "promo",
    "name": "Promo styling",
-   "summary": "The same uniform cut closer and belted, with glamour make-up. It was made for studio announcements and is kept for them.",
+   "summary": "The same uniform cut closer and belted, with glamour make-up. It was made for studio announcements.",
    "wardrobe": "Her navy double-breasted officer's jacket keeps its two rows of gold buttons, its high collar with gold insignia, its stars-and-stripes patches on both shoulders and one small flag patch on the chest, and its long navy coat-tail lined in crimson; her forearms and hands are polished chrome. She is styled like the star of a blockbuster film poster: striking and alluring, magnetic and confident. Flawless glamour make-up: smoky dark eyeshadow and a sharp winged liner that frame the crimson irises, long lashes, defined brows, softly sculpted cheekbones and glossy deep-crimson lips. Her hair is mirror-glossy with a razor-sharp line. Her uniform is tailored close to an hourglass figure: the jacket is fitted and cinched at a narrow waist with a black leather belt and has sharp shoulders, and her skirt is a short, opaque navy pencil skirt. Dark sheer stockings cover her upper thighs, her legs are polished chrome from mid-thigh down, and she wears black patent high heels. Tasteful and elegant: fully dressed, never revealing.",
    "films": [],
    "sheet": "https://si01.agenc.ag/media/refs/si01-promo.png"
@@ -381,7 +381,7 @@
   },
   {
    "title": "Her sheet, hello, world",
-   "about": "The sheet hello, world was made from: front, three-quarter and back views and her face, in the 2.5D look. Its front view draws two chest flags; she wears one.",
+   "about": "The sheet hello, world was made from: front, three-quarter and back views and her face, in the 2.5D look. Its front view draws two chest flags; she wears one. Its back view draws the coat open; hers is closed at the back, as the clean cel turnaround draws it.",
    "url": "https://si01.agenc.ag/media/refs/si01-hw-sheet.png"
   },
   {

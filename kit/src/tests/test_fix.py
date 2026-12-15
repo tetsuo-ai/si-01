@@ -118,6 +118,7 @@ def run():
     deliver.VERTICAL = (270, 480)  # the vertical's own size is deliver's test; a small one keeps this test quick
     try:
         stale_case()
+        older_case()
         counting_case()
         drawtext_case()
         main_case()
@@ -215,6 +216,52 @@ def stale_case():
         assert "source" not in shot, f"the fixed still keeps a stale source: {shot.get('source')}"
     finally:
         fixtures.cleanup(folder.parent)
+
+
+def older_case():
+    """After a fix, only the files that show the fixed shot are called older: by fix, by deliver and on the page."""
+    from si01kit import deliver, film, fix, studio
+
+    folder = fixtures.film("fix-older", shots=4)
+    extra = fixtures.workdir("fix-older-new")
+    try:
+        make_cut(folder)
+        shutil.copy(folder / "cut" / "cut.mp4", folder / "cut" / "words.mp4")
+        f = str(folder)
+        deliver.cmd_deliver(Args(film=f, vertical=True, teaser="1-3", poster="2"))  # all of it in shot 1
+        page = studio.Studio(folder)
+
+        def marked() -> dict:
+            media = page._media(film.load(folder))
+            return {k: media[k].get("stale", "") for k in ("cut", "words", "vertical", "teaser", "teaser_vertical",
+                                                           "poster") if media[k].get("stale")}
+
+        assert marked() == {}, marked()
+        res = fix.cmd_fix(Args(film=f, shot="s02", file=str(fixtures.still(extra, "navy.png", "navy"))))
+        assert res["result"]["stale"] == ["vertical.mp4"], res["result"]
+        assert deliver.stale_files(deliver.read_record(folder)) == {"vertical.mp4": "fix"}, deliver.read_record(folder)
+        found = marked()
+        assert "before its fix" in found["vertical"] and not {"teaser", "teaser_vertical", "poster"} & set(found), found
+        assert ("cut" in found) == ("words" in found), f"the words are drawn on that cut: {found}"
+        res = deliver.cmd_deliver(Args(film=f, vertical=True))
+        assert "teaser" not in res["line"] and deliver.stale_files(deliver.read_record(folder)) == {}, res["line"]
+        assert not {"vertical", "teaser", "teaser_vertical", "poster"} & set(marked()), marked()
+        # a fix of the shot they all show, and a deliver that makes one of them again: the rest are still named
+        res = fix.cmd_fix(Args(film=f, shot="s01", file=str(fixtures.still(extra, "olive.png", "olive"))))
+        assert res["result"]["stale"] == ["vertical.mp4", "teaser.mp4", "teaser-vertical.mp4", "poster.jpg"], res
+        res = deliver.cmd_deliver(Args(film=f, poster="2"))
+        assert ("out/vertical.mp4, out/teaser.mp4 and out/teaser-vertical.mp4 still show a shot as it was before its "
+                "fix: make them again with --vertical, --teaser auto (or A-B) and --vertical with the teaser"
+                in res["line"]), res["line"]
+        found = marked()
+        assert "poster" not in found and {"vertical", "teaser", "teaser_vertical"} <= set(found), found
+        # a pick newer than the cut: the words are drawn on that cut, so both are older
+        os.utime(folder / film.load(folder)["shots"][2]["take"])
+        found = marked()
+        assert "picked after this cut" in found["cut"] and "older than a pick" in found["words"], found
+    finally:
+        fixtures.cleanup(folder.parent)
+        fixtures.cleanup(extra)
 
 
 def main_case():

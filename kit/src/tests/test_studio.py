@@ -302,6 +302,10 @@ def run():
         code, raw, _ = req("thumb/stills/s01.png?w=200")
         assert code == 200 and raw[:2] == b"\xff\xd8"
         assert req("thumb/stills/s01.png?w=inf")[0] == 200, "a width past any number is the usual width"
+        clear = fixtures.clear_still(folder / "stills", "clear.png")
+        code, raw, _ = req("thumb/stills/clear.png?w=200")
+        assert code == 200 and fixtures.brightness(raw) < 12, "a see-through still looks here as the cut shows it"
+        clear.unlink()
 
         # ---- the board sheet, served in a sandbox
         if st.features.get("board"):

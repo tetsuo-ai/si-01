@@ -375,6 +375,14 @@ def _fill(w: int, h: int) -> list:
             f"format={PIX}"]
 
 
+def _facts(src) -> dict:
+    """media.info, or nothing when ffprobe cannot read the file."""
+    try:
+        return media.info(src)
+    except Problem:
+        return {}
+
+
 def _grab(src: Path, out: Path, vf: list, what: str) -> bool:
     try:
         media.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", str(src), "-map", "0:v:0",
@@ -396,8 +404,9 @@ def _pictures(folder: Path, card: dict, frame: tuple, rate: str, fps: float, kee
     still_p, take_p = _file(folder, card["still"]), _file(folder, card["take"])
     take_frames = int(round((card.get("take_seconds") or 0.0) * fps))
     if still_p:
-        out = pics / f"{sid}-still-{_digest(still_p, tw, th)}.jpg"
-        if out.is_file() or _grab(still_p, out, _fill(tw, th), f"drawing the board picture of {card['id']}"):
+        black = cut.clear_black(_facts(still_p))  # see-through parts as the cut shows them
+        out = pics / f"{sid}-still-{_digest(still_p, tw, th, *black)}.jpg"
+        if out.is_file() or _grab(still_p, out, black + _fill(tw, th), f"drawing the board picture of {card['id']}"):
             card["pic"], card["pic_from"] = out, "still"
             keep.add(out.name)
         else:

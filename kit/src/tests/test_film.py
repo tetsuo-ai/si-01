@@ -174,7 +174,21 @@ def plan_and_shot(folder: Path) -> None:
     assert all(s["kind"] == "shot" and s["camera"] == "hold" for s in shots) and shots[0]["line"], shots
     assert "No cut falls inside a sung line" in res["line"] and "si01.py shot" in res["line"], res["line"]
     assert "lock board" not in res["command"], res["command"]  # where's next step, not the board's lock
+    # the hint for a first film: fewer shots, and never given when it would make more
+    assert "fewer and longer shots" not in res["line"], res["line"]  # 4 slots
+    res = plan(shots=10)
+    assert "fewer and longer shots ask for less: si01.py plan --length 6" in res["line"] and \
+        "--kind still makes held pictures" in res["line"], res["line"]
+    length = film.load(folder)["song"]["duration"]
+    data = film.load(folder)
+    data["song"]["duration"] = 90.0  # 5 slots of 18 s: six seconds each would be 15
+    film.save(folder, data)
+    assert "fewer" not in plan(shots=5)["line"]
+    data = film.load(folder)
+    data["song"]["duration"] = length
+    film.save(folder, data)
     res = plan(shots=10, kind="still")  # more slots than the song has bars: the rest on its beats
+    assert "fewer and longer shots" in res["line"] and "--kind still" not in res["line"], res["line"]
     shots = film.load(folder)["shots"]
     beats = fixtures.song_map()["beats"]
     assert len(shots) == 10 and all(s["kind"] == "still" for s in shots), [s["kind"] for s in shots]
@@ -321,6 +335,17 @@ def where_steps(folder: Path) -> None:
     fixtures.ffmpeg("-f", "lavfi", "-i", "sine=f=440:d=1", stem)
     assert stage("song map")["command"] == f"si01.py map --film {folder}", stage("song map")
     stem.unlink()
+    # words.txt changed by hand since the map: the map has the old times, so where sends the film back to it
+    words_txt = folder / "song" / "words.txt"
+    words_txt.write_text("1.00 1.40 hello\n", encoding="utf-8")
+    made = dict(json.loads(kept), made={"words_txt_sha256": film._file_sha(words_txt)})
+    smap.write_text(json.dumps(made), encoding="utf-8")
+    assert stage("song map")["done"], stage("song map")
+    words_txt.write_text("1.20 1.60 hello\n", encoding="utf-8")
+    st = stage("song map")
+    assert not st["done"] and st["command"] == f"si01.py map --film {folder}" and "changed by hand" in st["detail"], st
+    words_txt.unlink()
+    smap.unlink()
     smap.write_text(kept, encoding="utf-8")
     assert stage("song map")["done"]
 
@@ -328,6 +353,7 @@ def where_steps(folder: Path) -> None:
     film.cmd_plan(Args(film=f, shots=8, length=None, replace=True))
     st = stage("look")
     assert not st["done"] and st["command"].startswith("Write the scene of s01"), st
+    assert f'(si01.py shot s01 scene="..." --film {folder}), then: ' in st["command"], st
     ids = st["command"].split("--shots ", 1)[1].split()[0].split(",")
     assert ids[0] == "s01" and len(ids) == 3 and len(set(ids)) == 3, ids
     for sid in ids:
@@ -339,7 +365,7 @@ def where_steps(folder: Path) -> None:
     assert stage("look")["command"] == f"si01.py make --film {folder}", stage("look")
     fixtures.still(folder / "stills", "st-s01-01-1.png")
     order("st-s01-01", "s01", "done", ["stills/st-s01-01-1.png"])
-    assert stage("look")["command"] == f"si01.py pick s01 FILE --film {folder}", stage("look")
+    assert stage("look")["command"] == f"si01.py pick s01 stills/st-s01-01-1.png --film {folder}", stage("look")
     order(f"st-{ids[1]}-01", ids[1], "sent")  # a second test still on its way: it is collected first
     film.cmd_pick(Args(film=f, shot="s01", file="stills/st-s01-01-1.png"))
     assert stage("look")["command"] == f"si01.py make --film {folder}", stage("look")
@@ -348,6 +374,16 @@ def where_steps(folder: Path) -> None:
     assert "lock look" in st["command"] and "1 still to judge it on (s01)" in st["detail"], st
     film.cmd_lock(Args(film=f, name="look"))
     assert stage("look")["done"]
+    # a retake of a shot that has its still: no stage counts it, so where names it, and a lock on it leads to make
+    order("st-s01-02", "s01", "draft")
+    res = film.cmd_where(Args(film=f))
+    assert f"open  st-s01-02 (still): a draft for the person's yes: si01.py lock orders:still --film {folder}" in \
+        res["line"] and res["result"]["open_orders"] == [{"id": "st-s01-02", "stage": "still", "status": "draft"}], res
+    assert film.cmd_lock(Args(film=f, name="orders:still"))["command"] == f"si01.py make --film {folder}"
+    res = film.cmd_where(Args(film=f))
+    assert f"open  st-s01-02 (still): locked: si01.py make --film {folder}" in res["line"], res["line"]
+    order("st-s01-02", "s01", "failed")
+    assert film.cmd_where(Args(film=f))["result"]["open_orders"] == []
 
     # the cut, then the person's yes on the picks, then on the cut, and only then the words
     names = [s["name"] for s in film.stages(folder, film.load(folder))]
@@ -418,7 +454,7 @@ def picks_and_where(folder: Path, pick_dir: Path) -> None:
     assert not st["done"] and st["command"].startswith("si01.py order sheet") and "the bunker" in st["detail"], st
     made = fixtures.still(folder / "sheets", "sh-p01-01-1.png", "gray")
     order("sh-p01-01", "sheet", "p01", "done", ["sheets/sh-p01-01-1.png"])
-    assert stage("sheets")["command"].startswith("si01.py pick p01 FILE"), stage("sheets")
+    assert stage("sheets")["command"] == f"si01.py pick p01 sheets/sh-p01-01-1.png --film {folder}", stage("sheets")
     res = pick("p01", "sheets/sh-p01-01-1.png")  # already in sheets/: used where it is
     assert film.load(folder)["places"][0]["sheets"] == ["sheets/sh-p01-01-1.png"] and made.exists(), res
     assert res["files"] == [str(folder / "film.json")] and stage("sheets")["done"]
@@ -445,8 +481,9 @@ def picks_and_where(folder: Path, pick_dir: Path) -> None:
         tone(folder / "voice" / f"vo-l01-01-{n}.wav")
     order("vo-l01-01", "voice", "l01", "done", [f"voice/vo-l01-01-{n}.wav" for n in (1, 2, 3)],
           fields={"mode": "voice-design"})
-    assert stage("voice lines")["command"] == f"si01.py pick voice FILE --film {folder}", stage("voice lines")
-    assert stage("takes")["command"] == f"si01.py pick voice FILE --film {folder}", stage("takes")
+    first = f"si01.py pick voice voice/vo-l01-01-1.wav --film {folder}"
+    assert stage("voice lines")["command"] == first and stage("takes")["command"] == first, stage("voice lines")
+    assert "voice/vo-l01-01-1.wav, voice/vo-l01-01-2.wav, voice/vo-l01-01-3.wav)" in stage("voice lines")["detail"]
     side = {"order": "vo-l01-01", "stage": "voice", "file": "voice/vo-l01-01-2.wav", "request": "el-1"}
     (folder / "voice" / "vo-l01-01-2.json").write_text(json.dumps(side), encoding="utf-8")
     text = refused("voice", "voice/vo-l01-01-2.wav", "holds no generated voice id", "not set")
@@ -473,8 +510,12 @@ def picks_and_where(folder: Path, pick_dir: Path) -> None:
     assert stage("voice lines")["command"] == f"si01.py lock orders:voice --film {folder}", stage("voice lines")
     order("vo-l01-02", "voice", "l01", "sent")
     assert stage("voice lines")["command"] == f"si01.py make --film {folder}", stage("voice lines")
-    order("vo-l01-02", "voice", "l01", "done", ["voice/vo-l01-02-1.wav"])
-    assert stage("voice lines")["command"] == f"si01.py pick l01 FILE --film {folder}", stage("voice lines")
+    for n in (1, 2):
+        tone(folder / "voice" / f"vo-l01-02-{n}.wav")
+    order("vo-l01-02", "voice", "l01", "done", ["voice/vo-l01-02-1.wav", "voice/vo-l01-02-2.wav"])
+    st = stage("voice lines")  # two takes of the line: both named, and the command picks the first
+    assert st["command"] == f"si01.py pick l01 voice/vo-l01-02-1.wav --film {folder}", st
+    assert "(l01: voice/vo-l01-02-1.wav, voice/vo-l01-02-2.wav)" in st["detail"], st
     take = tone(pick_dir / "stand down.wav", 1.2)
     res = pick("l01", take)
     line = film.load(folder)["lines"][0]
@@ -799,8 +840,8 @@ def pick_spellings_and_check(folder: Path, away: Path) -> None:
 
 
 def take_entries(folder: Path, away: Path) -> None:
-    """The cut's entry into a take follows the take: the frames its order says its model springs in over, 0 for any
-    other take, and an entry set by hand is kept."""
+    """The cut's entry into a take follows the take: the frames its order says its model springs in over, the frames of
+    sound a sung take got before its shot, 0 for any other take; and an entry set by hand is kept."""
     from si01kit import film
 
     f = str(folder)
@@ -834,6 +875,22 @@ def take_entries(folder: Path, away: Path) -> None:
     by_hand(12)
     enter, line = pick(plain)
     assert enter == 12 and "frame" not in line, (enter, line)
+    # a sung or talking take follows a slice that starts before its shot, so the cut enters it where the shot starts
+    by_hand(0)
+    enter, line = pick(saved("sg-s04-94", {"lead_frames": 5}))
+    assert enter == 5 and "5 frames in: the sound it was sent starts" in line and "--shot s04" in line, (enter, line)
+    assert pick(plain)[0] == 0 and pick(saved("sg-s04-95", {"lead_frames": 0}))[0] == 0
+    # a repaired take starts as the one it was made from, and keeps the entry the person gave that one
+    assert pick(springs)[0] == 3
+    repair = saved("ed-s04-96", {"edits": "take"})
+    order = folder / "orders" / "ed-s04-96.json"
+    order.write_text(json.dumps(dict(json.loads(order.read_text(encoding="utf-8")),
+                                     attach=[{"file": springs, "role": "source"}])), encoding="utf-8")
+    assert pick(repair) == (3, f"s04 now uses {repair} as its take.")
+    assert pick(plain)[0] == 0 and pick(repair)[0] == 3
+    assert pick(springs)[0] == 3
+    by_hand(1)
+    assert pick(repair)[0] == 1
     # no order, no sidecar, or a sidecar that is not one: frame 0, and never an error
     by_hand(0)
     lost = saved("tk-s04-93", None)
@@ -915,6 +972,14 @@ def text_and_paths() -> None:
         with contextlib.redirect_stdout(buf):
             out.emit(out.done({}, "a line", "si01.py where --film /f"), False)
         assert buf.getvalue() == f"a line\nnext: {out.script()} where --film /f\n", buf.getvalue()
+        # a command named in the line itself keeps its short form, and what that stands for is said once, before next:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            out.emit(out.done({}, "Cut again (si01.py cut), then look (si01.py check X).", "si01.py where"), False)
+        lines = buf.getvalue().splitlines()
+        assert len(lines) == 3 and f"Type si01.py here as {out.script()}," in lines[1], lines
+        assert lines[2] == f"next: {out.script()} where" and not out.short_form("the folder beside si01.py"), lines
+        assert not out.short_form(out.runnable("Then: si01.py cut")), "a full command needs no explaining"
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             out.emit(out.done({}, "a line", "si01.py where --film /f"), True)

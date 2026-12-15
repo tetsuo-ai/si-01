@@ -59,7 +59,7 @@ git clone https://github.com/tetsuo-ai/si-01
 agy plugin install ./si-01/plugins/si-01
 ```
 
-The Claude apps take the skill as a zip: download https://si01.agenc.ag/kit/si-01-skill.zip, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload skill (Upload plugin where the menu has no Upload skill), and choose it; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout). In the Claude apps the skill gives her file, the builder, the films' prompts and the prompt check. A whole film, and the studio, need a computer with Python and ffmpeg, and we have not checked whether the apps' sandbox has ffmpeg: make a film in Claude Code, Codex or Grok Build on the person's own computer. Any other agent that reads skills takes the same zip, unpacked into its skills folder: `~/.agents/skills` for Codex and Antigravity (Antigravity also reads `~/.gemini/config/skills`), `~/.claude/skills` for Claude Code. Codex also finds the skill by itself in a clone of this repository, in `.agents/skills/`, when you start Codex inside the clone.
+The Claude apps take the skill as a zip: download https://si01.agenc.ag/kit/si-01-skill.zip, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload skill (Upload plugin where the menu has no Upload skill), and choose it; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout). Then turn the skill on in your skills list, if it is off. In the Claude apps the skill gives her file, the builder, the films' prompts and the prompt check. A whole film, and the studio, need a computer with Python and ffmpeg, and we have not checked whether the apps' sandbox has ffmpeg: make a film in Claude Code, Codex or Grok Build on the person's own computer. Any other agent that reads skills takes the same zip, unpacked into its skills folder: `~/.agents/skills` for Codex and Antigravity (Antigravity also reads `~/.gemini/config/skills`), `~/.claude/skills` for Claude Code. Codex also finds the skill by itself in a clone of this repository, in `.agents/skills/`, when you start Codex inside the clone.
 
 Then ask for something:
 
@@ -114,7 +114,7 @@ python3 plugins/si-01/skills/si-01/scripts/si01.py studio --film my-film
 | `catalog/` | The source of everything public: `character.json`, one file per film, each film's prompts and production log, the manual, the pages, the pictures, and the tools a film can use (`tools.json`, `routes.json`). Edit here. |
 | `build/` | The generator. Python 3, standard library only. |
 | `kit/src/` | The kit's own code: `si01.py`, `si01_mcp.py`, `si01kit/` (the package that makes films), the studio's page in `studio/`, the stage guides in `guides/`, the fonts for the words, the offline tests, the skill's page, and the install file templates in `manifests/`. |
-| `site/` | The built site. Do not edit: it is rewritten by every build. |
+| `site/` | The built site. Not in the repository: `build.py` writes it. Do not edit it: every build rewrites it. |
 | `plugins/si-01/` | The built plugin, committed so it installs straight from this repository: Claude Code's and Grok Build's files in `.claude-plugin/` and `.mcp.json`, the Agent Plugins files Codex reads (`plugin.json`, `mcp.json`), and Antigravity's (`.antigravity-plugin/`, `mcp_config.json`). |
 | `.agents/` | Codex's marketplace and a copy of the skill for any agent that reads workspace skills; both built and committed. |
 
@@ -152,7 +152,7 @@ The MCP server also runs over HTTP for anyone who wants one address for many cli
 
 ```
 python3 plugins/si-01/skills/si-01/scripts/si01_mcp.py --http 8765
-claude mcp add --transport http si-01 http://127.0.0.1:8765/mcp
+claude mcp add --scope user --transport http si-01 http://127.0.0.1:8765/mcp
 ```
 
 Behind your own HTTPS proxy, start it with `--host 0.0.0.0`. It is read-only and keeps no state.

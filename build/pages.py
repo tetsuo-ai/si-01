@@ -1864,8 +1864,10 @@ def builder_data(site) -> dict:
 
     refs = {r["id"]: r for r in ch["refs"]}
 
-    def sheet(ref_id: str) -> dict:
-        return {"name": refs[ref_id]["title"], "url": refs[ref_id]["download"]}
+    def sheet(ref_id: str, uses: dict | None = None) -> dict:
+        # use: what the prompt says of the picture (a style may say it in its own words)
+        return {"name": refs[ref_id]["title"], "url": refs[ref_id]["download"],
+                "use": (uses or {}).get(ref_id) or refs[ref_id]["use"]}
 
     who = ch["who_blocks"]
     data["who"] = {"full": who["full"], "short": who["short"],
@@ -1878,7 +1880,7 @@ def builder_data(site) -> dict:
     ]
     data["styles"] = [
         {"id": x["id"], "name": x["name"], "text": x["text"], "motion": x.get("motion", ""),
-         "sheets": [sheet(r) for r in x.get("refs", [])]}
+         "sheets": [sheet(r, x.get("uses")) for r in x.get("refs", [])]}
         for x in ch["styles"]
     ]
     return data

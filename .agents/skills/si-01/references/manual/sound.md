@@ -35,7 +35,7 @@ Name what makes the sound, what it hits or moves through, how near it is, and th
 
 Leave out screech, shriek, squeal, whine and scrape unless that is the sound you want. On one of our films an effect prompted as "screeching torn metal" went into the first 70 seconds four times. A third of its energy was a pure tone near 5.5 kHz.
 
-The commands on this page are [the kit's](https://si01.agenc.ag/kit/) script, run from inside your film folder. This one writes the request for ElevenLabs Sound Effects, with the checks for the result:
+The commands on this page are [the kit's](https://si01.agenc.ag/kit/) script, run from inside your film folder: `si01.py` stands for `python3` and [the script's full path](https://si01.agenc.ag/kit/#from-a-terminal). This one writes the request for ElevenLabs Sound Effects, with the checks for the result:
 
 ```
 si01.py build sfx --set sound="A heavy steel door slams shut in a long concrete corridor, close to us, with a short echo."

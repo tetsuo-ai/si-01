@@ -90,25 +90,29 @@
       "id": "close",
       "name": "Close-up",
       "length": "full",
-      "text": "Close-up from the chest up, the camera at her eye level."
+      "text": "Close-up from the chest up, the camera at her eye level.",
+      "plain": "Close-up, the camera at eye level."
      },
      {
       "id": "medium",
       "name": "Medium shot",
       "length": "full",
-      "text": "Medium shot from the waist up, the camera at her eye level."
+      "text": "Medium shot from the waist up, the camera at her eye level.",
+      "plain": "Medium shot, the camera at eye level."
      },
      {
       "id": "full",
       "name": "Full length",
       "length": "short",
-      "text": "Full-length shot with her whole figure in the frame from cap to feet, the camera at her eye level."
+      "text": "Full-length shot with her whole figure in the frame from cap to feet, the camera at her eye level.",
+      "plain": "Full-length shot of the people in it, the camera at eye level."
      },
      {
       "id": "wide",
       "name": "Wide",
       "length": "short",
-      "text": "Wide shot: she is a small figure in a large place, the camera at her eye level or above."
+      "text": "Wide shot: she is a small figure in a large place, the camera at her eye level or above.",
+      "plain": "Wide shot of the whole place, the camera at eye level."
      }
     ],
     "katana": [
@@ -132,7 +136,8 @@
      {
       "id": "singing",
       "name": "Singing (first frame of a singing shot)",
-      "text": "{line:singing}"
+      "text": "{line:singing}",
+      "plain": "The one who sings is a breath before the word: lips just parted, the face calm and sincere, the eyes clearly visible; no microphone and nothing near the face."
      }
     ]
    },
@@ -147,8 +152,8 @@
    "checks": [
     "Her cap is on her head.",
     "Her eyes are crimson, lit under the visor, and do not glow.",
-    "Each chrome hand has five fingers.",
-    "A stars-and-stripes patch sits on each shoulder, and the small chest flag has stripes and a star field.",
+    "Each of her chrome hands has five fingers.",
+    "A stars-and-stripes patch sits on each of her shoulders, and the small chest flag has stripes and a star field.",
     "If she wears the katana, it is at her left hip: the right side of the picture when she faces you.",
     "Nothing in the picture is written: no letters, no numbers, no logo."
    ],
@@ -157,7 +162,7 @@
      "id": "with-sheet",
      "name": "A model that takes a reference picture",
      "lines": [
-      "Image 1: her character sheet, for her face, hair, cap, uniform and chrome body.",
+      "{pictures}",
       "{framing}",
       "Shape: {shape}.",
       "Scene: {scene}",
@@ -196,7 +201,7 @@
      "name": "GPT Image",
      "tool": "gpt-image-2.5",
      "lines": [
-      "Image 1: SI-01's reference sheet: draw her face, hair, cap, uniform and chrome body exactly as in it, and take her design, not the sheet's layout, grey backdrop or multiple views. Any further image is another view of her, for her design only.",
+      "{pictures}",
       "{framing}",
       "Shape: {shape}.",
       "Scene: {scene}",
@@ -209,7 +214,7 @@
       "{guard}"
      ],
      "notes": [
-      "Attach her sheet as the first image, then any other approved view of her; other people's and places' sheets follow as named images. GPT Image copies the face of every picture you attach, so never attach a picture of her that is off model.",
+      "Attach the pictures in the order listed: the prompt names each one. Other people's and places' sheets follow as named images. GPT Image copies the face of every picture you attach, so never attach a picture of her that is off model.",
       "Any width and height in multiples of 16, from 1:3 to 3:1. On ComfyUI set the node's custom width and height, or it returns nothing.",
       "Fix a nearly right picture with one edit of that picture, never an edit of an edit."
      ],
@@ -222,7 +227,7 @@
      "name": "Seedream",
      "tool": "seedream-5-pro",
      "lines": [
-      "Image 1: SI-01's reference sheet: draw her face, hair, cap, uniform and chrome body exactly as in it, and take her design, not the sheet's layout, grey backdrop or multiple views. Any further image is another view of her, for her design only.",
+      "{pictures}",
       "{framing} SI-01 is the subject of this picture.",
       "Shape: {shape}.",
       "Scene: {scene}",
@@ -236,7 +241,7 @@
       "{guard}"
      ],
      "notes": [
-      "Attach her sheet first. Seedream takes up to 10 pictures.",
+      "Attach the pictures in the order listed. Seedream takes up to 10.",
       "Seedream copies a dressed location picture whole, and in our stills it left her out 5 times in 54: when the shot is hers, attach a cropped background, never a full plate.",
       "At most 4.62 megapixels: 2848x1600 at 16:9 ran in our stills, and 3840x2160 was refused. On BytePlus set watermark to false.",
       "One edit is fine; a second edit on an edit mottled black skies, so make a new picture instead."
@@ -263,7 +268,7 @@
       "{guard}"
      ],
      "notes": [
-      "Attach her sheet. Nano Banana takes up to 14 pictures and holds at most 4 characters in one picture.",
+      "Attach the pictures listed. Nano Banana takes up to 14 pictures and holds at most 4 characters in one picture.",
       "In our one comparison it drew her face less like her sheet than Seedream 5.0 Pro and GPT Image 2.5 did, so check her face first.",
       "To fix a picture, keep talking to it in the same chat, one change per turn."
      ],
@@ -276,7 +281,7 @@
      "name": "Grok Imagine Image",
      "tool": "grok-image-2",
      "lines": [
-      "Image 1: SI-01's reference sheet: draw her face, hair, cap, uniform and chrome body exactly as in it, and take her design, not the sheet's layout, grey backdrop or multiple views.",
+      "{pictures}",
       "{framing}",
       "Shape: {shape}.",
       "Scene: {scene}",
@@ -289,7 +294,7 @@
       "{guard}"
      ],
      "notes": [
-      "Attach her sheet first. Grok Imagine takes up to 5 pictures, 3 on the ComfyUI node.",
+      "Attach the pictures in the order listed. Grok Imagine takes up to 5, 3 on the ComfyUI node.",
       "In one of our films it drew the leads 1.4 to 4.5 times too big beside a crowd, in 18 of 73 shots: measure her head against the heads near her.",
       "On an edit, the picture's shape follows the first attached image."
      ],
@@ -346,7 +351,7 @@
      "label": "What happens, by the second",
      "type": "textarea",
      "full": true,
-     "placeholder": "0-3 s: she stands at the rail, looking out. 3-6 s: she turns her head toward the camera. 6-8 s: she holds the look."
+     "placeholder": "0-2 s: she stands at the rail, looking out. 2-4 s: she turns her head toward the camera. 4-5 s: she holds the look."
     },
     {
      "id": "camera",
@@ -391,32 +396,38 @@
      {
       "id": "hold",
       "name": "Locked off",
-      "text": "The camera is locked off at her eye level and does not move."
+      "text": "The camera is locked off at her eye level and does not move.",
+      "plain": "The camera is locked off at eye level and does not move."
      },
      {
       "id": "push",
       "name": "Slow push in",
-      "text": "A slow, steady push-in at her eye level toward her face."
+      "text": "A slow, steady push-in at her eye level toward her face.",
+      "plain": "A slow, steady push-in."
      },
      {
       "id": "pull",
       "name": "Slow pull back",
-      "text": "A slow, steady pull-back at her eye level that opens the frame to the place around her."
+      "text": "A slow, steady pull-back at her eye level that opens the frame to the place around her.",
+      "plain": "A slow, steady pull-back that opens the frame onto the whole place."
      },
      {
       "id": "track",
       "name": "Track beside her",
-      "text": "The camera tracks beside her at her pace, at her eye level."
+      "text": "The camera tracks beside her at her pace, at her eye level.",
+      "plain": "The camera tracks beside the one who moves, at the same pace."
      },
      {
       "id": "orbit",
       "name": "Quarter orbit",
-      "text": "A slow quarter orbit around her at her eye level, from her left side to her front."
+      "text": "A slow quarter orbit around her at her eye level, from her left side to her front.",
+      "plain": "A slow quarter orbit around the middle of the frame."
      },
      {
       "id": "rise",
       "name": "Rise",
-      "text": "The camera rises from her eye level to above her and looks down as the place opens out."
+      "text": "The camera rises from her eye level to above her and looks down as the place opens out.",
+      "plain": "The camera rises and looks down as the place opens out."
      }
     ]
    },
@@ -426,6 +437,7 @@
     10,
     15
    ],
+   "length_note": "Set the clip's length to {duration} seconds in your app: the prompt does not say it.",
    "guard": "No text, no subtitles. One continuous shot with no cuts. Real-time speed, no slow motion.",
    "checks": [
     "Watch the take in motion, start to end, before you judge it.",
@@ -447,6 +459,14 @@
       "{style_motion}",
       "{guard}"
      ],
+     "plain": [
+      "{scene}",
+      "{action}",
+      "Camera: {camera}",
+      "Everyone and everything in the first frame keeps the same face, hair, clothes, shape and colours to the last frame. Nothing new enters the frame unless the action says so. Nobody speaks or sings.",
+      "{style_motion}",
+      "{guard}"
+     ],
      "attach": false,
      "notes": [
       "Give the model your approved still as the first frame. The still already holds her, so the prompt spends its words on what moves.",
@@ -458,7 +478,7 @@
      "name": "From her sheet (no first frame)",
      "length": "short",
      "lines": [
-      "@Image1 is {who_plain} {wardrobe}",
+      "{cited} {who_plain} {wardrobe}",
       "{scene}",
       "{action}",
       "Camera: {camera}",
@@ -467,7 +487,7 @@
       "{guard}"
      ],
      "notes": [
-      "Attach her sheet as Image 1. In our takes a reference does not pin the first frame: expect the opening to differ from any still you have."
+      "Attach her pictures in the order listed: the first is Image 1. In our takes a reference does not pin the first frame: expect the opening to differ from any still you have."
      ]
     },
     {
@@ -482,10 +502,17 @@
       "POSITIVE LOCKS\n{style_motion}\n{lock} Her lips stay closed the whole time: she does not speak or sing. Her irises are a deep crimson, natural and matte as in the first frame; no light ever comes from her eyes. The whites of her eyes stay white.\nThe world stays exactly as in the first frame: nothing new enters the frame unless the action says so.",
       "{guard}"
      ],
+     "plain": [
+      "SCENE CONTEXT\nThe first frame is the shot. {scene}",
+      "ACTION\n{action}",
+      "CAMERA\n{camera} One continuous take; the camera does not cut.",
+      "POSITIVE LOCKS\n{style_motion}\nEveryone and everything in the first frame keeps the same face, hair, clothes, shape and colours to the last frame. Nobody speaks or sings.\nThe world stays exactly as in the first frame: nothing new enters the frame unless the action says so.",
+      "{guard}"
+     ],
      "attach": false,
      "enter": 3,
      "notes": [
-      "Give Seedance 2.5 your approved still as the first frame. Order a draft (--quality draft, 480p) to judge the motion, then order the take again at --quality final: the final is a new take, so its motion will differ from the draft's.",
+      "Give Seedance 2.5 your approved still as the first frame. If your app or API has Seedance's 480p draft, judge the motion in a draft first and make the final from that draft, which keeps its motion. A final made again from the prompt is a new take, and it moves differently.",
       "Frame 0 is the still, then the picture springs in about 0.7 % over frames 0 to 3, so the cut enters this take 3 frames in.",
       "An event can land 0.2 to 1.9 seconds away from the second you wrote: find its frame before you set the in-point.",
       "Write no sound lines: in our takes Seedance read them aloud. Takes run 4 to 30 seconds."
@@ -506,6 +533,15 @@
       "{action}",
       "Camera: {camera}",
       "{lock} Her lips stay closed the whole time: she does not speak or sing.",
+      "{style_motion}",
+      "{guard}"
+     ],
+     "plain": [
+      "A {duration}-second clip. Image 1 is the first frame: start exactly on it.",
+      "{scene}",
+      "{action}",
+      "Camera: {camera}",
+      "Everyone and everything in the first frame keeps the same face, hair, clothes, shape and colours to the last frame. Nothing new enters the frame unless the action says so. Nobody speaks or sings.",
       "{style_motion}",
       "{guard}"
      ],
@@ -535,6 +571,16 @@
       "{lock} Her lips stay closed the whole time: she does not speak or sing.",
       "Her irises are a deep crimson, natural and matte as in the first frame; no light ever comes from her eyes.",
       "Only what is described moves; no new people appear; nothing passes through anything; natural anatomy.",
+      "{guard}"
+     ],
+     "plain": [
+      "{scene}",
+      "{action}",
+      "Camera: {camera}",
+      "{style_motion}",
+      "Full motion on every frame: no held or repeated frames.",
+      "Everyone and everything in the first frame keeps the same face, hair, clothes, shape and colours to the last frame. Nobody speaks or sings.",
+      "Only what is described moves; nobody new appears; nothing passes through anything; natural anatomy.",
       "{guard}"
      ],
      "attach": false,
@@ -618,17 +664,20 @@
      {
       "id": "hold",
       "name": "Locked off",
-      "text": "The camera is locked off at her eye level and does not move."
+      "text": "The camera is locked off at her eye level and does not move.",
+      "plain": "The camera is locked off at eye level and does not move."
      },
      {
       "id": "push",
       "name": "Slow push in",
-      "text": "A slow, steady push-in at her eye level toward her face."
+      "text": "A slow, steady push-in at her eye level toward her face.",
+      "plain": "A slow, steady push-in."
      },
      {
       "id": "track",
       "name": "Track beside her",
-      "text": "The camera tracks beside her at her pace, at her eye level."
+      "text": "The camera tracks beside her at her pace, at her eye level.",
+      "plain": "The camera tracks beside the one who moves, at the same pace."
      }
     ]
    },
@@ -637,6 +686,7 @@
     8,
     10
    ],
+   "length_note": "Set the take's length to {duration} seconds in your app, and attach a vocal slice of that length: the prompt does not say it.",
    "guard": "No text, no subtitles. One continuous shot with no cuts. No microphone and nothing near her face.",
    "checks": [
     "Play the take with its own sound. Her mouth closes on the consonants and opens on the long vowels of the line.",
@@ -658,6 +708,16 @@
       "{lock}",
       "{style_motion}",
       "{guard}"
+     ],
+     "plain": [
+      "One continuous shot of the singer in the first frame, singing to the camera. The singer sings: \"{line}\"",
+      "{scene}",
+      "{action}",
+      "Camera: {camera}",
+      "The attached vocal is the complete soundtrack. The singer's lips, jaw and breathing follow every syllable of it. The face is calm and sincere and the eyes stay on the lens.",
+      "Everyone and everything in the first frame keeps the same face, hair, clothes, shape and colours to the last frame. Nothing new enters the frame unless the action says so.",
+      "{style_motion}",
+      "No text, no subtitles. One continuous shot with no cuts. No microphone and nothing near the singer's face."
      ],
      "attach": false,
      "notes": [
@@ -683,6 +743,19 @@
       "non_diegetic_music:\nNo music.",
       "{guard}"
      ],
+     "plain": [
+      "subject_definitions:\n<Subject 1> is the singer in Image 1.\nAudio 1 is the singing voice of <Subject 1>, reused in full as the complete audio track of the target video.",
+      "summary:\n[reference generation + audio reuse] The target video is one continuous shot that starts exactly on Image 1: the same framing, the same people in the same places, the same place and light. Audio 1 is reused in full as the soundtrack and <Subject 1> sings it, the lips, jaw and breathing locked to every syllable of Audio 1. Nobody else sings.",
+      "retention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the place and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - the face, hair and clothes exactly as in Image 1. There is only one of <Subject 1>.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.",
+      "detailed_description:\n{style_motion} Full motion on every frame: no held or repeated frames. Everyone and everything in Image 1 keeps the same face, hair, clothes, shape and colours to the last frame.",
+      "[Shot 1] {scene} Camera: {camera}",
+      "{action}",
+      "<Subject 1> sings: \"{line}\"",
+      "Whenever Audio 1 carries the voice, <Subject 1> (S1) sings it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent the lips stay closed. Everyone else keeps their mouths closed.",
+      "overall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.",
+      "non_diegetic_music:\nNo music.",
+      "No text, no subtitles. One continuous shot with no cuts. No microphone and nothing near the singer's face."
+     ],
      "attach": false,
      "notes": [
       "Attach the still as Image 1 and the vocal slice as Audio 1, at most 15 seconds, starting at the shot's start, 0.1 to 0.3 s before the first sung word.",
@@ -700,7 +773,8 @@
      "name": "MiniMax H3 Max Lip Sync (its first frame)",
      "tool": "h3-max-lip-sync",
      "lines": [
-      "SINGING FRAME: this image is the first frame of a lip-synced singing shot. Her face is large and sharp (chest-up or closer, eyes-to-chin about 18 percent of the frame height), turned toward the camera (front or a slight three-quarter angle, never profile) with her eyes on the lens; her mouth, chin and eyes are completely clear (no hand, hair strand, object or hard shadow across them); her lips are gently closed, a breath before she sings.",
+      "{pictures}",
+      "SINGING FRAME: the new picture is the first frame of a lip-synced singing shot. Her face is large and sharp (chest-up or closer, eyes-to-chin about 18 percent of the frame height), turned toward the camera (front or a slight three-quarter angle, never profile) with her eyes on the lens; her mouth, chin and eyes are completely clear (no hand, hair strand, object or hard shadow across them); her lips are gently closed, a breath before she sings.",
       "Scene: {scene}",
       "{action}",
       "{who} {wardrobe}",
@@ -717,7 +791,8 @@
      "checks": [
       "Her mouth opens on the sung words and closes in the gaps, at every moment you mark.",
       "The take runs to the end of the vocal: in one of ours her mouth stopped before the line did."
-     ]
+     ],
+     "no_length": true
     }
    ]
   },
@@ -1056,17 +1131,20 @@
      {
       "id": "hold",
       "name": "Locked off",
-      "text": "The camera is locked off at her eye level and does not move."
+      "text": "The camera is locked off at her eye level and does not move.",
+      "plain": "The camera is locked off at eye level and does not move."
      },
      {
       "id": "push",
       "name": "Slow push in",
-      "text": "A slow, steady push-in at her eye level toward her face."
+      "text": "A slow, steady push-in at her eye level toward her face.",
+      "plain": "A slow, steady push-in."
      },
      {
       "id": "track",
       "name": "Track beside her",
-      "text": "The camera tracks beside her at her pace, at her eye level."
+      "text": "The camera tracks beside her at her pace, at her eye level.",
+      "plain": "The camera tracks beside the one who moves, at the same pace."
      }
     ]
    },
@@ -1076,6 +1154,7 @@
     10,
     15
    ],
+   "length_note": "Set the take's length to {duration} seconds in your app, long enough for the voice line you attach: the prompt does not say it.",
    "guard": "No text, no subtitles. One continuous shot with no cuts. Nothing near her face.",
    "checks": [
     "Play the take with its own sound. Her mouth closes on the consonants and opens on the vowels of the line.",
@@ -1097,6 +1176,16 @@
       "{lock}",
       "{style_motion}",
       "{guard}"
+     ],
+     "plain": [
+      "One continuous shot of the speaker in the first frame, talking to the camera. The speaker says: \"{line}\"",
+      "{scene}",
+      "{action}",
+      "Camera: {camera}",
+      "The attached voice line is the complete soundtrack. The speaker's lips, jaw and breathing follow every syllable of it; the lips stay closed while it is silent.",
+      "Everyone and everything in the first frame keeps the same face, hair, clothes, shape and colours to the last frame. Nothing new enters the frame unless the action says so.",
+      "{style_motion}",
+      "No text, no subtitles. One continuous shot with no cuts. Nothing near the speaker's face."
      ],
      "attach": false,
      "notes": [
@@ -1122,6 +1211,19 @@
       "non_diegetic_music:\nNo music.",
       "{guard}"
      ],
+     "plain": [
+      "subject_definitions:\n<Subject 1> is the speaker in Image 1.\nAudio 1 is the speaking voice of <Subject 1>, reused in full as the complete audio track of the target video.",
+      "summary:\n[reference generation + audio reuse] The target video is one continuous shot that starts exactly on Image 1: the same framing, the same people in the same places, the same place and light. Audio 1 is reused in full as the soundtrack and <Subject 1> says it, the lips and jaw locked to every syllable of Audio 1. Nobody else speaks.",
+      "retention_analysis:\nImage 1: fully_preserved - every person, their faces, clothes and positions, the props, the place and the light exactly as in Image 1.\n<Subject 1> (appears in [Shot 1]): fully_preserved - the face, hair and clothes exactly as in Image 1. There is only one of <Subject 1>.\nAudio 1: fully_copy - Audio 1 is reused 1:1 as the target video's complete final audio track.",
+      "detailed_description:\n{style_motion} Full motion on every frame: no held or repeated frames. Everyone and everything in Image 1 keeps the same face, hair, clothes, shape and colours to the last frame.",
+      "[Shot 1] {scene} Camera: {camera}",
+      "{action}",
+      "<Subject 1> says: \"{line}\"",
+      "Whenever Audio 1 carries the voice, <Subject 1> (S1) speaks it, the mouth shaping every word exactly as it is heard; while Audio 1 is silent the lips stay closed. Everyone else keeps their mouths closed.",
+      "overall_soundscape:\nThe copied audio of Audio 1 is the only sound; nothing is added.",
+      "non_diegetic_music:\nNo music.",
+      "No text, no subtitles. One continuous shot with no cuts. Nothing near the speaker's face."
+     ],
      "attach": false,
      "notes": [
       "Attach the still as Image 1 and the voice line as Audio 1, at most 15 seconds.",
@@ -1139,7 +1241,8 @@
      "name": "MiniMax H3 Max Lip Sync (its first frame)",
      "tool": "h3-max-lip-sync",
      "lines": [
-      "TALKING FRAME: this image is the first frame of a lip-synced talking shot. Her face is large and sharp (chest-up or closer, eyes-to-chin about 18 percent of the frame height), turned toward the camera (front or a slight three-quarter angle, never profile) with her eyes on the lens; her mouth, chin and eyes are completely clear (no hand, hair strand, object or hard shadow across them); her lips are gently closed, a breath before she speaks.",
+      "{pictures}",
+      "TALKING FRAME: the new picture is the first frame of a lip-synced talking shot. Her face is large and sharp (chest-up or closer, eyes-to-chin about 18 percent of the frame height), turned toward the camera (front or a slight three-quarter angle, never profile) with her eyes on the lens; her mouth, chin and eyes are completely clear (no hand, hair strand, object or hard shadow across them); her lips are gently closed, a breath before she speaks.",
       "Scene: {scene}",
       "{action}",
       "{who} {wardrobe}",
@@ -1156,7 +1259,8 @@
      "checks": [
       "Her mouth opens on the spoken words and closes in the gaps, at every moment you mark.",
       "The take runs to the end of the line, and the last word is whole."
-     ]
+     ],
+     "no_length": true
     }
    ]
   },
@@ -1287,6 +1391,7 @@
     15,
     30
    ],
+   "length_note": "Set the effect's length to {duration} seconds in your app: the prompt does not say it.",
    "guard": "No music and no voices.",
    "checks": [
     "No music and no voice is in the effect.",

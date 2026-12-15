@@ -164,8 +164,10 @@ def _covered(folder: Path, data: dict) -> tuple:
     return good, stale
 
 
-def _lock_cmd(folder: Path, stages: list) -> str:
-    return " and ".join(f"si01.py lock orders:{s} --film {arg(folder)}" for s in dict.fromkeys(stages))
+def _lock_cmd(folder: Path, stages: list, one: bool = False) -> str:
+    """The locks of these stages' orders in words, or with one, the first alone: a next command runs as it stands."""
+    found = [f"si01.py lock orders:{s} --film {arg(folder)}" for s in dict.fromkeys(stages)]
+    return found[0] if one else ", then ".join(found)
 
 
 # ------------------------------------------------------------------ one make at a time
@@ -878,7 +880,7 @@ def _dry(folder: Path, data: dict, orders: list, synced: dict | None = None) -> 
     if data.get("held"):
         lines.append("Hold is on, so a real make sends nothing until si01.py hold --off.")
     return done({"previews": previews, "dry_run": True, "cards": synced or {}}, "\n".join(lines),
-                _lock_cmd(folder, locks) if locks else f"si01.py make --film {arg(folder)}")
+                _lock_cmd(folder, locks, True) if locks else f"si01.py make --film {arg(folder)}")
 
 
 def cmd_make(args) -> dict:
@@ -1049,11 +1051,8 @@ def _pass(folder: Path, data: dict, orders: list, wait: float, strays: bool) -> 
 
 
 def _again(folder: Path, o: dict) -> str:
-    """The command that writes a new attempt at an order's target (the film's voice design takes --design)."""
-    stage = o.get("stage") or "STAGE"
-    if stage == "voice" and (o.get("form") == "voice-design" or (o.get("fields") or {}).get("mode") == "voice-design"):
-        return f"si01.py order voice --design --film {arg(folder)}"
-    return f"si01.py order {stage} --shots {o.get('target') or o.get('shot') or 'ID'} --film {arg(folder)}"
+    """The command that writes a new attempt at an order, as its card gives it (cards.again)."""
+    return cards.again(folder, o)
 
 
 def _route_name(route: str) -> str:
@@ -1107,8 +1106,10 @@ def _result(folder: Path, data: dict, orders: list, rep: Report, synced: dict | 
     if any(x.startswith(("stills/", "takes/")) for x in made):
         lines.append("Nothing becomes a pick by itself: look at each file, and pick one per shot with the person's yes.")
     lines += _draft_lines(folder, orders, rep.saved + rep.filed)
-    if any(x.startswith("sheets/") for x in made):
-        lines.append("A sheet is used once it is picked: si01.py pick ID FILE, with the person's or place's id.")
+    sheet = next((r for r in rep.saved + rep.filed if r["file"].startswith("sheets/")), None)
+    if sheet:
+        whose = next((x.get("target") for x in orders if x["id"] == sheet["order"]), "") or "ID"
+        lines.append(f"A sheet is used once it is picked: si01.py pick {whose} {arg(sheet['file'])} --film {arg(folder)}")
     if rep.waiting:
         lines.append(f"Still being made: {', '.join(rep.waiting)}. Run make again to collect "
                      f"{'them' if len(rep.waiting) != 1 else 'it'}.")
@@ -1205,7 +1206,7 @@ def _result(folder: Path, data: dict, orders: list, rep: Report, synced: dict | 
     if rep.agent or rep.waiting:
         command = f"si01.py make --film {arg(folder)}"
     elif lock_stages or no_yes:
-        command = _lock_cmd(folder, lock_stages + [o.get("stage", "") for o in no_yes])
+        command = _lock_cmd(folder, lock_stages + [o.get("stage", "") for o in no_yes], True)
     elif first:
         command = f"si01.py pick {first['shot']} {arg(first['file'])} --film {arg(folder)}"
     elif refused:  # after the prompt is rewritten: the new attempt

@@ -95,18 +95,23 @@
     vars.duration = clean(spec.duration) || (kind.durations ? String(kind.durations[0]) : "");
     vars.guard = kind.guard || "";
 
+    var attach = [];
+    if (model.attach !== false) {
+      attach = (style.sheets || []).slice();
+      if (look.sheet) attach.push(look.sheet);
+    }
+    // Every attached picture is named in the prompt, in the order it is attached: what it shows and what to take.
+    vars.pictures = attach.map(function (a, at) { return "Image " + (at + 1) + ": " + a.use; }).join("\n");
+    var cited = attach.map(function (a, at) { return "@Image" + (at + 1); });
+    vars.cited = cited.length > 1 ? cited.slice(0, -1).join(", ") + " and " + cited[cited.length - 1] + " are"
+      : cited.length ? cited[0] + " is" : "";
+
     var lines = [];
     for (var n = 0; n < model.lines.length; n++) {
       var done = fill(model.lines[n], vars);
       if (done !== null && done.trim() !== "") lines.push(done.trim());
     }
     var prompt = lines.join(model.join == null ? "\n\n" : model.join);
-
-    var attach = [];
-    if (model.attach !== false) {
-      attach = (style.sheets || []).slice();
-      if (look.sheet) attach.push(look.sheet);
-    }
 
     var params = { model: model.name };
     if (kind.aspects) params.aspect = vars.aspect;
@@ -119,7 +124,9 @@
       params: params,
       attach: attach,
       checks: (kind.checks || []).concat(model.checks || []),
-      notes: model.notes || []
+      notes: model.notes || [],
+      settings: kind.length_note && !model.no_length && model.lines.join(" ").indexOf("{duration}") < 0
+        ? [fill(kind.length_note, vars)] : []
     };
   }
 

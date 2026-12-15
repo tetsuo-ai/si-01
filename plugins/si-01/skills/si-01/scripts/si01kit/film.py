@@ -355,7 +355,7 @@ def cmd_lock(args) -> dict:
         cards.sync(folder)  # the paste cards follow the orders as they are now
     log(folder, f"Locked {name} ({len(files)} file{'s' if len(files) != 1 else ''}).")
     return done({"lock": name, "files": files}, f"Locked {name}. A change to it from now on sends what depends on it back.",
-                f"si01.py where --film {arg(folder)}")
+                f"si01.py {'make' if name.startswith('orders:') else 'where'} --film {arg(folder)}")
 
 
 def cmd_hold(args) -> dict:
@@ -540,9 +540,7 @@ def _pick_shot(folder: Path, data: dict, s: dict, src: Path) -> dict:
         have, skip = int(s.get("enter") or 0), take_entry(folder, s, target)
         if skip != have:
             s["enter"] = skip
-            entry = (f"The cut enters it {skip} frames in, where its order's model springs in over the first frames, and "
-                     f"the order asked for those frames (si01.py shot {s['id']} enter=0 uses it from frame 0)." if skip
-                     else f"The cut uses it from its first frame: the {have}-frame entry was the last take's.")
+            entry = _entry_words(folder, s, target, have, skip)
     s[slot] = rel(folder, target)
     save(folder, data)
     log(folder, f"Picked {s[slot]} as the {slot} of {s['id']}.")
@@ -558,25 +556,48 @@ def _pick_shot(folder: Path, data: dict, s: dict, src: Path) -> dict:
     return done(result, " ".join(line), f"si01.py where --film {arg(folder)}")
 
 
+def _entry_words(folder: Path, s: dict, take: Path, have: int, skip: int) -> str:
+    """What a pick says of the entry it sets: why the cut starts that far into the take."""
+    if not skip:
+        return f"The cut uses it from its first frame: the {have}-frame entry was the last take's."
+    if _take_start(folder, take)["sound"]:
+        return (f"The cut enters it {skip} frame{'s' if skip != 1 else ''} in: the sound it was sent starts that long "
+                f"before {s['id']} does. If the model ran late or early against that sound, the check names the frame: "
+                f"si01.py check {arg(rel(folder, take))} --shot {s['id']} --film {arg(folder)}")
+    return (f"The cut enters it {skip} frames in, where its order's model springs in over the first frames, and the "
+            f"order asked for those frames (si01.py shot {s['id']} enter=0 uses it from frame 0).")
+
+
 def take_entry(folder: Path, s: dict, take: Path) -> int:
     """The frames the cut skips at the start of a take about to be picked for a shot. The entry follows the take: the
     one its order says, 0 for a take made elsewhere. An entry the person set by hand (neither 0 nor the last take's
-    own) is kept, and so is the entry of the take the shot already has."""
+    own) is kept, and so is the entry of the take the shot already has, or of the one this take repairs."""
     have, before = int(s.get("enter") or 0), str(s.get("take") or "")
-    if before == rel(folder, take) or have not in (0, _order_enter(folder, folder / before) if before else 0):
+    made = _take_start(folder, take)
+    if before and before in (rel(folder, take), made["repairs"]):
         return have
-    return _order_enter(folder, take)
+    if have not in (0, _take_start(folder, folder / before)["enter"] if before else 0):
+        return have
+    return made["enter"]
 
 
-def _order_enter(folder: Path, take: Path) -> int:
-    """The frames to skip at the start of a take the kit's own order made, as that order says (its "info" "enter":
-    a Seedance take from a still springs in over its first 3 frames). 0 for a take made anywhere else."""
+def _take_start(folder: Path, take: Path, depth: int = 0) -> dict:
+    """What the kit's own order says of a take's start: {"enter": the frames to skip, "sound": they are the sound
+    before the shot, "repairs": the take this one repairs}. The order's "info" holds "enter" (a Seedance take from a
+    still springs in over its first 3 frames) or "lead_frames" (a sung or talking take follows a slice that starts
+    that long before its shot). A repaired take starts as the one it was made from. 0 for a take made anywhere else."""
+    out = {"enter": 0, "sound": False, "repairs": ""}
     try:
         made = read_json(take.with_suffix(".json"), {})
         order = read_json(folder / "orders" / f"{made['order']}.json", {}) if made.get("order") else {}
-        return max(0, int((order.get("info") or {}).get("enter") or 0))
+        info = order.get("info") or {}
+        if info.get("edits") == "take" and depth < 20:
+            source = next((str(a["file"]) for a in order.get("attach") or [] if a.get("role") == "source"), "")
+            return dict(_take_start(folder, folder / source, depth + 1), repairs=source) if source else out
+        skip, lead = int(info.get("enter") or 0), int(info.get("lead_frames") or 0)
+        return dict(out, enter=max(0, skip or lead), sound=not skip and lead > 0)
     except (Problem, OSError, ValueError, KeyError, TypeError, AttributeError):
-        return 0
+        return out
 
 
 FIT_WORDS = re.compile(r"\bscal|\bcrops?\b")  # the check's words for a picture's size and shape against the frame
@@ -1274,9 +1295,12 @@ def cmd_plan(args) -> dict:
                 "and carries the words sung over it. Write every shot: si01.py shot SHOT kind=... scene=\"...\" "
                 "action=\"...\" camera=... (kind is still, shot, sung or talk).")
     asks = _asks(len(shots), len(shots) if kind != "still" else 0)
-    said.append(asks["said"] + (f" For a first film, fewer and longer shots ask for less: si01.py plan --length 6 "
-                                f"--replace --film {arg(folder)} makes about {max(1, int(round(duration / 6)))}, and "
-                                "--kind still makes held pictures with no takes." if len(shots) > 4 else ""))
+    fewer = max(1, int(round(duration / 6)))
+    if len(shots) > 4 and fewer < len(shots):
+        asks["said"] += (f" For a first film, fewer and longer shots ask for less: si01.py plan --length 6 --replace "
+                         f"--film {arg(folder)} makes about {fewer}"
+                         + (", and --kind still makes held pictures with no takes." if kind != "still" else "."))
+    said.append(asks["said"])
     if kept:
         said.append(f"The board before it, with its written shots and picks, is kept in {kept}.")
     log(folder, f"Planned {len(shots)} slots ({kind}) {how}" + (f"; {len(split)} cuts inside a sung line" if split else "")
@@ -1644,6 +1668,7 @@ def _step(folder: Path, orders: list, missing: list, noun: tuple, order_cmd) -> 
     for o in orders:
         by.setdefault(_key(o.get("target") or o.get("shot")), []).append(o)
     need, drafts, live, waiting = [], [], [], []
+    back: dict = {}  # a target that waits for a pick: the files its orders brought back, the newest order's first
     for ident in missing:
         mine = by.get(_key(ident), [])
         status = {o.get("status") for o in mine}
@@ -1653,6 +1678,8 @@ def _step(folder: Path, orders: list, missing: list, noun: tuple, order_cmd) -> 
             live.append(ident)
         elif any(o.get("status") == "done" and o.get("results") for o in mine):
             waiting.append(ident)
+            back[ident] = [r for o in reversed(mine) if o.get("status") == "done" for r in o.get("results") or []
+                           if _has(folder, r)]
         else:
             need.append(ident)
     if need:
@@ -1664,9 +1691,17 @@ def _step(folder: Path, orders: list, missing: list, noun: tuple, order_cmd) -> 
     if live:
         return f"{_n(len(live), 'order')} to send or collect", f"si01.py make --film {arg(folder)}"
     if waiting:
-        return (f"{_n(len(waiting), *noun)} {'waits' if len(waiting) == 1 else 'wait'} for a pick",
-                f"si01.py pick {waiting[0]} FILE --film {arg(folder)}")
+        ident, detail = waiting[0], f"{_n(len(waiting), *noun)} {'waits' if len(waiting) == 1 else 'wait'} for a pick"
+        files = back.get(ident) or []
+        if len(files) > 1:  # several to choose from: they are named, and the command picks the first
+            detail += f" ({ident}: {_listed(files)})"
+        return detail, f"si01.py pick {ident} {arg(files[0]) if files else 'FILE'} --film {arg(folder)}"
     return "", ""
+
+
+def _listed(files: list, most: int = 4) -> str:
+    """The first few files by name, and how many more there are."""
+    return ", ".join(str(f) for f in files[:most]) + (f" and {len(files) - most} more" if len(files) > most else "")
 
 
 def _designs_voice(order: dict) -> bool:
@@ -1685,10 +1720,9 @@ def _voice_step(folder: Path, data: dict, orders: list, missing: list) -> tuple:
     mine = _of(orders, "voice")
     previews = [r for o in mine if _designs_voice(o) and o.get("status") == "done" for r in o.get("results") or []]
     if previews and not (isinstance(vid, str) and vid.strip()):
-        return (f"{_n(len(previews), 'voice preview')} from a voice design ({previews[0]}"
-                f"{f' and {len(previews) - 1} more' if len(previews) > 1 else ''}) "
+        return (f"{_n(len(previews), 'voice preview')} from a voice design ({_listed(previews)}) "
                 f"{'waits' if len(previews) == 1 else 'wait'} for the person to listen and pick the film's voice",
-                f"si01.py pick voice FILE --film {arg(folder)}")
+                f"si01.py pick voice {arg(previews[0])} --film {arg(folder)}")
     usable = [o for o in mine if not (_designs_voice(o) and o.get("status") == "done")]
     return _step(folder, usable, missing, ("voice line", "voice lines"),
                  lambda need: ("", f"si01.py order voice --shots {','.join(need)} --film {arg(folder)}"))
@@ -1784,7 +1818,7 @@ def _look_step(folder: Path, data: dict, orders: list) -> tuple:
     unwritten = [s["id"] for s in test if not (s.get("scene") or "").strip()]
     if unwritten:
         return (f"no test still yet; write the scene of {_and(unwritten)}, then order their stills",
-                f"Write the scene of {_and(unwritten)} (si01.py shot {unwritten[0]} scene=\"...\"), then: "
+                f"Write the scene of {_and(unwritten)} (si01.py shot {unwritten[0]} scene=\"...\" --film {film}), then: "
                 f"si01.py order still --shots {ids} --film {film}")
     return (f"no test still yet; order two or three, frame 0 and two key shots ({_and([s['id'] for s in test])})",
             f"si01.py order still --shots {ids} --film {film}")
@@ -1885,7 +1919,14 @@ def stages(folder: Path, data: dict) -> list:
             detail, command = ("not made, and there is no vocal stem yet: the words are heard and timed better on the "
                                "vocal alone, and sung shots are cut from it, so the stem comes first"), \
                 f"si01.py stems --film {film}"
-    add("song map", mapped, detail, command)
+    made = smap.get("made") if isinstance(smap.get("made"), dict) else {}
+    words_txt = (folder / data["song"]["map"]).with_name("words.txt")
+    retimed = bool(mapped and made.get("words_txt_sha256") and words_txt.is_file()
+                   and _song._sha_text(words_txt) != made["words_txt_sha256"])
+    if retimed:  # the map still has the times from before the edit, and the cut and the words are drawn from the map
+        detail = f"{rel(folder, words_txt)} was changed by hand since the map was made, and the map has the old times"
+        command = f"si01.py map --film {film}"  # with no --from, the map takes a words.txt changed by hand
+    add("song map", mapped and not retimed, detail, command)
     st = lock_state(folder, data, "story")
     add("story", st == "locked", LOCK_WORDS[st],
         f"Write story.md on one page with the person, then: si01.py lock story --film {film}")
@@ -1988,6 +2029,29 @@ def stages(folder: Path, data: dict) -> list:
     return out
 
 
+def _open_beside(folder: Path, data: dict) -> list:
+    """The orders still open for something that has its pick already (a retake, a repair), which no stage counts:
+    [(order, what it waits for)]."""
+    held = {(kind, _key(x["id"])) for kind, key, fields in (
+        ("still", "shots", ("still",)), ("take", "shots", ("take",)), ("sheet", "cast", ("sheets",)),
+        ("sheet", "places", ("sheets",)), ("voice", "lines", ("file",)), ("sfx", "cues", ("file",)))
+        for x in _entries(data, key) for f in fields
+        if any(_has(folder, v) for v in (x.get(f) if isinstance(x.get(f), list) else [x.get(f)]))}
+    out = []
+    for o in _orders(folder):
+        if not isinstance(o, dict) or not o.get("id"):
+            continue
+        stage, status = str(o.get("stage") or ""), o.get("status")
+        kind = "take" if stage in TAKE_ORDER.values() else stage
+        if kind not in ("edit", "song") and (kind, _key(o.get("target") or o.get("shot"))) not in held:
+            continue
+        if status == "draft":
+            out.append((o, f"a draft for the person's yes: si01.py lock orders:{stage} --film {arg(folder)}"))
+        elif status in ("locked", "sent", "running"):
+            out.append((o, f"{status}: si01.py make --film {arg(folder)}"))
+    return out
+
+
 def cmd_where(args) -> dict:
     folder = find(args.film)
     data = load(folder)
@@ -1999,5 +2063,8 @@ def cmd_where(args) -> dict:
     lines += [f"{'done' if s['done'] else 'todo'}  {s['name']}: {s['detail']}" for s in st]
     if nxt is None:
         lines.append("Every stage is done.")
-    return done({"folder": str(folder), "stages": st, "held": data.get("held", False)}, "\n".join(lines),
-                nxt["command"] if nxt else "")
+    beside = _open_beside(folder, data)
+    lines += [f"open  {o['id']} ({o.get('what') or o.get('stage')}): {waits}" for o, waits in beside]
+    return done({"folder": str(folder), "stages": st, "held": data.get("held", False),
+                 "open_orders": [{"id": o["id"], "stage": o.get("stage"), "status": o.get("status")} for o, _ in beside]},
+                "\n".join(lines), nxt["command"] if nxt else "")

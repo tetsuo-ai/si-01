@@ -60,6 +60,10 @@ def load(name: str):
     if name not in _cache:
         path = DATA / f"{name}.json"
         if not path.exists():
+            built = HERE.parent.parent / "plugins" / "si-01" / "skills" / "si-01" / "scripts" / "si01.py"
+            if DATA == KIT / "data" and not DATA.is_dir() and built.is_file():  # a clone's source: no data of its own
+                raise SystemExit(f"si01: this is the kit's source, with no data of its own ({path} is missing). Run the "
+                                 f"built copy: {built}")
             raise SystemExit(f"si01: the kit is incomplete, {path} is missing")
         with path.open(encoding="utf-8") as fh:
             _cache[name] = json.load(fh)
@@ -87,7 +91,9 @@ def local_sheet(url: str) -> str:
 
 # ----------------------------------------------------------------- builder
 # A line-for-line port of the site's builder.js. The build compares the two. One option is the kit's own: her "no",
-# for a still she is not in, which only the kit's order cards send (validate() turns it away from a person).
+# for a shot she is not in, which only the kit's order cards send (validate() turns it away from a person). Such a
+# prompt takes a choice's "plain" words and a form's "plain" lines, which say nothing of her; a form with no plain
+# lines gives its own without the sentences about her.
 
 def _find(items, ident):
     for item in items or []:
@@ -131,6 +137,21 @@ def shape_words(aspect) -> str:
     return f"a {aspect} portrait picture, taller than it is wide"
 
 
+_ABOUT_HER = re.compile(r"\bsi-01|\b(?:she|her|hers|herself)\b", re.I)
+
+
+def _not_hers(text: str) -> str:
+    """A form's line without its sentences about her (a value such as {framing} is a sentence of its own)."""
+    rows = [" ".join(s for s in re.split(r"(?<=[.!?}])\s+(?=[A-Z{])", row) if not _ABOUT_HER.search(s))
+            for row in text.split("\n")]
+    return "\n".join(r for r in rows if r.strip())
+
+
+def pictures(attach: list) -> str:
+    """The prompt's lines on the pictures that go with it: Image 1: what it shows and what to take from it."""
+    return "\n".join(f"Image {n}: {a['use']}" for n, a in enumerate(attach, 1))
+
+
 def build(spec: dict, data: dict | None = None) -> dict:
     """Write a prompt. spec holds kind and the choices and text for it; see `si01.py build -h`."""
     data = data or load("builder")
@@ -138,12 +159,15 @@ def build(spec: dict, data: dict | None = None) -> dict:
     kind_id = spec.get("kind") if spec.get("kind") in data["kinds"] else data["kind_order"][0]
     kind = data["kinds"][kind_id]
     model = _find(kind["models"], spec.get("model")) or kind["models"][0]
+    without_her = str(spec.get("her") or "").lower() in ("no", "none", "false", "0")
     values: dict = {}
     length = model.get("length") or "full"
 
     for name, options in (kind.get("choices") or {}).items():
         picked = _find(options, spec.get(name)) or options[0]
-        values[name] = picked.get("text") or ""
+        values[name] = (picked.get("plain") if without_her else picked.get("text")) or ""
+        if without_her and name == "framing" and not _find(options, spec.get(name)):
+            values[name] = ""  # no framing asked for: hers opens on a close-up, and a place needs no such line
         if picked.get("length") and not model.get("length"):
             length = picked["length"]
 
@@ -171,25 +195,28 @@ def build(spec: dict, data: dict | None = None) -> dict:
     values["duration"] = _clean(spec.get("duration")) or (str(kind["durations"][0]) if kind.get("durations") else "")
     values["guard"] = kind.get("guard") or ""
 
-    # A still she is not in (a shot whose cast leaves her out): no ID block, no line about her or her sheet, a framing
-    # line about the place, and no sheet of hers attached.
-    without_her = str(spec.get("her") or "").lower() in ("no", "none", "false", "0")
+    attach = []
+    if model.get("attach") is not False and not without_her:
+        attach = list(style.get("sheets") or [])
+        if look.get("sheet"):
+            attach.append(look["sheet"])
+    # Every attached picture is named in the prompt, in the order it is attached: what it shows and what to take.
+    values["pictures"] = pictures(attach)
+    cited = [f"@Image{n}" for n in range(1, len(attach) + 1)]
+    values["cited"] = (", ".join(cited[:-1]) + f" and {cited[-1]} are" if len(cited) > 1 else
+                       f"{cited[0]} is" if cited else "")
+
+    # A shot she is not in (its cast leaves her out): no ID block, nothing about her, and no sheet of hers attached.
     templates = model["lines"]
     if without_her:
-        for name in ("who", "who_plain", "wardrobe", "katana", "acting", "lock", "lock_sheet"):
+        for name in ("who", "who_plain", "wardrobe", "lock", "lock_sheet"):
             values[name] = ""
-        framing_id = next((o.get("id") for o in (kind.get("choices") or {}).get("framing") or []
-                           if o.get("text") == values.get("framing")), "")
-        values["framing"] = {"close": "Close-up, the camera at eye level.",
-                             "medium": "Medium shot, the camera at eye level.",
-                             "full": "Full-length shot of the people in it, the camera at eye level.",
-                             "wide": "Wide shot of the whole place, the camera at eye level."}.get(framing_id, "") \
-            if values.get("framing") else ""
-        templates = [("{framing}" if "{framing}" in t else t) for t in templates
-                     if "{framing}" in t or not re.search(r"SI-01|\bher\b|\bshe\b", t)]
-        at = next((i + 1 for i, t in enumerate(templates) if "{scene}" in t), len(templates))
-        templates.insert(at, "Only the people the scene names are in the picture; where it names nobody, there are "
-                             "no people at all.")
+        templates = model.get("plain")
+        if not templates:
+            templates = [t for t in map(_not_hers, model["lines"]) if t]
+            at = next((i + 1 for i, t in enumerate(templates) if "{scene}" in t), len(templates))
+            templates.insert(at, "Only the people the scene names are in the picture; where it names nobody, there are "
+                                 "no people at all.")
 
     lines = []
     for template in templates:
@@ -198,12 +225,6 @@ def build(spec: dict, data: dict | None = None) -> dict:
             lines.append(done.strip())
     join = model.get("join")
     prompt = ("\n\n" if join is None else join).join(lines)
-
-    attach = []
-    if model.get("attach") is not False and not without_her:
-        attach = list(style.get("sheets") or [])
-        if look.get("sheet"):
-            attach.append(look["sheet"])
 
     params = {"model": model["name"]}
     if kind.get("aspects"):
@@ -217,8 +238,12 @@ def build(spec: dict, data: dict | None = None) -> dict:
         "model": model["name"],
         "params": params,
         "attach": attach,
-        "checks": list(kind.get("checks") or []) + list(model.get("checks") or []),
+        "checks": [x for x in list(kind.get("checks") or []) + list(model.get("checks") or [])
+                   if not (without_her and _ABOUT_HER.search(x))],
         "notes": list(model.get("notes") or []),
+        # what the app is told beside the prompt: a clip's length, where the prompt does not carry it
+        "settings": [fill(kind["length_note"], values)] if kind.get("length_note") and not model.get("no_length")
+        and "{duration}" not in " ".join(model["lines"]) else [],
     }
 
 
@@ -937,7 +962,7 @@ def _cap_mine(p, m, worn: bool = False, some: bool = False) -> bool:
     whose = re.search(r"\bher\s+(?:[a-z'-]+\s+){0,3}$", p.low[max(0, at - 40):at]) if word else None
     if whose and p.ref(max(0, at - 40) + whose.start()) == "other":
         return False  # "Maya holds her cap while SI-01 waits": that "her" is Maya
-    before = _WORD.findall(p.low[max(p.clause(at)[0], at - 30):at])[-2:] if word else []
+    before = _WORD.findall(re.split(r"[,(]", p.low[max(p.clause(at)[0], at - 30):at])[-1])[-2:] if word else []
     if "her" in before or "si-01's" in before:
         before = []  # "her officer's cap" is hers
     if any(w in ("his", "their", "its", "my", "your", "bottle", "lens", "pen", "jar", "ice", "knee", "toe", "baseball")
@@ -1913,7 +1938,127 @@ ASK = {
                        "its shadow. If they are someone else's, say whose, as in \"his eyes\" or \"the drone's eyes\".",
     _rule_eye_colour: "Her eye colour? If these are her eyes, her irises are crimson, in ordinary human eyes. If they "
                       "are someone else's, say whose, as in \"his eyes\" or \"the cat's eyes\".",
+    # and what a rule says of a bare item in a list about her (_ITEMS)
+    _rule_cap: "Something else on her head? If she wears it, take it out: her cap is on her head in every frame. If it "
+               "is someone else's, say whose, as in \"the pilot's helmet\".",
+    _rule_wings: "Wings? If these are hers, take them out: she has none, and nothing wing-shaped sits on her or behind "
+                 "her. If they are someone else's, say whose, as in \"the gull's wings\".",
+    _rule_crown: "A crown? If it is on her, take it out: she is only ever offered one, and she does not take it. If it "
+                 "is someone else's, or only there, say so, as in \"a crown on its cushion\".",
+    _rule_worship: "Worship? If this is for her (a halo on her, a throne under her, people kneeling to her), take it "
+                   "out: she stands beside people, never above them. If it is only part of the place, say so, as in "
+                   "\"an empty throne in the hall\".",
+    _rule_tears: "Tears? If these are hers, take them out: in new work she does not cry. If they are someone else's, "
+                 "say whose, as in \"the boy's tears\".",
+    _rule_mic: "A microphone? If she holds it or sings into it, take it out: nothing is near her face when she sings. "
+               "If it is only there, say where, as in \"a microphone on the desk\".",
+    _rule_chrome: "Gloves? If they are on her, take them out: her hands and forearms are polished chrome, with nothing "
+                  "over them. If they are someone else's, say whose, as in \"the driver's gloves\".",
+    _rule_two: "Two of her? If this is another SI-01, take it out: there is one in a frame. If it is someone else, say "
+               "who they are.",
+    _rule_age: "Her age? If this is her, take it out: she is a grown woman of about twenty-eight with an adult face. "
+               "If it is someone else, say who, as in \"a teenage girl beside her\".",
 }
+# The bare items of a list. A short description often ends as one: "SI-01 on a rooftop at night, angel wings, tears,
+# golden crown". An item has no verb and no owner, so the rules above do not read it. Each entry is a rule, whether an
+# item of it can only be about her (a hairstyle, a build) or is asked about (ASK), and the item from its first word to
+# its last: a longer phrase is a sentence's, and the rules above read those.
+_INTO = r"(?:(?:with|wearing|in|has|having|and)\s+)?(?:(?:a|an|her|some|two)\s+)?(?:(?:pair|set)\s+of\s+)?"
+_TINT = (r"(?:black|white|red|crimson|blood-red|blue|green|pink|purple|grey|gray|brown|navy|dark|pale|gold|golden|"
+         r"silver|steel|iron|chrome|metal|metallic|copper|bronze|brass|glass|crystal|ice|neon|glowing|burning|flaming|"
+         r"fiery|holographic|translucent|iridescent|shimmering|huge|giant|massive|enormous|big|large|great|small|tiny|"
+         r"little|long|broken|torn|tattered|ornate|elegant|beautiful|majestic|simple|delicate|heavy|old|vintage)")
+_ITEMS = tuple((rule, sure, re.compile(text)) for rule, sure, text in (
+    (_rule_cap, True, r"(?:(?:her|the|navy|peaked|officer's|uniform)\s+)*(?:cap|hat)\s+(?:removed|missing|gone|lost|absent|"
+                      r"held|in\s+(?:(?:one|her|both)\s+)?hands?)|holding\s+(?:(?:her|a|the)\s+)?(?:cap|hat)"),
+    (_rule_cap, False, _INTO + r"(?:(?:" + _TINT + r"|knit|knitted|wool|leather|motorcycle|motorbike|bike|racing|space|"
+                       r"army|combat|military|pilot)\s+){0,2}(?:beanie|beret|helmet|hard\s?hat|hijab|turban|"
+                       r"headscarf|bandana|cowboy\s+hat|top\s+hat|santa\s+hat|party\s+hat|witch\s+hat|straw\s+hat|"
+                       r"sun\s?hat|bucket\s+hat|baseball\s+cap|fedora)|(?:her\s+)?hood\s+up|hooded"),
+    (_rule_eyes_hidden, True, _INTO + r"(?:(?:" + _TINT + r"|mirrored|aviator|round|cool)\s+){0,2}"
+                              r"(?:sunglasses|blindfold|goggles|eye\s?patch)|blindfolded"),
+    (_rule_wings, False, _INTO + r"(?:(?:" + _TINT + r"|angel|angelic|angel-like|archangel|seraph|demon|demonic|devil|"
+                         r"dragon|bat|butterfly|fairy|bird|raven|crow|swan|dove|phoenix|valkyrie|feather|feathered|"
+                         r"feathery|leathery|mechanical|robotic|cybernetic|bionic|energy|spread|outspread|"
+                         r"outstretched|unfurled|open|folded|wide)[\s-]+){0,4}wings(?:\s+(?:spread|unfurled|open|"
+                         r"outstretched|extended|folded|glowing|on\s+(?:the\s+)?back|of\s+(?:light|fire|flame|"
+                         r"feathers|steel|glass|smoke|energy|data|shadow|gold|ice|code))(?:\s+wide)?)?|winged"),
+    (_rule_crown, False, _INTO + r"(?:(?:" + _TINT + r"|royal|imperial|jewell?ed|diamond|ruby|laurel|flower|floral|"
+                         r"thorn|thorny|paper|radiant)\s+){0,3}(?:(?:crown|tiara|diadem|circlet|coronet)(?:\s+of\s+"
+                         r"(?:thorns|light|gold|fire|flowers|stars|ice|laurels?|steel))?|laurel\s+wreath)"
+                         r"(?:\s+on\s+(?:the\s+)?head)?|crowned"),
+    (_rule_worship, False, _INTO + r"(?:(?:" + _TINT + r"|angel|angelic|holy|divine|saintly)\s+){0,2}halo(?:\s+(?:above|"
+                           r"over|behind|around)\s+(?:(?:the|her)\s+)?head)?|(?:on\s+)?(?:(?:a|her)\s+)?(?:(?:"
+                           + _TINT + r"|stone|marble|royal)\s+){0,2}throne|on\s+a\s+pedestal|(?:(?:a|the|huge|vast|"
+                           r"large|silent)\s+)*(?:kneeling|bowing|worshipping|worshiping|praying)\s+(?:crowds?|"
+                           r"people|soldiers|men|robots|followers|masses)|(?:(?:a|the|huge|vast|large|silent)\s+)*"
+                           r"(?:crowds?|people|soldiers|men|robots|followers|everyone)\s+(?:kneeling|bowing|"
+                           r"worshipping|worshiping|praying)|worshipp?ers"),
+    (_rule_tears, False, _INTO + r"(?:(?:" + _TINT + r"|oil|oily|frozen|happy|real|hot|cold|salty|lone|one|falling)\s+"
+                         r"){0,2}(?:tears?|tear\s?drops?)(?:\s+of\s+(?:joy|blood|gold|oil|light|grief|sadness|"
+                         r"happiness))?(?:\s+(?:streaming|falling|running|rolling)(?:\s+down)?)?|teary|tearful"),
+    (_rule_hip, True, r"(?:(?:her|a|the|red|long)\s+)*(?:katana|sword|blade)\s+(?:(?:strapped|slung|worn|sheathed|"
+                      r"carried)\s+)?(?:on|across|over|to)\s+(?:the\s+)?back"),
+    (_rule_sword, True, r"dual[\s-]wield(?:ing|s)?(?:\s+(?:katanas?|swords?|blades?))?"),
+    (_rule_pose, True, r"(?:(?:a|her)\s+)?(?:kiss(?:ing|y)\s+face|duck\s?(?:lips|face)|pouty\s+lips)"),
+    (_rule_mic, False, r"(?:(?:with|holding|singing\s+into)\s+)?(?:(?:a|the|her)\s+)?(?:(?:" + _TINT + r"|retro|studio|"
+                       r"stage|handheld)\s+){0,2}(?:microphone|mic)(?:\s+in\s+(?:her\s+)?hand)?"),
+    (_rule_age, False, r"(?:(?:a|young)\s+)*(?:teen|teenager|teenage|teenaged|schoolgirl|school\s+girl|preteen|"
+                       r"girlish|childlike)(?:\s+(?:girl|look|face|style))?|(?:a\s+)?(?:young|little)\s+girl|"
+                       r"(?:aged?\s+)?1[0-9](?:[\s-]?(?:years?[\s-]old|yo))"),
+    (_rule_build, True, r"(?:very\s+|extremely\s+)?(?:muscular|muscled|stocky|curvy|chubby|plump|busty|buxom|voluptuous|"
+                        r"bulky|brawny|heavyset)(?:\s+(?:build|body|figure|physique))?"),
+    (_rule_two, False, r"(?:(?:two|three|four|many|several|multiple|her|an?|army\s+of|hundreds\s+of|identical|evil|"
+                       r"robot|android)\s+)*(?:clones?|twins?|twin\s+sisters?|doppelg[a\u00e4]ngers?|"
+                       r"cop(?:y|ies)\s+of\s+(?:her|si-01))"),
+    (_rule_hair, True, _INTO + r"(?:(?:" + _TINT + r"|high|low|messy|side|loose|tight|sleek)\s+){0,3}(?:ponytail|"
+                       r"pigtails?|twin\s?tails|braids?|dreadlocks|mohawk|pixie\s+cut|hair\s+bun|top\s?knot|"
+                       r"mullet|afro|cornrows)"),
+    (_rule_chrome, False, _INTO + r"(?:(?:" + _TINT + r"|leather|opera|lace|silk|satin|fingerless|latex)\s+){0,3}"
+                          r"(?:gloves|gauntlets|mittens)"),
+    (_rule_weak, True, r"(?:looking\s+)?(?:helpless|powerless|defenceless|defenseless|cowering|frail)"),
+))
+_EDGE = " \t\"'()[]{}*.!?;:"
+_JOIN = re.compile(r"\s(?:and|&|\+)\s")
+_WINGS_OF = re.compile(r"\b(?:arch)?(?:angel|seraph|demon|devil|dragon|bat|butterfly|fairy|valkyrie|phoenix)")
+
+
+def _items(p) -> dict:
+    """{rule: True or "ask"} for the items of every list about her (see _ITEMS). The rest of the list's clause, or when
+    it names nobody the nearest clause that does, must name her and no one else: with a drone or a child there, an item
+    can be theirs."""
+    cuts = [0] + [c for c in p.cuts if c < len(p.low)] + [len(p.low)]
+    clauses = [(a, b) for a, b in zip(cuts, cuts[1:]) if a < b]
+    found = []  # (the clause it is in, where it starts, where it ends, its rules)
+    for k, (a, b) in enumerate(clauses):
+        for m in re.finditer(r"[^,]+", p.low[a:b]):
+            text = m.group(0)
+            at = a + m.start() + len(text) - len(text.lstrip(_EDGE))
+            text = text.strip(_EDGE)
+            hits = [(rule, sure) for rule, sure, rx in _ITEMS if rx.fullmatch(text)]
+            if not hits and _JOIN.search(text):  # "angel wings and a golden crown"
+                parts = [[(rule, sure) for rule, sure, rx in _ITEMS if rx.fullmatch(x.strip())]
+                         for x in _JOIN.split(text)]
+                hits = [h for part in parts for h in part] if all(parts) else []
+            if hits:
+                found.append((k, at, at + len(text), hits))
+
+    def named(k: int) -> set:
+        """Who a clause names outside its items: the angel of "angel wings" is nobody, nor is the eagle on her cap."""
+        return {p.being(w) for w in _WORD.finditer(p.low, *clauses[k]) if w.group(0) not in ("eagle", "eagle's")
+                and not any(s <= w.start() < e for _k, s, e, _hits in found)} - {None}
+
+    out: dict = {}
+    for k, s, e, hits in found:
+        near = [k, *range(k - 1, max(-1, k - 5), -1), *range(k + 1, min(len(clauses), k + 2))]
+        if next((who for who in map(named, near) if who), None) != {"her"} or p.negated(s):
+            continue
+        for rule, sure in hits:
+            if rule is _rule_wings and not _WINGS_OF.search(p.low, s, e) and _FLIERS.search(p.low, clauses[k][0], s):
+                continue  # "SI-01 beside the jet, folded wings": the jet's, or the eagle's on her badge
+            if out.get(rule) is not True:
+                out[rule] = True if sure else "ask"
+    return out
 
 
 def check(prompt: str, kind: str | None = None) -> list[dict]:
@@ -1945,9 +2090,10 @@ def check(prompt: str, kind: str | None = None) -> list[dict]:
         else:
             kind = "still"
 
-    # What breaks her. An eye rule that cannot tell whose eyes a phrase names asks instead.
+    # What breaks her. A rule that cannot tell whose the thing is asks instead.
+    items = _items(p)
     for rule, words, message in RULES:
-        said = any(w in low for w in words) and rule(p)
+        said = (any(w in low for w in words) and rule(p)) or items.get(rule)
         if said:
             fix(ASK[rule] if said == "ask" else message)
     person = _rule_person(p)
@@ -2262,6 +2408,16 @@ def prompt_text(p: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def _typed_as(text: str) -> str:
+    """What a bare si01.py in a printed text stands for, as a line of its own; "" when the text names no command, or
+    this script runs without the si01kit folder."""
+    try:
+        from si01kit.out import short_form
+    except ImportError:
+        return ""
+    return short_form(text, film=False)
+
+
 def build_text(result: dict) -> str:
     out = [result["prompt"], ""]
     meta = [v for v in (result["model"], result["params"].get("aspect"),
@@ -2269,7 +2425,7 @@ def build_text(result: dict) -> str:
     out.append("-- " + " / ".join(meta))
     if result["attach"]:
         out.append("-- attach: " + "; ".join(f"{a['name']}: {local_sheet(a['url'])}" for a in result["attach"]))
-    for note in result["notes"]:
+    for note in result["settings"] + result["notes"]:
         out.append("-- " + note)
     if result["checks"]:
         out.append("-- check the result:")
@@ -2506,7 +2662,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd in production or media_check:
         import importlib
         try:
-            from si01kit.out import Problem, emit as emit_result
+            from si01kit.out import Problem, emit as emit_result, short_form
         except ImportError:  # si01.py on its own, with no si01kit folder beside it
             sys.stderr.write(f"si01: {args.cmd} needs the rest of the kit, the si01kit folder beside this script. On "
                              "its own, si01.py runs id, character, build, check (a prompt), find, prompt, films, "
@@ -2525,7 +2681,7 @@ def main(argv: list[str] | None = None) -> int:
             if media_check and (result.get("result") or {}).get("fails"):
                 return 1  # like the prompt check: a fail is exit 1
         except Problem as exc:
-            sys.stderr.write(f"si01: {exc}\n")
+            sys.stderr.write(f"si01: {exc}\n" + "".join(x + "\n" for x in [short_form(str(exc))] if x))
             return 2
         except OSError as exc:  # a file that could not be read or written: said plainly, never as a traceback
             import errno
@@ -2589,6 +2745,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             for f in findings:
                 sys.stdout.write(f"[{f['level']}] {f['message']}\n")
+            said = _typed_as(" ".join(f["message"] for f in findings))
+            if said:
+                sys.stdout.write(said + "\n")
         return 1 if any(f["level"] == "fix" for f in findings) else 0
     elif args.cmd == "find":
         films = [f["slug"] for f in load("films")["films"]]

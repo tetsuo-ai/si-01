@@ -82,7 +82,7 @@
         });
       }
       checks.textContent = "";
-      result.notes.concat(result.checks).forEach(function (text) {
+      result.settings.concat(result.notes, result.checks).forEach(function (text) {
         checks.appendChild(el("li", "", text));
       });
       if (window.SI01) window.SI01.markScrollable(out);

@@ -493,6 +493,7 @@ def round5(deliver, Problem) -> None:
         deliver.cmd_deliver(Args(film=str(folder), teaser="1-11", vertical=True))
         res_t = deliver.cmd_deliver(Args(film=str(folder), teaser="1-11"))
         assert "teaser-vertical" not in res_t["line"], res_t["line"]
+        assert not json.loads((out / "deliver.json").read_text()).get("stale")
         # the vertical's own card: given, kept, and dropped when the master's card changes
         own = extra / "tall.png"
         fixtures.ffmpeg("-f", "lavfi", "-i", "color=c=magenta:s=1080x1920:d=1", "-frames:v", "1", own)
@@ -501,6 +502,7 @@ def round5(deliver, Problem) -> None:
         assert "your vertical card" in res3["line"] and colour(out / "master.mp4", film_n + 10, 0.02, 0.02) != "magenta"
         assert "out/teaser-vertical.mp4 is from an earlier vertical" in res3["line"], res3["line"]
         rec = json.loads((out / "deliver.json").read_text())
+        assert rec["stale"] == {"teaser-vertical.mp4": "vertical"}, rec.get("stale")
         assert rec["card_vertical"]["made"] == "yours" and rec["card_vertical"]["for"] == rec["card"]["sha"], rec
         res4 = deliver.cmd_deliver(Args(film=str(folder), vertical=True))
         assert res4["result"]["vertical"]["reused"] and "the one you gave before" in res4["line"], res4["line"]

@@ -53,11 +53,14 @@ shots. Quantities are in the provider's own unit: images, seconds, characters, s
 prompt of hers, and what it flags goes into the order's note.
 
 Other sheets on a still or a sheet: a still attaches the sheets of the other people ("cast") and the place ("place")
-its shot names, and a sheet attaches those its own entry names in the same two fields. Her sheets stay first (Image 1,
-and Image 2 for a second sheet of hers); each other sheet follows as Image N with a line in the prompt that names it.
-A form that reads every attached picture as her (GPT Image, Seedream, Nano Banana) has those sentences rewritten for
-her own pictures alone, so the prompt never contradicts what is attached. A form that names no picture at all leaves
-the other sheets out, and the note says so.
+its shot names, and a sheet attaches those its own entry names in the same two fields. Her pictures stay first, Image 1
+and on, each named in the prompt for what it shows; each other sheet follows as Image N with a line of its own. A form
+that reads every attached picture as her (Seedream, Nano Banana) has those sentences rewritten for her own pictures
+alone, so the prompt never contradicts what is attached. A form that names no picture at all leaves the other sheets
+out, and the note says so.
+
+A shot whose cast does not name her gets the builder's forms without her: nothing about her, and none of her sheets. A
+sung or talking one says "the singer" or "the speaker" for the face that moves.
 
 A take of a shot with a picked still starts on that still: the still is its first frame and nothing goes beside it,
 no sheet of hers either (Seedance 2.5 and MiniMax H3 cannot mix a first frame with reference pictures, and Comfy
@@ -92,13 +95,11 @@ CHECK_KIND = {"still": "still", "take": "shot", "sung": "sung", "talk": "sung"}
 FIXED = ("locked", "sent", "done", "failed")
 PROMPTLESS = ("h3-max-lip-sync",)          # tools.json: one image and the audio, and no prompt
 HER = "si01"
-# The words of a form that read every attached picture as her (GPT Image and Seedream: further images; Seedream: the
-# place from words alone; Nano Banana: the same woman in every picture). With other sheets attached, _scope rewrites
-# each sentence that holds one of them for her own pictures alone.
-FURTHER, ONLY_WORDS, SAME_WOMAN = ("any further image is another view of her",
-                                   "take nothing from the attached pictures but her",
-                                   "the same woman in every one of them")
-ONLY_HER = (FURTHER, ONLY_WORDS, SAME_WOMAN)
+# The words of a form that read every attached picture as her (Seedream: the place from words alone; Nano Banana: the
+# same woman in every picture). With other sheets attached, _scope rewrites each sentence that holds one of them for
+# her own pictures alone.
+ONLY_WORDS, SAME_WOMAN = ("take nothing from the attached pictures but her", "the same woman in every one of them")
+ONLY_HER = (ONLY_WORDS, SAME_WOMAN)
 QUALITY = ("draft", "final")               # --quality: a take's fields.quality; final when it is not given
 VIDEO_STAGES = ("take", "sung", "talk")    # the stages that make takes (and edit, when it repairs a take)
 DESIGN = "design"                          # the target of a voice design order: vo-design-01
@@ -453,6 +454,18 @@ def _her_sheets(folder: Path, data: dict, wanted: list, notes: list, fallback: b
     return out
 
 
+def _name_hers(prompt: str, wanted: list, hers: list) -> str:
+    """The prompt's lines on her pictures (Image 1: ...), for the pictures that really go with it. The builder names
+    the ones it asks for; a film whose sheets/ folder and kit lack one of them sends fewer, or its own sheet."""
+    said = _si01().pictures(wanted) if wanted else ""
+    if not said or said not in prompt or [w.get("name") for w in wanted] == [name for name, _ in hers]:
+        return prompt
+    uses = {w.get("name"): w["use"] for w in wanted}
+    now_ = _si01().pictures([{"use": uses.get(name, "SI-01: draw her face, hair, cap and clothes exactly as in it.")}
+                             for name, _ in hers])
+    return prompt.replace(said, now_)
+
+
 def _same_file(folder: Path, a, b) -> bool:
     """True when two paths (relative to the film, or absolute) name the same file."""
     if not a or not b:
@@ -560,7 +573,8 @@ OUT_OF_UNIFORM = (
      "here)"),
     (", cap, uniform and chrome body", ", cap and chrome body"),
     # the take locks (her file's lock and lock_sheet lines): the outfit the shot names, and the chrome still shows
-    ("her navy double-breasted uniform keeps its long sleeves", "her outfit stays as described"),
+    ("her navy double-breasted uniform keeps its cut, its sleeves ending above the elbow",
+     "her outfit stays as described"),
 )
 
 
@@ -593,12 +607,7 @@ def _scope(prompt: str, k: int, people: list, place_n: int):
         kept, changed = [], False
         for s in sentences:
             low = s.lower()
-            if FURTHER in low:  # "Any further image is another view of her, for her design only."
-                changed = True
-                if k >= 2:
-                    kept.append(f"{_images(2, k)} {'is another view' if k == 2 else 'are other views'} of her, for her "
-                                "design only.")
-            elif ONLY_WORDS in low:  # "Draw the place from these words and take nothing ... but her."
+            if ONLY_WORDS in low:  # "Draw the place from these words and take nothing ... but her."
                 changed = True
                 sheet = f" and from its sheet, {_images(place_n, place_n)}," if place_n else ""
                 kept.append(f"Draw the place from these words{sheet} and take nothing {'else ' if place_n else ''}from "
@@ -663,6 +672,7 @@ def _other_sheets(stage: str, t: dict, data: dict, folder: Path, tool: dict, mod
     own = str(entry.get("id") or "")
     who = t["shot"] if stage == "still" else f"{_clean(entry.get('name')) or own}'s entry"
     extra, lacking = [], []  # extra: (attachment, the line that names it, a person's or object's name; None: the place)
+    others = HER in _names(entry.get("cast"))  # somebody is named in the prompt before this one: "also in this shot"
     for cid in _names(entry.get("cast")):
         if cid == HER:
             if stage == "sheet":
@@ -682,7 +692,9 @@ def _other_sheets(stage: str, t: dict, data: dict, folder: Path, tool: dict, mod
             continue
         thing = _clean(person.get("subject")).lower() == "object"
         design = "its design" if thing else f"{pname}'s design"
-        also = (", which is also in this shot" if thing else ", who is also in this shot") if stage == "still" else ""
+        also = (f", {'which' if thing else 'who'} is {'also ' if others else ''}in this shot"
+                if stage == "still" else "")
+        others = True
         extra.append(({"name": f"the sheet of {pname}", "file": sheet, "role": "reference"},
                       f"the sheet of {pname}{also}: take only {design} from it.", pname))
     pid = _clean(entry.get("place"))
@@ -737,8 +749,6 @@ def _other_sheets(stage: str, t: dict, data: dict, folder: Path, tool: dict, mod
                          "each one in the prompt if the shot needs them.")
             return prompt
         prompt = scoped
-    elif stage == "still" and k >= 2:  # a form that names only her Image 1: her other sheets are named before the rest
-        lines.append(f"{_images(2, k)}: {'another view' if k == 2 else 'other views'} of her, for her design only.")
     for n, (a, sentence, _) in enumerate(kept, start):
         attach.append(dict(a, name=f"Image {n}: {a['name']}"))
         lines.append(f"Image {n}: {sentence}")
@@ -901,6 +911,21 @@ def _size_fields(tool: dict, route: str, aspect: str, asked) -> tuple:
 HER_WORDS = re.compile(r"\b(her|she|herself)\b|SI-01")
 
 
+def _left_out(stage: str, sid: str, entry: dict, folder: Path) -> list:
+    """What the note says of a shot whose cast leaves her out: that its scene names her all the same, and how a sung or
+    talking prompt names the one whose mouth moves."""
+    out = []
+    if re.search(r"\bsi-?01\b", f"{_clean(entry.get('scene'))} {_clean(entry.get('action'))}", re.I):
+        out.append(f"{sid}'s words name SI-01 and its cast does not, so the prompt leaves out her description and her "
+                   f"sheets. If she is in it: si01.py shot {sid} cast={','.join([HER] + _names(entry.get('cast')))} "
+                   f"--film {arg(folder)}, then order it again.")
+    elif stage in ("sung", "talk"):
+        who = "singer" if stage == "sung" else "speaker"
+        out.append(f"{sid}'s cast does not name SI-01, so the prompt says \"the {who}\" for the face that moves. With "
+                   "more than one face in the still, say in the shot's action which one it is.")
+    return out
+
+
 def _form_notes(notes: list, her: bool, route: str) -> list:
     """The builder form's notes that hold for this order: none about her sheet or her face on a shot she is not in,
     and no ComfyUI node setting on a route that is not the person's own ComfyUI."""
@@ -968,6 +993,8 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
         her = HER in (shot.get("cast") or [])
         info["her"] = her
         if stage in ("still", "take", "sung", "talk"):
+            if not her:  # a shot she is not in: the prompt leaves her out, and none of her sheets go with it
+                spec["her"] = "no"
             spec["scene"] = _clean(shot.get("scene"))
             if _clean(shot.get("wardrobe")):  # her outfit in this shot, in place of the film's
                 spec["wardrobe"] = _clean(shot["wardrobe"])
@@ -978,8 +1005,6 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
                 if _option(kind, name, shot.get(name)):
                     spec[name] = _option(kind, name, shot.get(name))
             spec["acting"] = "singing" if shot.get("kind") == "sung" else "story"
-            if not her:  # a still she is not in: the prompt leaves her out, and none of her sheets go with it
-                spec["her"] = "no"
             if aspect in (kind.get("aspects") or []):
                 spec["aspect"] = aspect
             else:
@@ -1146,6 +1171,7 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
         more_fields, more_info, said = _size_fields(tool, choice["route"], str(fields.get("aspect") or aspect), size)
         fields.update(more_fields)
         info.update(more_info)
+        info["asked_size"] = "large" if size == "large" else f"{size[0]}x{size[1]}"  # for a new attempt (cards.again)
         notes.append(said)
 
     # a take's quality, draft or final: each connector reads it in its tool's own terms
@@ -1188,12 +1214,13 @@ def _make(stage: str, t: dict, data: dict, folder: Path, choice: dict, count: in
     if stage in ("still", "take", "sung", "talk") and not promptless:
         first_frame = any(a["role"] == "first_frame" for a in attach)
         if her and not first_frame:
-            for n, (name, rel) in enumerate(_her_sheets(folder, data, built_attach, notes, sheets_take), 1):
-                label = f"Image {n}: her sheet, {name}" if stage == "still" or sheets_take else f"her sheet, {name}"
+            hers = _her_sheets(folder, data, built_attach, notes, sheets_take)
+            prompt = _name_hers(prompt, built_attach, hers)
+            for n, (name, rel) in enumerate(hers, 1):
+                label = f"Image {n}: {name}" if stage == "still" or sheets_take else name
                 attach.append({"name": label, "file": rel, "role": "reference"})
-        elif not her and stage != "still":
-            notes.append(f"The {kind_id} forms describe SI-01, and {t['shot']}'s cast does not name her: add her to its "
-                         "cast, or change the prompt before the lock.")
+        elif not her:
+            notes += _left_out(stage, t["shot"], entry, folder)
     if sheets_take and not any(a["role"] == "reference" for a in attach):
         raise Problem("it has no still picked, and no sheet of hers is in the film or the kit to make it from: "
                       f"order a still (si01.py order still --shots {t['shot']}) and pick it")

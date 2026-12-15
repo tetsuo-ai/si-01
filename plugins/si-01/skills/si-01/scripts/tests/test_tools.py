@@ -241,7 +241,12 @@ def run():
         watch = [x for x in lines if x.startswith("Watching takes:")]
         assert len(watch) == 1 and "contact sheet" not in watch[0].lower(), watch
     bare = next(x for x in tools.unlocks(dict(NOTHING, ffmpeg={"path": "ffmpeg"})) if x.startswith("Watching takes:"))
-    assert "on the mouth strips si01.py check makes for sung and talking takes" in bare, bare
+    assert "on the mouth strips the kit's check makes for sung and talking takes" in bare, bare
+    # sheets and stills share a line only while the same tools make both: with a Comfy key their first choices differ
+    said = {x.split(":")[0]: x for x in tools.unlocks(dict(COMFY))}
+    for stage, label in (("sheet", "Sheets"), ("still", "Stills")):
+        assert said[label].startswith(f"{label}: {tools.choices(stage, dict(COMFY))[0]['name']} "), said
+    assert "Sheets and stills" not in said and any(x.startswith("Sheets and stills: ") for x in tools.unlocks(NOTHING))
     assert any("ffmpeg" in x for x in tools.unlocks(NOTHING)), "no ffmpeg in the profile: the lines must say so"
     assert profile._unlocks(dict(COMFY)) == tools.unlocks(dict(COMFY)), "profile.py does not use tools.unlocks"
 

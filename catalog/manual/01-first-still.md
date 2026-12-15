@@ -18,7 +18,7 @@ slug: first-still
 
 ## What to attach
 
-Her [reference sheet](/character/#sheets) goes in as Image 1. Use the sheet drawn in the look of your film. In [CAN MACHINES THINK](/films/can-machines-think/) every still with her in it took that one image.
+Her [reference sheet](/character/#sheets) goes in as Image 1. Use the sheet drawn in the look of your film. The [builder](/make/) attaches three pictures of her for the hello, world look (the look, her face and her sheet) and one for the clean cel look, and opens the prompt with a line for each that says what to take from it. In [CAN MACHINES THINK](/films/can-machines-think/) every still with her in it took that one image.
 
 The model follows the picture over the words. On [hello, world](/films/hello-world/) the first sheet showed her sword and drew the chest patches with a diagonal cross. The sword came back in shots written without it, and the patch came out as a different flag. We replaced the sheet with one that has no sword and upright patches. The sword stopped coming back. The patch still came out wrong in one later still, which is why the chest flag is in the check table below.
 

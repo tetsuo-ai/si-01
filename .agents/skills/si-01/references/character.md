@@ -84,13 +84,13 @@ SI-01 is singing: her lips just parted, a breath before the word, her face calm 
 **Moving shots.** At the end of every prompt for a moving shot.
 
 ```prompt
-SI-01 keeps her look from the first frame: her navy officer's peaked cap stays on her head the whole time; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its long sleeves; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01.
+SI-01 keeps her look from the first frame: her navy officer's peaked cap stays on her head the whole time; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its cut, its sleeves ending above the elbow; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01.
 ```
 
 **Moving shots from her sheet.** At the end of a moving shot made from her sheets, with no first frame.
 
 ```prompt
-SI-01 keeps the look of her character sheet the whole time: her navy officer's peaked cap stays on her head; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its long sleeves; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01.
+SI-01 keeps the look of her character sheet the whole time: her navy officer's peaked cap stays on her head; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its cut, its sleeves ending above the elbow; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01.
 ```
 
 **As a projection.** When she appears as light and not in person.
@@ -136,7 +136,7 @@ Sheet: https://si01.agenc.ag/media/refs/si01-turnaround.png
 
 ### Promo styling
 
-The same uniform cut closer and belted, with glamour make-up. It was made for studio announcements and is kept for them.
+The same uniform cut closer and belted, with glamour make-up. It was made for studio announcements.
 
 ```prompt
 Her navy double-breasted officer's jacket keeps its two rows of gold buttons, its high collar with gold insignia, its stars-and-stripes patches on both shoulders and one small flag patch on the chest, and its long navy coat-tail lined in crimson; her forearms and hands are polished chrome. She is styled like the star of a blockbuster film poster: striking and alluring, magnetic and confident. Flawless glamour make-up: smoky dark eyeshadow and a sharp winged liner that frame the crimson irises, long lashes, defined brows, softly sculpted cheekbones and glossy deep-crimson lips. Her hair is mirror-glossy with a razor-sharp line. Her uniform is tailored close to an hourglass figure: the jacket is fitted and cinched at a narrow waist with a black leather belt and has sharp shoulders, and her skirt is a short, opaque navy pencil skirt. Dark sheer stockings cover her upper thighs, her legs are polished chrome from mid-thigh down, and she wears black patent high heels. Tasteful and elegant: fully dressed, never revealing.
@@ -233,7 +233,7 @@ Attach one or two of these to a prompt. A model copies what it sees more faithfu
 
 - The hello, world look: https://si01.agenc.ag/media/refs/si01-hw-look.png (A frame of her from hello, world, cropped to her alone: the look every 2.5D still of her copies, her face, cap, uniform and light. Attach it first.)
 - Her face, hello, world: https://si01.agenc.ag/media/refs/si01-hw-face.png (Her face close, from hello, world. Take only her face from it: she has tears in this frame, and in new work she does not cry.)
-- Her sheet, hello, world: https://si01.agenc.ag/media/refs/si01-hw-sheet.png (The sheet hello, world was made from: front, three-quarter and back views and her face, in the 2.5D look. Its front view draws two chest flags; she wears one.)
+- Her sheet, hello, world: https://si01.agenc.ag/media/refs/si01-hw-sheet.png (The sheet hello, world was made from: front, three-quarter and back views and her face, in the 2.5D look. Its front view draws two chest flags; she wears one. Its back view draws the coat open; hers is closed at the back, as the clean cel turnaround draws it.)
 - Model sheet, 2.5D: https://si01.agenc.ag/media/refs/si01-sheet.png (Front and three-quarter views in the hello, world look. No sword, no freckles, and the fringe is swept aside: the ID block carries those. Its front view draws two small chest flags; she wears one, as her ID block says.)
 - Face, 2.5D: https://si01.agenc.ag/media/refs/si01-face.png (The close view from the same sheet. For her face, use the portrait.)
 - Portrait, 2.5D: https://si01.agenc.ag/media/refs/si01-portrait.png (Head and shoulders on black.)

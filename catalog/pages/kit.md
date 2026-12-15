@@ -56,12 +56,14 @@ The script takes a song to a finished film in one folder, stage by stage. Each c
 
 None of them needs a GPU. Each needs Python 3.10 or newer and ffmpeg on your computer, where the cut, the words and the delivery run: on a Mac, Homebrew's `ffmpeg-full`, since its plain `ffmpeg` cannot draw the words. The Claude apps can hold the skill, but a film is made on your own computer. [The tools](/tools/) ranks the tools for each stage on each way, says how to connect each one and marks the routes we have not run.
 
+The commands here carry the script's path after the zip. After a plugin install or in a clone, put [your own path](#from-a-terminal) in its place, or ask your agent to run them.
+
 ### Only free apps
 
 You need an account in each app you use, and no key.
 
 ```
-si01.py have --apps chatgpt,dreamina,suno
+python3 ~/.claude/skills/si-01/scripts/si01.py have --apps chatgpt,dreamina,suno
 ```
 
 Every order becomes a paste card: the app, each field to paste, the files to attach, the settings to choose and the name to save the result under. Each still's prompt also says the picture's shape, since an app reads the prompt. One page, orders/cards.html, holds every open card with a copy button for each field. Save what the app gives you in the film's drop/ folder under that name, or drop it on the card's upload box in the studio, and `si01.py make` files it with the film's other stills and takes. Suno makes the song, and its free-plan songs are personal and non-commercial. Most apps do not publish how far a free tier goes, and some free plans make every picture public, Ideogram's and Recraft's among them. A film is many cards: a 3-minute song at about 3 seconds a shot is about 60 shots, so about 60 stills and 60 takes, and `si01.py plan` says the count for your board before you begin. `si01.py plan --length 6` makes about half as many shots, and `--kind still` makes a film of held pictures with no takes.
@@ -71,8 +73,8 @@ Every order becomes a paste card: the app, each field to paste, the files to att
 You need one key: a Comfy key reaches the most.
 
 ```
-si01.py key set COMFY_API_KEY
-si01.py have
+python3 ~/.claude/skills/si-01/scripts/si01.py key set COMFY_API_KEY
+python3 ~/.claude/skills/si-01/scripts/si01.py have
 ```
 
 A Comfy key reaches Seedream 5.0 Pro, GPT Image, Seedance 2.5, Gemini Omni Flash, MiniMax H3 and ElevenLabs through Comfy Router, with no ComfyUI to install. A fal key, `FAL_KEY`, reaches H3 Max Lip Sync, which moves one picture to a whole vocal. The kit sends each locked order, writes the request down before it waits, and saves the results at once, since hosted results expire.
@@ -82,8 +84,8 @@ A Comfy key reaches Seedream 5.0 Pro, GPT Image, Seedance 2.5, Gemini Omni Flash
 You need ComfyUI, on a computer with no GPU if you like, and a Comfy key.
 
 ```
-si01.py key set COMFY_API_KEY
-si01.py have --comfyui ADDRESS
+python3 ~/.claude/skills/si-01/scripts/si01.py key set COMFY_API_KEY
+python3 ~/.claude/skills/si-01/scripts/si01.py have --comfyui ADDRESS
 ```
 
 The kit sends graphs of Comfy's partner nodes to your ComfyUI with your key. Partner nodes run on Comfy's servers, so a ComfyUI with no GPU works. Unlike Comfy Router, it reaches H3 Max Lip Sync.

@@ -19,7 +19,7 @@ slug: vertical
 
 The teaser of [ATTENTION IS ALL YOU NEED](/films/attention-is-all-you-need/) was 23 seconds of its first five shots. It was built from the film's own picture for those frames, with three takes finished at 1080p for it, and the graphics were drawn over that range only. The first plan was to rebuild the whole film for it, about 25 minutes of work. The short way took about 5.
 
-The commands on this page are [the kit's](/kit/) script, run from inside your film folder. The shorts are made by `si01.py deliver` from the delivered film, and a deliver with nothing changed reuses the master, fixes included.
+The commands on this page are [the kit's](/kit/) script, run from inside your film folder: `si01.py` stands for `python3` and [the script's full path](/kit/#from-a-terminal). The shorts are made by `si01.py deliver` from the delivered film, and a deliver with nothing changed reuses the master, fixes included.
 
 ```
 si01.py deliver --vertical

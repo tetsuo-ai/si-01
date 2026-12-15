@@ -26,7 +26,7 @@ The voice decides whose face. Every voice on that recording is the same female v
 
 [WHAT YOU BRING](/films/what-you-bring/) is one speaker answering the viewer for 103.5 seconds, and she is on screen for 74.8 of them. Its 19 takes are MiniMax H3 at 2K. In six of them she does not speak: those takes were given the whole recording, voice and music, and their prompts say nobody speaks on camera.
 
-Her file says her voice is a soft, warm, unhurried alto, American, and that she never raises it ([how she behaves](/character/#behaves)). The kit ships no voice of hers. When your film needs her to speak and nothing you have carries her voice, design one. The commands on this page are [the kit's](/kit/) script, run from inside your film folder. This one writes the request for ElevenLabs voice design:
+Her file says her voice is a soft, warm, unhurried alto, American, and that she never raises it ([how she behaves](/character/#behaves)). The kit ships no voice of hers. When your film needs her to speak and nothing you have carries her voice, design one. The commands on this page are [the kit's](/kit/) script, run from inside your film folder: `si01.py` stands for `python3` and [the script's full path](/kit/#from-a-terminal). This one writes the request for ElevenLabs voice design:
 
 ```
 si01.py build voice --model voice-design --line "We don't." --set describe="A soft, warm, unhurried alto, an American woman in her late twenties who never raises her voice."

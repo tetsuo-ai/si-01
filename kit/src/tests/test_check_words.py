@@ -229,6 +229,36 @@ EYES_NOT_HERS = [
 # When another being could have them, the eye rules ask, the way the real-person check does; saying whose clears it.
 EYES_ASK = ["SI-01 faces a drone, eyes glowing.", "The drone circles SI-01, with glowing eyes."]
 EYES_SAID = ["SI-01 faces a drone, its eyes glowing.", "SI-01 faces a drone, the drone's eyes glowing."]
+# The bare items of a list (the 1.0.1 visitor's finding): no verb and no owner, so most are asked about.
+ITEMS = [
+    ("SI-01 on a rooftop at night, angel wings, tears, golden crown.", ("Wings?", "Tears?", "A crown?")),
+    ("SI-01 on a rooftop. Angel wings. Tears. A golden crown.", ("Wings?", "Tears?", "A crown?")),
+    ("Golden crown, black feathered wings: SI-01 on a rooftop.", ("Wings?", "A crown?")),
+    ("SI-01 in her cap with the gold eagle, on a pier, angel wings and a golden crown.", ("Wings?", "A crown?")),
+    ("SI-01 on a rooftop, cap off.", ("The cap is off",)),
+    ("SI-01 on a rooftop, cap removed, hair loose.", ("The cap is off",)),
+    ("SI-01 on a rooftop, red beanie.", ("Something else on her head?",)),
+    ("SI-01 on a rooftop, golden halo.", ("Worship?",)),
+    ("SI-01 on a rooftop, sunglasses, long ponytail.", ("Her eyes are hidden", "Her hair")),
+    ("SI-01 on a rooftop, katana on back.", ("The katana is at her LEFT hip",)),
+    ("SI-01 on a stage, microphone, spotlight.", ("A microphone?",)),
+    ("SI-01 on a rooftop, white gloves.", ("Gloves?",)),
+    ("SI-01 on a rooftop, teen girl, muscular.", ("Her age?", "Her build")),
+]
+ITEMS_QUIET = [
+    "SI-01 on a rooftop, no wings, no tears, no crown.",
+    "SI-01 on a rooftop without wings, tears or a crown.",
+    "SI-01 beside a jet on the deck, folded wings.",
+    "Close on the gold eagle badge of SI-01's cap, wings spread.",
+    "SI-01 faces an angel, spread wings.",
+    "SI-01 comforts a child, tears.",
+    "SI-01 beside the pilot, white gloves, helmet.",
+    "SI-01 in the museum, the east wing, night.",
+    "SI-01 in the hall. Background: white columns, the throne, the low sun.",
+    "SI-01 in the council room, a crown on its cushion, tall windows.",
+    "SI-01 laughs through wind, rain and tears of the crowd.",
+    "SI-01 on a pier, the pilot's helmet, the driver's gloves.",
+]
 # The same "with" before her other features: a garment or a place does not take them from her, a person does.
 WITH_MORE = [
     ("SI-01 in her uniform, with blue eyes.", "Her eye colour"),
@@ -451,6 +481,24 @@ def odd_input(si01, kit: Path, builder: dict) -> None:
     got = _cli(kit, "check", str(kit / "still.png"))
     assert got.returncode == 2 and "si01kit" in got.stderr and "Traceback" not in got.stderr, got.stderr
 
+    # a finding that names a command says how to type it, once the rest of the kit is beside the script; --json and a
+    # script on its own say nothing more than the findings
+    asked = "SI-01 on a rooftop, cap off."
+    alone = _cli(kit, "check", "-", stdin=asked).stdout
+    assert "`si01.py character id`" in alone and "Type si01.py" not in alone, alone
+    beside = kit / "scripts" / "si01kit"
+    beside.mkdir()
+    for name in ("__init__.py", "out.py"):
+        (beside / name).write_bytes((Path(si01.__file__).resolve().parent / "si01kit" / name).read_bytes())
+    try:
+        got = _cli(kit, "check", "-", stdin=asked)
+        last = got.stdout.rstrip().splitlines()[-1]
+        assert got.returncode == 1 and got.stdout.startswith(alone.rstrip()), got.stdout
+        assert last.startswith("(Type si01.py here as ") and last.endswith("si01.py.)") and "--film" not in last, last
+        assert "Type si01.py" not in _cli(kit, "--json", "check", "-", stdin=asked).stdout
+    finally:
+        shutil.rmtree(beside)
+
     # find --her is a filter: no prompt without her comes in through the any-word fallback
     saved = {n: si01._cache.get(n) for n in ("prompts", "own")}
     si01._cache["prompts"] = {"prompts": [
@@ -511,6 +559,12 @@ def run():
     for text, want in WITH_MORE:
         found = _fixes(si01, text)
         assert any(m.startswith(want) for m in found), f"missed ({want}): {text!r} gave {found}"
+    for text, wants in ITEMS:
+        found = _fixes(si01, text)
+        assert all(any(m.startswith(want) for m in found) for want in wants), f"missed {wants}: {text!r} gave {found}"
+    for text in ITEMS_QUIET:
+        found = _fixes(si01, text)
+        assert not found, f"false alarm: {text!r} gave {found}"
 
     character, builder, site = _kit_data(si01)
     saved = {n: si01._cache.get(n) for n in ("character", "builder", "site")}

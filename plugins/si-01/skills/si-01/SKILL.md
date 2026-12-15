@@ -74,7 +74,7 @@ She has no katana in this shot: no sword, no scabbard and no sword belt anywhere
 At the end of every prompt for a moving shot:
 
 ```
-SI-01 keeps her look from the first frame: her navy officer's peaked cap stays on her head the whole time; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its long sleeves; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01.
+SI-01 keeps her look from the first frame: her navy officer's peaked cap stays on her head the whole time; her crimson eyes are normal human eyes, never glowing and never lit red by any light; her jet-black bob stays black and her navy double-breasted uniform keeps its cut, its sleeves ending above the elbow; her forearms and hands stay polished chrome; exactly two arms and two hands. There is only ONE SI-01.
 ```
 
 The other lines (from behind, acting, singing, as a projection): `python3 scripts/si01.py character id`.
@@ -123,7 +123,7 @@ A story with her in it keeps these.
 
 - `sheets/si01-hw-look.jpg`: The hello, world look. A frame of her from hello, world, cropped to her alone: the look every 2.5D still of her copies, her face, cap, uniform and light. Attach it first.
 - `sheets/si01-hw-face.jpg`: Her face, hello, world. Her face close, from hello, world. Take only her face from it: she has tears in this frame, and in new work she does not cry.
-- `sheets/si01-hw-sheet.jpg`: Her sheet, hello, world. The sheet hello, world was made from: front, three-quarter and back views and her face, in the 2.5D look. Its front view draws two chest flags; she wears one.
+- `sheets/si01-hw-sheet.jpg`: Her sheet, hello, world. The sheet hello, world was made from: front, three-quarter and back views and her face, in the 2.5D look. Its front view draws two chest flags; she wears one. Its back view draws the coat open; hers is closed at the back, as the clean cel turnaround draws it.
 - `sheets/si01-sheet.jpg`: Model sheet, 2.5D. Front and three-quarter views in the hello, world look. No sword, no freckles, and the fringe is swept aside: the ID block carries those. Its front view draws two small chest flags; she wears one, as her ID block says.
 - `sheets/si01-face.jpg`: Face, 2.5D. The close view from the same sheet. For her face, use the portrait.
 - `sheets/si01-portrait.jpg`: Portrait, 2.5D. Head and shoulders on black.

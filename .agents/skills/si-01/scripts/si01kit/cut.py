@@ -334,6 +334,12 @@ def _colour(facts: dict) -> str:
     return f":in_color_matrix={matrix}:in_range={'pc' if full else 'tv'}" + out
 
 
+def clear_black(facts: dict) -> list:
+    """The filter that turns a picture's see-through parts black, as the cut shows them; [] for a picture that cannot
+    be see-through. The board and the studio draw their small pictures with it too, so a still looks the same there."""
+    return ["premultiply=inplace=1"] if str((facts or {}).get("pix_fmt") or "").startswith(ALPHA) else []
+
+
 def _vf(facts: dict, width: int, height: int, rate: str | None = None, enter: int = 0) -> str:
     """The filters for one picture: the film's frame rate first (a take), then the frames to skip, then the scale that
     fills the frame and the crop at its centre. A picture that can be see-through is premultiplied first, so its clear
@@ -346,8 +352,7 @@ def _vf(facts: dict, width: int, height: int, rate: str | None = None, enter: in
         # Start the shot at time 0. A trimmed take otherwise keeps its later timestamps, and ffmpeg's constant-rate
         # output repeats the first frame to fill the gap (measured on a take that carries sound): a doubled frame.
         chain.append("setpts=PTS-STARTPTS")
-    if facts.get("pix_fmt", "").startswith(ALPHA):
-        chain.append("premultiply=inplace=1")
+    chain += clear_black(facts)
     chain += ["scale=iw*sar:ih", "setsar=1",
               f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos{_colour(facts)}",
               f"crop={width}:{height}", "setsar=1", "format=yuv420p"]

@@ -433,9 +433,9 @@ def _first_need(stage: str, want: str, have: dict) -> str:
 
 # ------------------------------------------------------------------ what the person can make now
 
-GROUPS = (("still", "Sheets and stills"), ("edit", "Repairs"), ("take", "Moving shots"), ("sung", "Sung shots"),
-          ("talk", "Talking shots"), ("voice", "Voice lines"), ("sfx", "Sound effects"), ("song", "The song"),
-          ("map", "The song map"), ("watch", "Watching takes"))
+GROUPS = (("sheet", "Sheets"), ("still", "Stills"), ("edit", "Repairs"), ("take", "Moving shots"),
+          ("sung", "Sung shots"), ("talk", "Talking shots"), ("voice", "Voice lines"), ("sfx", "Sound effects"),
+          ("song", "The song"), ("map", "The song map"), ("watch", "Watching takes"))
 
 
 def _how(c: dict) -> str:
@@ -454,7 +454,7 @@ def _how(c: dict) -> str:
         if conn.get("always"):
             who = c["name"][0].lower() + c["name"][1:]
             if c["stage"] == "watch":  # what the kit draws for it to look at, and nothing more
-                return who + " on the mouth strips si01.py check makes for sung and talking takes"
+                return who + " on the mouth strips the kit's check makes for sung and talking takes"
             return who
         return f"{c['name']} through {conn.get('name') or c['model']}"
     return f"{c['name']} on this computer"
@@ -488,9 +488,14 @@ def unlocks(profile: dict | None = None) -> list:
     listed = ", ".join(pasted[:-1]) + " and " + pasted[-1] if len(pasted) > 1 else "".join(pasted)
     lines = [f"Where no key covers a stage, the kit writes a paste card for {listed}: you run it in the app and save the "
              "file in the film's drop/ folder."] if pasted else []
+    found = {stage: choices(stage, prof, gives="words" if stage == "map" else "") for stage, _label in GROUPS}
+    both = bool(found["sheet"] and found["still"]) and _say(found["sheet"]) == _say(found["still"])
     for stage, label in GROUPS:
-        cs = choices(stage, prof, gives="words" if stage == "map" else "")
-        if cs:
+        cs = found[stage]
+        if both and stage in ("sheet", "still"):  # the same tools make both: one line
+            if stage == "sheet":
+                lines.append("Sheets and stills: " + _say(cs))
+        elif cs:
             lines.append(f"{label}: " + _say(cs))
         elif stage == "map":
             lines.append(f"{label}: no word times yet. Map a Suno song through Suno's MCP (connect it in your agent, then "

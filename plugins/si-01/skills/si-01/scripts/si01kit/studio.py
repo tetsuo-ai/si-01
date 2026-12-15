@@ -70,7 +70,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import cards, film, media
+from . import cards, cut, deliver, film, media
 from . import out as _out
 from .out import Problem, done, now, read_json
 
@@ -435,8 +435,9 @@ _ON_PAGE = [(re.compile(p), w) for p, w in (
     (r"(\S+)\. Show it to the person\.", r"\1. Watch it here."),
     (r"Nothing becomes a pick by itself: look at each file, and pick one per shot with the person's yes\.",
      "Nothing becomes a pick by itself: look at each file and choose one for each shot."),
-    (r"A sheet is used once it is picked: si01\.py pick ID FILE, with the person's or place's id\.",
+    (r"A sheet is used once it is picked: si01\.py pick .*$",
      "A sheet is used once it is picked: choose it on the Look page."),
+    (r"the check names the frame: si01\.py check .*$", "the take's check names the frame."),
     (r"Still being made: (.+?)\. Run make again to collect (them|it)\.",
      r"Still being made: \1. Collect asks for \2 again."),
     (r"Not locked yet: (.+?)\. Show them to the person before they run the cards; on their yes: .*$",
@@ -487,6 +488,13 @@ def _for_page(text) -> str:
             line = rx.sub(words, line)
         out.append(line)
     return "\n".join(out)
+
+
+def _told(text) -> str:
+    """_for_page, with what a bare si01.py in it stands for: a command the person types in a terminal."""
+    page = _for_page(text)
+    more = _out.short_form(page)
+    return f"{page.rstrip()}\n{more}" if more else page
 
 
 def _replace(src: Path, dst: Path) -> None:
@@ -1261,13 +1269,33 @@ class Studio:
             stale["board"] = "A still was picked after this board cut was made."
         if "words" in times and "cut" in times and times["words"] < times["cut"]:
             stale["words"] = "The cut was made again after these words were drawn."
+        elif "words" in times and "cut" in stale:
+            stale["words"] = "The cut these words are drawn on is older than a pick."
         if "master" in times:
             base = max(times.get("words", 0), times.get("cut", 0))
             if base > times["master"]:
                 stale["master"] = "The cut or the words changed after this master was made."
+        try:
+            rec = read_json(folder / "out" / "deliver.json", default={})
+        except Problem:
+            rec = {}
+        rec = rec if isinstance(rec, dict) else {}
+
+        def older(name: str, rel: str, made: float) -> str:
+            """Why a file cut from the master no longer shows the film, or "". deliver and fix write it down
+            (deliver.older); a file they have no record of goes by its age."""
+            why = deliver.stale_files(rec).get(Path(rel).name)
+            if why:
+                return ("It shows a shot as it was before its fix." if why == "fix" else
+                        f"The {why} was made again after this one.")
+            if "master" in times and made < times["master"] and not ("stale" in rec and rec.get(name)):
+                return "The master was made again after this one."
+            return ""
+
         for name in ("vertical", "teaser", "teaser_vertical"):
-            if name in times and "master" in times and times[name] < times["master"]:
-                stale[name] = "The master was made again after this one."
+            why = older(name, out[name]["file"], times[name]) if name in times else ""
+            if why:
+                stale[name] = why
         for name, why in stale.items():
             out[name]["stale"] = why
         poster = folder / "out" / "poster.jpg"
@@ -1278,16 +1306,13 @@ class Studio:
             inf = self._info(poster)
             out["poster"].update(bytes=st.st_size, made=time.strftime("%Y-%m-%d %H:%M", time.localtime(st.st_mtime)),
                                  width=inf.get("width") or 0, height=inf.get("height") or 0)
-            if "master" in times and st.st_mtime < times["master"]:
-                out["poster"]["stale"] = "The master was made again after this poster."
+            why = older("poster", "out/poster.jpg", st.st_mtime)
+            if why:
+                out["poster"]["stale"] = why
             kept = self.poster_others if isinstance(self.poster_others, dict) else {}
             if kept.get("mtime") == st.st_mtime_ns:  # the runners-up the deliver that made this poster named
                 out["poster"]["others"] = kept.get("others") or []
-        try:
-            rec = read_json(folder / "out" / "deliver.json", default={})
-        except Problem:
-            rec = {}
-        poster_rec = rec.get("poster") if isinstance(rec, dict) and isinstance(rec.get("poster"), dict) else {}
+        poster_rec = rec.get("poster") if isinstance(rec.get("poster"), dict) else {}
         if poster.is_file() and poster_rec:
             out["poster"].update(second=poster_rec.get("second"), shot=poster_rec.get("shot") or "",
                                  asked=poster_rec.get("asked"))
@@ -1506,7 +1531,7 @@ class Studio:
         try:
             digest, files = film._lock_subject(folder, data, name)  # noqa: SLF001 - what the lock will cover
         except Problem as exc:
-            raise _Answer(409, _for_page(str(exc)))
+            raise _Answer(409, _told(str(exc)))
         out = {"name": name, "hash": digest, "files": files, "state": film.lock_state(folder, data, name),
                "command": _typed(f"si01.py lock {name} --film {_shown(str(folder))}")}
         shots = film._entries(data, "shots")  # noqa: SLF001
@@ -1885,7 +1910,7 @@ class Studio:
             job.say(f"{job.title}.", "start")
             res = func(args)
             job.result = dict(res) if isinstance(res, dict) else {}
-            line = _for_page(job.result.get("line") or "")
+            line = _told(job.result.get("line") or "")
             if job.stop_event.is_set():  # the person's Stop, which make took as a hold
                 line = line.replace("Hold went on during this make, so it stopped at once. Nothing more was sent.",
                                     "You stopped the wait, so make stopped at once and sent nothing more. What is "
@@ -1898,7 +1923,7 @@ class Studio:
             self._after_success(job)
             job.status = "done"
         except Problem as exc:
-            msg = _for_page(str(exc))
+            msg = _told(str(exc))
             job.say(msg, "problem")
             job.result = {"line": msg, "command": ""}
             job.status = "failed"
@@ -2450,7 +2475,7 @@ class Studio:
                 self._thumbs.move_to_end(key)
                 return hit
         with self._thumb_gate:
-            data = self._make_thumb(path, ext, t, w)
+            data = self._make_thumb(path, ext, t, w, cut.clear_black(self._info(path)))
         with self._thumb_lock:
             self._thumbs[key] = data
             while len(self._thumbs) > THUMBS:
@@ -2458,10 +2483,12 @@ class Studio:
         return data
 
     @staticmethod
-    def _make_thumb(path: Path, ext: str, t: float, w: int) -> bytes:
+    def _make_thumb(path: Path, ext: str, t: float, w: int, black: list) -> bytes:
+        """A small JPEG of a picture, or of a video at t. black: the filter that draws see-through parts as the cut
+        does (cut.clear_black)."""
         base = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin"]
-        tail = ["-frames:v", "1", "-vf", f"scale='min({w},iw)':-2:flags=bicubic,format=yuvj420p", "-f", "image2pipe",
-                "-c:v", "mjpeg", "-q:v", "3", "pipe:1"]
+        vf = ",".join(list(black) + [f"scale='min({w},iw)':-2:flags=bicubic", "format=yuvj420p"])
+        tail = ["-frames:v", "1", "-vf", vf, "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "3", "pipe:1"]
         tries = ([["-ss", f"{t:.3f}", "-i", str(path)], ["-sseof", "-0.25", "-i", str(path)], ["-i", str(path)]]
                  if ext in media.VIDEO_EXT else [["-i", str(path)]])
         for args in tries:
@@ -2578,6 +2605,9 @@ def _next_words(stage: str, a: dict, detail: str, data: dict) -> tuple:
     if k == "story":
         return ("Write the story, then say yes", "One page: what happens in the film, who she is in it and how it "
                 "ends. Every shot is written from it.", "Open the story")
+    if k == "map" and detail.startswith("song/words.txt was changed"):
+        return ("Take in the times you changed", "song/words.txt was changed by hand after the song map was made. Make "
+                "the map again and it uses your times.", "Make the song map")
     if k == "map":
         return ("Make the song map", "The beats, the sections and the time of every sung word, found on this "
                 "computer. Cuts land on the music and the words appear on time.", "Make the song map")
@@ -2756,7 +2786,7 @@ class _Handler(BaseHTTPRequestHandler):
                    head=head)
 
     def _done(self, res: dict) -> None:
-        self._json(200, {"ok": True, "line": _for_page(res.get("line", "")), "next": res.get("command", ""),
+        self._json(200, {"ok": True, "line": _told(res.get("line", "")), "next": res.get("command", ""),
                          "result": res.get("result", {})})
 
     # ---- the way in
@@ -2789,7 +2819,7 @@ class _Handler(BaseHTTPRequestHandler):
             if not self.wfile.closed:
                 self._json(a.status, dict(a.more, error=a.message))
         except Problem as exc:
-            self._json(400, {"error": _for_page(str(exc))})
+            self._json(400, {"error": _told(str(exc))})
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             self.close_connection = True
         except Exception:  # noqa: BLE001 - a bug: the details go to the terminal, plain words to the page

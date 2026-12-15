@@ -362,9 +362,9 @@ def run():
     final_from_case()
     size_case()
     audit_case()
-    from si01kit import film, order, song, tools
+    from si01kit import cards, film, order, song, tools
     from si01kit.adapters import comfy_router, elevenlabs
-    from si01kit.out import Problem, arg, runnable
+    from si01kit.out import Problem, arg, runnable, short_form
 
     folder = fixtures.film("order-test", shots=4)
     cfg = fixtures.workdir("order-config")
@@ -418,7 +418,7 @@ def run():
         # her hello, world references, in order: the look, her face, her sheet
         assert [a["file"] for a in o1["attach"][:3]] == ["sheets/si01-hw-look.jpg", "sheets/si01-hw-face.jpg",
                                                           "sheets/si01-hw-sheet.jpg"], o1["attach"]
-        assert o1["attach"][0]["name"] == "Image 1: her sheet, The hello, world look", o1["attach"]
+        assert o1["attach"][0]["name"] == "Image 1: The hello, world look", o1["attach"]
         assert "Scene: test scene 1" in o1["prompt"] and o1["unit"] == "image" and o1["quantity"] == 1, o1
         assert "Maya, the rooftop have no sheet yet" in o1["note"], o1["note"]
         assert "SI-01 is singing" in _order(folder, "st-s02-01")["prompt"]
@@ -428,8 +428,10 @@ def run():
             assert f"{i}.png" in card and "```prompt" in card and "chatgpt.com" in card, card[:300]
             assert "GPT Image 2.5 (--tool gpt-image-2.5) in ChatGPT" in card, card[:300]
             assert "--route app" not in card and "(--route paste --tool seedream-5-pro)" in card, card
+            assert ("si01.py order sheet makes one" not in card) or short_form("si01.py order sheet") in card, card
             assert "Leave her description" in card and runnable(f"si01.py make --film {arg(folder)}") in card, card
-            assert runnable(f"si01.py order still --shots {_order(folder, i)['shot']} --film {arg(folder)}") in card, card
+            assert runnable(f"si01.py order still --shots {_order(folder, i)['shot']} --tool gpt-image-2.5 --route paste "
+                            f"--film {arg(folder)}") in card, card  # a new attempt goes where this one went
         page = (folder / "orders" / "cards.html").read_text(encoding="utf-8")
         assert html.escape(runnable(f"si01.py make --film {arg(folder)}")) in page, page[:600]
         assert page.count('<section class="card"') == 4 and "4 open cards" in page, page[:300]
@@ -480,12 +482,15 @@ def run():
         assert not (folder / "orders" / "cards" / "st-s01-01.md").exists()
         assert "no open paste cards" in (folder / "orders" / "cards.html").read_text(encoding="utf-8")
         assert "Seedream 5.0 Pro (--tool seedream-5-pro) through Comfy Router" in res["line"], res["line"]
-        # Seedream's form read every attached picture as her: now Maya's sheet is Image 2, named in the prompt, and
-        # the sentences about her pictures name hers alone; she stays Image 1
+        # each of her pictures is named for what it shows, in the order attached; Maya's sheet follows as Image 4, and
+        # Seedream's sentence that read every attached picture as her now names the two of them
         assert [a["file"] for a in o1["attach"]] == ["sheets/si01-hw-look.jpg", "sheets/si01-hw-face.jpg", "sheets/si01-hw-sheet.jpg", "sheets/maya.jpg"], o1["attach"]
         assert o1["attach"][3]["name"] == "Image 4: the sheet of Maya", o1["attach"]
         paras = o1["prompt"].split("\n\n")
-        assert paras[0].startswith("Image 1: SI-01's reference sheet"), paras[0]
+        named = paras[0].split("\n")
+        assert [x[:9] for x in named] == ["Image 1: ", "Image 2: ", "Image 3: "], paras[0]
+        assert named[0].startswith("Image 1: SI-01's face, hair and cap") and "close-up" in named[1] and \
+            named[2].startswith("Image 3: SI-01's character sheet"), paras[0]
         assert "Image 4: the sheet of Maya, who is also in this shot: take only Maya's design from it." in o1["prompt"]
         assert "take nothing from the attached pictures but her and Maya." in o1["prompt"], o1["prompt"][:900]
         assert "Not attached" not in o1["note"] and "the rooftop has no sheet yet" in o1["note"], o1["note"]
@@ -500,10 +505,10 @@ def run():
         assert "Image 5: the place, the rooftop: take its layout, materials and light from it" in o1["prompt"]
         assert ("Draw the place from these words and from its sheet, Image 5, and take nothing else from the attached "
                 "pictures but her and Maya.") in o1["prompt"], o1["prompt"][:1200]
-        # GPT Image: the same pictures, and its "any further image" sentence is gone
+        # GPT Image: the same pictures, named the same way
         order_("still", shots="s01", tool="gpt-image-2.5")
         o1 = _order(folder, "st-s01-01")
-        assert o1["form"] == "gpt-image" and len(o1["attach"]) == 5 and "Any further image" not in o1["prompt"], o1
+        assert o1["form"] == "gpt-image" and len(o1["attach"]) == 5 and "Image 3: SI-01's character" in o1["prompt"], o1
         assert "Image 4: the sheet of Maya, who is also in this shot: take only Maya's design from it." in o1["prompt"]
         assert ("Image 5: the place, the rooftop: take its layout, materials and light from it, not its people."
                 in o1["prompt"]), o1["prompt"][:1200]
@@ -584,16 +589,34 @@ def run():
         res = order_("take", shots="s01")
         tk = _order(folder, "tk-s01-01")
         assert tk["fields"]["mode"] == "reference" and tk["form"] == "reference", (tk["fields"], tk["form"])
-        assert tk["attach"][0] == {"name": "Image 1: her sheet, The hello, world look", "file": "sheets/si01-hw-look.jpg",
+        assert tk["attach"][0] == {"name": "Image 1: The hello, world look", "file": "sheets/si01-hw-look.jpg",
                                    "role": "reference"}, tk["attach"]
-        assert "@Image1 is" in tk["prompt"] and tk["what"] == "the take for s01, from her sheets", tk["prompt"][:200]
+        assert tk["prompt"].startswith("@Image1, @Image2 and @Image3 are SI-01: "), tk["prompt"][:200]
+        assert tk["what"] == "the take for s01, from her sheets", tk["what"]
         assert "made from her sheets (mode reference)" in tk["note"] and tk["model"].startswith("byteplus/"), tk
         # ...and a shot without her and with no still is refused, as before
         data = film.load(folder)
         data["shots"][0]["cast"] = ["c01"]
         film.save(folder, data)
         refused("take", "s01", "has no still picked yet")
-        data["shots"][0]["cast"] = ["si01", "c01"]
+        # ...and with a still, no video tool's prompt says a word of her, whatever the camera does
+        about_her = re.compile(r"\bsi-01\b|\b(?:she|her|hers|herself)\b", re.I)
+        was = data["shots"][0]["action"]
+        data["shots"][0].update(still="stills/s01.png", scene="A pier at dawn.", action="0-4 s: Maya rows away.")
+        for tool in ("seedance-2.5", "minimax-h3", "gemini-omni-1.2"):
+            for camera in ("hold", "push", "pull", "track", "orbit", "rise"):
+                data["shots"][0]["camera"] = camera
+                film.save(folder, data)
+                order_("take", shots="s01", tool=tool)
+                tk = _order(folder, "tk-s01-01")
+                assert tk["tool"] == tool and not about_her.search(tk["prompt"]), (tool, camera, tk["prompt"])
+                assert "Nobody speaks or sings." in tk["prompt"] and "Maya rows away" in tk["prompt"], tk["prompt"]
+                assert not about_her.search(tk["note"]), tk["note"]
+        data["shots"][0]["scene"] = "SI-01 waits on a pier at dawn."  # her name in the words, and not in the cast
+        film.save(folder, data)
+        order_("take", shots="s01")
+        assert "si01.py shot s01 cast=si01,c01 " in _order(folder, "tk-s01-01")["note"], _order(folder, "tk-s01-01")
+        data["shots"][0].update(cast=["si01", "c01"], camera="push", still="", scene="A rooftop at dawn.", action=was)
         film.save(folder, data)
 
         # takes: from the picked still, the length rounded up to what Seedance allows
@@ -612,6 +635,9 @@ def run():
         assert "Camera" in tk["prompt"] or "CAMERA" in tk["prompt"], tk["prompt"][:300]
         refused("take", "s02", "is of kind sung")
 
+        # its card names a setting of the app: "final" alone is none
+        shown = dict(cards.card(folder, dict(tk, route="paste"))["settings"])
+        assert "largest size it offers" in shown["Quality"], shown
         # quality: final unless asked, in the fields and the note; Comfy Router reads it in Seedance's own terms
         assert tk["fields"]["quality"] == "final" and "Quality: final (--quality final)" in tk["note"], tk["note"]
         assert "Seedance 2.5 (--tool seedance-2.5) through Comfy Router" in res["line"] and \
@@ -702,6 +728,19 @@ def run():
         assert sh["prompt"].startswith("Image 1: the sheet of the lantern: take only its design from it.\n\n"), \
             sh["prompt"][:200]
         assert "names SI-01 in its cast" in sh["note"] and "si01-sheet" not in json.dumps(sh["attach"]), sh["note"]
+        # a sheet's card is not of her, so it says nothing of her description
+        assert not any("her description" in x for x in cards.card(folder, dict(sh, route="paste"))["refuse"]), sh
+        # a new attempt is written as this one was: its tool, its route, a draft again, its size, or its draft's final
+        for o, want in (
+                ({"stage": "take", "shot": "s01", "target": "s01", "tool": "minimax-h3", "route": "paste",
+                  "fields": {"quality": "draft"}}, "take --shots s01 --tool minimax-h3 --route paste --quality draft"),
+                ({"stage": "still", "shot": "s01", "target": "s01", "tool": "gpt-image-2.6", "route": "router",
+                  "fields": {"size": "3840x2160"}, "info": {"asked_size": "large"}},
+                 "still --shots s01 --tool gpt-image-2.6 --route router --size large"),
+                ({"stage": "take", "shot": "s01", "target": "s01", "tool": "seedance-2.5", "route": "router",
+                  "fields": {"quality": "final"}, "final_from": {"order": "tk-s01-01", "file": "takes/tk-s01-01-2.mp4"}},
+                 "take --final-from tk-s01-01-2")):
+            assert cards.again(folder, o) == f"si01.py order {want} --film {arg(folder)}", cards.again(folder, o)
 
         # a repair needs the shot named and the change written
         refused("edit", "", "Name the shot to repair")

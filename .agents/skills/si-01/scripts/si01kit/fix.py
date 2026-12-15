@@ -652,6 +652,9 @@ def cmd_fix(args) -> dict:
                                         "encoded": encoded, "kept": film.rel(folder, kept), "enter": enter,
                                         "held": held, "words": bool(word_parts), "settings": chosen[0]})
     stale, flags = _stale(out_dir, rec, k0, k1)  # before the record is written: it brings an unchanged poster up to date
+    for name in stale:
+        deliver.older(rec, name, "fix")  # until deliver makes it again
+    rec.setdefault("stale", {})
     deliver.write_record(folder, rec)
 
     copied = total - (k1 - k0)

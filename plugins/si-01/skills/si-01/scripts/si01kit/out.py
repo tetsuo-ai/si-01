@@ -27,13 +27,17 @@ def done(result=None, line: str = "", command: str = "", files=None) -> dict:
 
 
 def emit(res: dict, as_json: bool) -> None:
-    """With --json the dict as it is (its command keeps the short si01.py form agents read); else the line, then the
-    next command as a person pastes it in a terminal in any folder: the launcher and this si01.py's full path."""
+    """With --json the dict as it is (its command keeps the short si01.py form agents read); else the line, what a bare
+    si01.py in it stands for, then the next command as a person pastes it in a terminal in any folder: the launcher and
+    this si01.py's full path."""
     if as_json:
         sys.stdout.write(json.dumps(res, ensure_ascii=False, indent=1) + "\n")
         return
     if res.get("line"):
         sys.stdout.write(res["line"].rstrip() + "\n")
+        said = short_form(res["line"])
+        if said:
+            sys.stdout.write(said + "\n")
     if res.get("command"):
         sys.stdout.write("next: " + runnable(res["command"]) + "\n")
 
@@ -84,6 +88,19 @@ def runnable(command: str) -> str:
         return command
     full = script()
     return _COMMAND.sub(lambda _m: full, command)
+
+
+_NAMED = re.compile(r"(?<![\w/\\.-])si01\.py(?= [a-z])")
+
+
+def short_form(text, film: bool = True) -> str:
+    """What a bare si01.py in a text stands for, when a command is named that way in it: a sentence to print after the
+    text (film=False for the commands about her file, which take no film). "" when there is none, or when this copy of
+    the kit has no si01.py beside it."""
+    full = script()
+    if full == "si01.py" or not _NAMED.search(str(text or "")):
+        return ""
+    return f"(Type si01.py here as {full}" + (", in the film's folder or with --film FOLDER.)" if film else ".)")
 
 
 # ------------------------------------------------------------------ reading and writing files

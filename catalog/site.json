@@ -197,7 +197,7 @@
    "name": "Claude apps",
    "steps": [
     {
-     "text": "[Download the skill]({{skill_zip_url}}). In the app, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload skill (Upload plugin where the menu has no Upload skill), and choose the zip; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout).",
+     "text": "[Download the skill]({{skill_zip_url}}). In the app, click Plugins in the sidebar (or go to claude.ai/plugins), then Add and Upload skill (Upload plugin where the menu has no Upload skill), and choose the zip; where the sidebar still shows Customize, it is Customize, Skills, the + button, Create skill, then Upload a skill. Code execution must be on: Code execution and file creation in Settings, Capabilities (Create and edit files in the newer layout). Then turn the skill on in your skills list, if it is off.",
      "code": "{{skill_zip_url}}"
     },
     {
@@ -225,8 +225,8 @@
    "name": "MCP only",
    "steps": [
     {
-     "text": "The server ships inside the skill. It needs Python 3 and nothing else. Unzip the skill into `~/.claude/skills` first, as under Any other agent.",
-     "code": "claude mcp add si-01 -- python3 ~/.claude/skills/si-01/scripts/si01_mcp.py"
+     "text": "The server ships inside the skill. It needs Python 3 and nothing else. Unzip the skill into `~/.claude/skills` first, as under Any other agent. `--scope user` gives it to Claude Code in every folder, not only the one you run this in.",
+     "code": "claude mcp add --scope user si-01 -- python3 ~/.claude/skills/si-01/scripts/si01_mcp.py"
     },
     {
      "text": "In Codex, with the skill unzipped into `~/.agents/skills`:",

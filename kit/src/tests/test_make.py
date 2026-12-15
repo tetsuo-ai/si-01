@@ -664,8 +664,9 @@ def run():
         assert f"{e} (take 1) was refused for its words or pictures: The provider refused it" in res["line"], \
             res["line"]
         assert "It is not sent again, so the order ends failed. Rewrite the prompt" in res["line"], res["line"]
-        assert f"si01.py order still --shots s01 --film {folder}" in res["line"] and res["result"]["refused"] == [e]
-        assert res["command"] == f"si01.py order still --shots s01 --film {folder}", res["command"]
+        again = f"si01.py order still --shots s01 --tool {o['tool']} --route {o['route']} --film {folder}"
+        assert again in res["line"] and res["result"]["refused"] == [e], res["line"]
+        assert res["command"] == again, res["command"]
         sent = len(sc.sent)
         make_(e)
         assert len(sc.sent) == sent and _order(folder, e)["status"] == "failed", sc.sent
@@ -712,8 +713,10 @@ def run():
         sc.sends = [{"id": "rq-i", "status": "failed", "error": "The provider refused it under its content rules.",
                      "error_type": "content_policy_violation"}]
         res = make_("vo-design-01")
-        assert f"order a new attempt (si01.py order voice --design --film {folder})" in res["line"], res["line"]
-        assert res["command"] == f"si01.py order voice --design --film {folder}", res["command"]
+        assert (f"order a new attempt (si01.py order voice --design --tool elevenlabs-v4 --route router --film {folder})"
+                in res["line"]), res["line"]
+        assert res["command"] == (f"si01.py order voice --design --tool elevenlabs-v4 --route router --film {folder}"), \
+            res["command"]
         assert not (folder / "orders" / make.RUNNING).exists()
     finally:
         adapters.ROUTES.clear()

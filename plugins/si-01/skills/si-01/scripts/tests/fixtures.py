@@ -52,6 +52,22 @@ def still(folder: Path, name: str, colour: str = "steelblue", size: str = "1920x
     return out
 
 
+def clear_still(folder: Path, name: str) -> Path:
+    """A picture whose every pixel is see-through, over hidden white: the cut shows it black."""
+    out = folder / name
+    ffmpeg("-f", "lavfi", "-i", "color=c=white:s=640x360:d=1,format=rgba,colorchannelmixer=aa=0", "-frames:v", "1", out)
+    return out
+
+
+def brightness(picture) -> int:
+    """The middle brightness of a picture (a file, or its bytes), 0 to 255."""
+    data = picture if isinstance(picture, (bytes, bytearray)) else Path(picture).read_bytes()
+    res = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", "pipe:0", "-frames:v", "1", "-vf",
+                          "scale=1:1:flags=area,format=gray", "-f", "rawvideo", "pipe:1"], input=data, check=True,
+                         stdout=subprocess.PIPE)
+    return res.stdout[0]
+
+
 def take(folder: Path, name: str, seconds: float = 4.0, fps: int = 24, held_from: int | None = None,
          audio_from: Path | None = None, audio_lag: float = 0.0, size: str = "1280x720") -> Path:
     """A moving test pattern. held_from repeats one frame from that frame on (a frozen tail). audio_from lays a

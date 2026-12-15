@@ -71,6 +71,14 @@ def run():
         film.shot(data, "s02")["still"] = "stills/s02 new.png"
         film.save(folder, data)
 
+        # a still whose parts are see-through is drawn as the cut shows it: black there
+        seen = {"id": "clear", "still": film.rel(folder, fixtures.clear_still(stills, "clear.png")), "take": "", "enter": 0,
+                "kind": "still", "start": 0.0, "end": 1.0}
+        board._pictures(folder, seen, (1920, 1080), "24/1", 24.0, set(), [])
+        assert fixtures.brightness(seen["pic"]) < 12, seen
+        shutil.rmtree(folder / "board")
+        (stills / "clear.png").unlink()
+
         res = board.cmd_board(Args(film=f))
         r = res["result"]
         assert r["board"] == "board.html" and r["pictures"] == ["board/board-1.jpg"], r

@@ -79,6 +79,12 @@
     block.appendChild(button);
     block.appendChild(pre);
     body.appendChild(block);
+    if (p.refs && p.refs.length) {
+      var refs = el("p", "pRefs");
+      refs.appendChild(el("span", "label", "References passed"));
+      refs.appendChild(document.createTextNode(" " + p.refs.join(", ")));
+      body.appendChild(refs);
+    }
     item.appendChild(body);
     return item;
   }

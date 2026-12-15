@@ -20,7 +20,7 @@ What changes is the clock. A music video is cut to its song. A film without one 
 
 Our story films are made in this order: the picture and the dialogue edit as the first version, then the sound effects, then the music.
 
-The commands on this page are [the kit's](https://si01.agenc.ag/kit/) script. The kit builds every film on one sound file, so start the film from the dialogue edit, with the script as its words, and run the rest from inside the film folder:
+The commands on this page are [the kit's](https://si01.agenc.ag/kit/) script: `si01.py` stands for `python3` and [the script's full path](https://si01.agenc.ag/kit/#from-a-terminal). The kit builds every film on one sound file, so start the film from the dialogue edit, with the script as its words, and run the rest from inside the film folder:
 
 ```
 si01.py start "TITLE" --song dialogue.wav --lyrics script.txt

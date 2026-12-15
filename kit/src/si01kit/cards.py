@@ -30,7 +30,7 @@ import uuid
 from pathlib import Path
 
 from . import tools
-from .out import Problem, arg, read_json, replace, runnable
+from .out import Problem, arg, read_json, replace, runnable, short_form
 
 PASTE = ("paste", "app")
 CLOSED = ("done", "failed")
@@ -167,7 +167,7 @@ def _settings(order: dict, kind: str, app: dict) -> list:
         out.append(("Quality", "draft: the app's draft setting or its smallest size, for judging the shot before its "
                                "final"))
     elif quality == "final":
-        out.append(("Quality", "final"))
+        out.append(("Quality", "final: the app's final setting, or the largest size it offers"))
     if f.get("loop"):
         out.append(("Loop", "on"))
     count = _keep(order)
@@ -234,14 +234,38 @@ def _alternatives(order: dict) -> list:
     return out
 
 
+def again(folder, order: dict) -> str:
+    """The command that writes a new attempt at an order as this one was written: for the same target, with the same
+    tool and route, and as a draft, a size or a final of the same draft where it was one."""
+    f, stage = order.get("fields") or {}, order.get("stage") or "STAGE"
+    words = ["si01.py", "order", stage]
+    final = order.get("final_from") if isinstance(order.get("final_from"), dict) else {}
+    if final.get("file"):  # it goes where its draft went, so it takes no tool and no route
+        return " ".join(words + ["--final-from", arg(Path(str(final["file"])).stem), "--film", arg(folder)])
+    if stage == "voice" and "voice-design" in (order.get("form"), f.get("mode")):
+        words.append("--design")
+    else:
+        words += ["--shots", arg(order.get("target") or order.get("shot") or "ID")]
+    for flag, value in (("--tool", order.get("tool")), ("--route", order.get("route")),
+                        ("--size", info(order, "asked_size"))):
+        if value:
+            words += [flag, arg(value)]
+    if str(f.get("quality") or "").strip().lower() == "draft":
+        words += ["--quality", "draft"]
+    return " ".join(words + ["--film", arg(folder)])
+
+
+SHOT_STAGES = ("still", "edit", "take", "sung", "talk")
+
+
 def _refuse(folder: Path, order: dict, t: dict) -> list:
     stage = order.get("stage", "")
-    target = order.get("target") or order.get("shot") or ""
     change = CHANGE.get(stage, "the shot's scene or action can change")
-    her = (order.get("info") or {}).get("her", True)  # an order from before the kit wrote it: she may be in it
+    # an order of a shot from before the kit wrote it: she may be in it; a sheet, a line or a song is not of her
+    her = (order.get("info") or {}).get("her", stage in SHOT_STAGES)
     out = ["Leave her description and the closing lines as they are: they keep her on model."] if her else []
     out += [f"Save nothing in drop/. Tell your agent what the app said: {change}, and a new attempt is written with: "
-           + runnable(f"si01.py order {stage} --shots {target} --film {arg(folder)}")]
+           + runnable(again(folder, order))]
     alts = _alternatives(order)
     if alts:
         out.append("Another app for this: " + "; ".join(alts) + ".")
@@ -266,7 +290,8 @@ def card(folder, order: dict) -> dict:
             "settings": _settings(order, kind, app), "save_as": save_name(order), "more": f"{stem}-1{ext}, {stem}-2{ext}",
             "other": OTHER_EXT[kind], "noun": noun(order), "keep": _keep(order),
             "refuse": _refuse(folder, order, t),
-            "notes": [x.strip() for x in (order.get("note") or "").splitlines() if x.strip()],
+            "notes": [x.strip() for x in (order.get("note") or "").splitlines() if x.strip()]
+            + [x for x in [short_form(order.get("note"))] if x],
             "make": runnable(f"si01.py make --film {arg(folder)}")}
 
 

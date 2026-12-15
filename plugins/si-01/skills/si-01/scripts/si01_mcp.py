@@ -94,7 +94,7 @@ def tool_build_prompt(args: dict) -> dict:
         lines.append("Still to write, marked in square brackets above: " + ", ".join(missing) + ".")
     if attach:
         lines.append("Attach: " + "; ".join(f"{a['name']} ({a.get('file') or a['url']})" for a in attach))
-    lines += result["notes"]
+    lines += result["settings"] + result["notes"]
     if result["checks"]:
         lines.append("Check the result:")
         lines += [f"- {c}" for c in result["checks"]]

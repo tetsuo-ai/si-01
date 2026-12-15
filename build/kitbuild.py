@@ -160,7 +160,8 @@ def kit_links(pub, md: str, here: str) -> str:
     return re.sub(r"\]\((/[^)\s]*)\)", lambda m: "](" + target(m.group(1)) + ")", md)
 
 
-LICENSE_NOTE = """The scripts in this skill (scripts/si01.py and scripts/si01_mcp.py) are under the MIT licence below.
+LICENSE_NOTE = """Everything in scripts/ is under the MIT licence below, except the fonts in scripts/fonts, which are under the
+SIL Open Font License: its text is beside them.
 
 SI-01, her name, her reference sheets and pictures, the prompts, the lyric sheets and the films belong to
 AgenC Studios and are not under the MIT licence. What you may make with them: references/using.md

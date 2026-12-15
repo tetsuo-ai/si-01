@@ -884,14 +884,21 @@ def _sung_part(c: _Check, inf: dict, fps: float, frames: int) -> float | None:
                 t0 = found["start"]
                 c.add("info", f"Its sound matches the song from {t0:.3f} s (match {found['match']:.2f}).")
     if t0 is None:
-        t0 = start - int(shot.get("enter") or 0) / c.fps
+        enter = film_mod.take_entry(c.folder, shot, c.path)  # where the cut enters it, once it is picked
+        t0 = start - enter / c.fps
         c.add("info", "Where the take sits in the song is not known, so the strip assumes the shot starts at its "
-                      f"frame {int(shot.get('enter') or 0)}.")
+                      f"frame {enter}.")
     c.facts["take_start"] = r3(t0)
     c.facts["shot_start_in_take"] = r3(start - t0)
     if lag is not None:
         c.add("info", f"The shot's start ({start:.3f} s in the song) falls {start - t0:.3f} s into the take "
                       f"(frame {int(round((start - t0) * fps))}).")
+        right, enter = int(round((start - t0) * c.fps)), film_mod.take_entry(c.folder, shot, c.path)
+        if right >= 0 and right != enter:  # enter counts frames at the film's rate
+            c.add("warn" if abs(right - enter) > 1 else "info",
+                  f"The cut enters it {_plural(enter, 'frame')} in, so the mouth would run "
+                  f"{_plural(abs(right - enter), 'frame')} {'late' if right > enter else 'early'}. Once it is picked: "
+                  f"si01.py shot {sid} enter={right}")
     # the mouth strip: the take at the start of each sung word inside the shot
     smap = read_json(c.folder / c.data["song"]["map"], default={}) if c.data["song"].get("map") else {}
     words = sorted((w for w in smap.get("words", []) if film_mod.starts_in(float(w.get("start", -1)), start, end,
@@ -966,7 +973,7 @@ def _check_take(c: _Check, sung: bool) -> None:
         if t0 is not None:
             used = (float(shot["start"]) - t0, float(shot["end"]) - t0)
         else:
-            enter = int(shot.get("enter") or 0) / c.fps
+            enter = film_mod.take_entry(c.folder, shot, c.path) / c.fps  # where the cut enters it, once it is picked
             used = (enter, enter + length)
         need = int(round(used[1] * c.fps))
         have = int(math.floor(seconds * c.fps + 1e-6))

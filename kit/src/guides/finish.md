@@ -38,7 +38,7 @@ Read every note the cut prints, and act on it:
 - **A Seedance 2.5 first-frame take**: 3. Its frame 0 is the still, and the picture springs in about 0.7 percent over frames 0 to 3.
 - **A jolt in the first frames**: the take's check names the frame to start from ("enter 4" skips a jolt between frames 3 and 4).
 - **An event on a beat**: step through the take and note the frame where the event happens. Set `enter` to that frame minus the number of frames from the shot's start to the hit, so the event lands on the hit. Leave 8 to 10 frames after the event before the cut.
-- **A sung or talking take**: the frame its check names as the shot's start in the take: the slice's lead frames, plus any lag.
+- **A sung or talking take**: the slice's lead frames, which `pick` sets. When the take's sound lags, its check names the frame to set instead: the lead plus the lag.
 
 After a change, `si01.py check takes/FILE --shot SHOT` again: it fails a take that is now too short for its shot from its `enter`.
 
@@ -120,7 +120,7 @@ On top of the take's checks:
 - **The match**, from 0 to 1. Under 0.6 the take's sound is not the slice: the model made its own sound or carries other audio. Reject it, or judge it by the strip alone.
 - **Two lags that fit about equally**, where the sound repeats in step: the one nearer zero is taken, so check the strip before you trust it.
 - **The mouth strip**, `takes/s07-mouth.jpg`: one tile at the start of each sung word in the shot, labelled with its song time. Lips open on every word and closed in the gaps. When the map has no words in the shot, the tiles sit at each start of sound. The take strip is drawn as for any take.
-- **Where the shot's start falls in the take**, as a frame: the shot's `enter`.
+- **Where the shot's start falls in the take**, as a frame. When the cut enters the take anywhere else, the line says by how many frames her mouth would run late or early, and the `enter` that sets it right.
 - A slice that does not exist yet is a warning: cut it with `si01.py slice s07`.
 
 A take from H3 Max Lip Sync always matches, because it plays back the audio it was sent: its strip and your eye are the check. Look at every other face in a sung take too: a second figure once sang along.

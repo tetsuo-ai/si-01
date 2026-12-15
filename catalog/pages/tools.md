@@ -20,19 +20,21 @@ You need no GPU. The cut, the words and the delivery run on your own computer wi
 A key goes into your computer's own key store, typed at a hidden prompt in your own terminal: the kit never reads one from a pipe or an agent's shell. It never goes into a chat, a file or the film folder.
 
 ```
-si01.py key set COMFY_API_KEY
+python3 ~/.claude/skills/si-01/scripts/si01.py key set COMFY_API_KEY
 ```
+
+The commands here carry the script's path after the zip. After a plugin install or in a clone, put [your own path](/kit/#from-a-terminal) in its place, or ask your agent to run them.
 
 `have` checks Python, ffmpeg, your keys by name, a ComfyUI address and the apps you use, then says what each one unlocks. The ComfyUI address you give is the only one it tries, kept for the next run; `--comfyui none` forgets it. Run it again after any change.
 
 ```
-si01.py have --comfyui ADDRESS --apps chatgpt,dreamina,suno
+python3 ~/.claude/skills/si-01/scripts/si01.py have --comfyui ADDRESS --apps chatgpt,dreamina,suno
 ```
 
 To use another tool than the first one on your way in, name it and its route:
 
 ```
-si01.py order still --tool gpt-image-2.6 --route router
+python3 ~/.claude/skills/si-01/scripts/si01.py order still --tool gpt-image-2.6 --route router
 ```
 
 ## Nothing is ordered without your yes
